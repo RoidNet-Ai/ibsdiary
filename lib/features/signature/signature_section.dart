@@ -67,7 +67,10 @@ class SignatureSection extends StatelessWidget {
         const SizedBox(height: 10),
         for (final group in _groups)
           Builder(builder: (context) {
-            final current = state.flag('fodmap_${group[0]}') ?? 'untested';
+            const sample = {'Fructans': 'testing', 'GOS': 'avoid', 'Lactose': 'tolerated'};
+            final current = state.showExample
+                ? (sample[group[0]] ?? 'untested')
+                : (state.flag('fodmap_${group[0]}') ?? 'untested');
             final tone = _tone(current, scheme);
             return Padding(
               padding: const EdgeInsets.only(bottom: 8),
