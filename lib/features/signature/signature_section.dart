@@ -1,0 +1,115 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/state/app_state.dart';
+
+/// The reintroduction board: the six FODMAP groups, each with its own verdict,
+/// in the order you will test them. Only this app has it.
+class SignatureSection extends StatelessWidget {
+  const SignatureSection({super.key, required this.state});
+
+  final AppState state;
+
+  static const _groups = <List<String>>[
+    ['fructans', 'Fructans', 'فركتان', 'onion, garlic, wheat, inulin'],
+    ['gos', 'GOS', 'غالاكتو', 'lentils, chickpeas, beans'],
+    ['lactose', 'Lactose', 'لاكتوز', 'milk, soft cheese, yoghurt'],
+    ['fructose', 'Excess fructose', 'فركتوز زائد', 'apple, pear, mango, honey'],
+    ['sorbitol', 'Sorbitol', 'سوربيتول', 'stone fruit, avocado, mint'],
+    ['mannitol', 'Mannitol', 'مانيتول', 'mushrooms, cauliflower, celery'],
+  ];
+
+  static const _states = ['untested', 'testing', 'tolerated', 'avoid'];
+
+  String _label(String code, String lang) {
+    switch (code) {
+      case 'testing':
+        return lang == 'ar' ? 'تحت الاختبار' : 'Testing';
+      case 'tolerated':
+        return lang == 'ar' ? 'يُحتمل' : 'Tolerated';
+      case 'avoid':
+        return lang == 'ar' ? 'يُتجنب' : 'Avoid';
+      default:
+        return lang == 'ar' ? 'لم يُختبر' : 'Untested';
+    }
+  }
+
+  Color _tone(String code, ColorScheme scheme) {
+    switch (code) {
+      case 'testing':
+        return const Color(0xFFB26A00);
+      case 'tolerated':
+        return const Color(0xFF1B7A4B);
+      case 'avoid':
+        return scheme.error;
+      default:
+        return scheme.onSurfaceVariant;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = state.lang;
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          lang == 'ar' ? 'لوحة إعادة الإدخال' : 'Reintroduction board',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 4),
+        Text(
+          lang == 'ar'
+              ? 'اضغط المجموعة لتغيير حالتها. اختبر واحدة في كل مرة، ثلاثة أيام لكل طعام.'
+              : 'Tap a group to change its state. Test one at a time, three days per food.',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        const SizedBox(height: 10),
+        for (final group in _groups)
+          Builder(builder: (context) {
+            final current = state.flag('fodmap_${group[0]}') ?? 'untested';
+            final tone = _tone(current, scheme);
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () {
+                  final next = _states[(_states.indexOf(current) + 1) % _states.length];
+                  state.setFlag('fodmap_${group[0]}', next);
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: tone.withValues(alpha: 0.5)),
+                    color: tone.withValues(alpha: 0.07),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              lang == 'ar' ? group[2] : group[1],
+                              style: const TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            Text(group[3],
+                                style: Theme.of(context).textTheme.bodySmall),
+                          ],
+                        ),
+                      ),
+                      Text(
+                        _label(current, lang),
+                        style: TextStyle(color: tone, fontWeight: FontWeight.w700, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          }),
+      ],
+    );
+  }
+}
