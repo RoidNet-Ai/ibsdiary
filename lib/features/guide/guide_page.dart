@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/widgets.dart';
@@ -56,7 +55,7 @@ class _GuidePageState extends State<GuidePage> {
               ),
             Padding(
               padding: const EdgeInsets.only(left: 4, top: 2),
-              child: Text('${lat(section.items.length)} ${t('entries', lang)}',
+              child: Text(entriesCount(section.items.length, lang),
                   style: Theme.of(context).textTheme.bodySmall),
             ),
           ],

@@ -16,7 +16,7 @@ flutter analyze
 flutter test
 ```
 
-`test/owner_rules_guard_test.dart` is the fleet guard. `test/content_test.dart` fails when a section or entry is thin, when Arabic is missing, or when the sources and disclaimer are not there.
+`test/owner_rules_guard_test.dart` is the fleet guard. `test/foods_row_test.dart` holds the food row, the group key and the no-amount rule; `test/history_test.dart` the dated history and the delete-behind-a-menu rule; `test/portion_source_test.dart` the provenance parity; `test/patterns_key_test.dart` the chart key. `test/content_test.dart` fails when a section or entry is thin, when Arabic is missing, or when the sources and disclaimer are not there.
 
 ## Sources
 

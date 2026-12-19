@@ -30,7 +30,7 @@ class ProgramPage extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          '${lat(done)} / ${lat(total)} ${t('completed', lang)}',
+                          stepsDone(done, total, lang),
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ),

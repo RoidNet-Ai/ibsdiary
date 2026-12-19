@@ -130,6 +130,39 @@ class PatternsPage extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 10),
+          // The bars are coloured by how the day scored, and nothing on the
+          // screen said so. A colour that carries meaning and has no key is
+          // something the reader has to guess at. One paragraph of coloured
+          // squares and words, so it wraps at any text size instead of
+          // overflowing the way a row of items does.
+          Text.rich(
+            TextSpan(
+              style: Theme.of(context).textTheme.bodySmall,
+              children: [
+                for (final key in [
+                  (scheme.primary, ar ? 'يوم أهدأ' : 'quieter day'),
+                  (scheme.tertiary, ar ? 'يوم وسط' : 'middling day'),
+                  (scheme.error, ar ? 'من أسوأ أيامك' : 'one of your worse days'),
+                  (scheme.outlineVariant, ar ? 'بلا تسجيل' : 'no entry'),
+                ]) ...[
+                  WidgetSpan(
+                    alignment: PlaceholderAlignment.middle,
+                    child: Container(
+                      width: 10,
+                      height: 10,
+                      margin: const EdgeInsetsDirectional.only(end: 4),
+                      decoration: BoxDecoration(
+                        color: key.$1,
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                    ),
+                  ),
+                  TextSpan(text: '${key.$2}   '),
+                ],
+              ],
+            ),
+          ),
           const SizedBox(height: 14),
           if (stats.isNotEmpty) ...[
             Text(
@@ -196,9 +229,12 @@ class PatternsPage extends StatelessWidget {
               child: Row(
                 children: [
                   SizedBox(
-                    width: 56,
+                    width: 88,
                     child: Text(
-                      '${lat(day.day.day.toString().padLeft(2, '0'))}/${lat(day.day.month.toString().padLeft(2, '0'))}',
+                      // "18/12" is a machine's date: the month could be
+                      // either position and it is never written that way in
+                      // Arabic.
+                      shortDate(day.day, ar ? 'ar' : 'en'),
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                   ),

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/arabic.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/monetize/ad_banner.dart';
 import '../../core/l10n/strings.dart';
@@ -128,9 +129,9 @@ class HomePage extends StatelessWidget {
                         // line, so Arabic gets a word instead of a slash.
                         // The count names its unit: "9 / 36" alone leaves the
                         // reader to work out what is being counted.
-                        Pill(lang == 'ar'
-                            ? '${lat(done)} من ${lat(total)} ${t('steps_word', lang)}'
-                            : '${lat(done)} / ${lat(total)} ${t('steps_word', lang)}'),
+                        // The noun agrees with the total, not with the number
+                        // before it: 9 من 36 خطوة, but 9 من 5 خطوات.
+                        Pill(stepsDone(done, total, lang)),
                       ],
                     ),
                     const SizedBox(height: 12),
@@ -225,7 +226,7 @@ class HomePage extends StatelessWidget {
                   title: Text(section.title(lang)),
                   subtitle: Text(
                     section.subtitle(lang).isEmpty
-                        ? '${lat(section.items.length)} ${t('entries', lang)}'
+                        ? entriesCount(section.items.length, lang)
                         : section.subtitle(lang),
                   ),
                   trailing: const Icon(Icons.chevron_right),
@@ -366,7 +367,16 @@ class _WeekCard extends StatelessWidget {
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
-                Pill('${lat(days + 1)} ${lang == 'ar' ? 'يوم' : 'days'}'),
+                Pill(countWithUnit(
+                  days + 1,
+                  lang,
+                  one: 'يوم واحد',
+                  two: 'يومان',
+                  few: 'أيام',
+                  many: 'يوماً',
+                  singular: 'day',
+                  plural: 'days',
+                )),
               ],
             ),
             const SizedBox(height: 6),

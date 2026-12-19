@@ -105,16 +105,43 @@ class _LogPageState extends State<LogPage> {
               padding: const EdgeInsets.only(bottom: 8),
               child: Card(
                 child: ListTile(
-                  title: Text(latDate(entries[i].date)),
+                  title: Text(readableDate(entries[i].date, lang)),
                   subtitle: Text(_describe(entries[i], lang)),
-                  trailing: TextButton(
-                    onPressed: () => widget.state.removeEntry(i),
-                    child: Text(t('delete', lang)),
+                  // Deleting a day of a diary is not a button to keep on
+                  // screen: a diary is kept for months, the button was in the
+                  // same place on every row, and one mis-tap took a day out of
+                  // it for good. It sits behind the row's menu now, and Undo
+                  // puts the entry back.
+                  trailing: PopupMenuButton<String>(
+                    tooltip: lang == 'ar' ? 'خيارات' : 'Entry options',
+                    icon: const Icon(Icons.more_vert),
+                    onSelected: (_) => _delete(entries[i], i),
+                    itemBuilder: (context) => [
+                      PopupMenuItem<String>(
+                        value: 'delete',
+                        child: Text(t('delete', lang)),
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
         ],
+      ),
+    );
+  }
+
+  Future<void> _delete(LogEntry entry, int index) async {
+    final lang = widget.state.lang;
+    await widget.state.removeEntry(index);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(t('deleted', lang)),
+        action: SnackBarAction(
+          label: t('undo', lang),
+          onPressed: () => widget.state.addEntry(entry),
+        ),
       ),
     );
   }

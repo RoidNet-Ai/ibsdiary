@@ -1,5 +1,7 @@
 
 import '../../data/app_spec.dart';
+import 'arabic.dart';
+import 'digits.dart';
 
 /// UI chrome strings. Content lives in data/content.dart; this file only holds
 /// the labels the screens share. Every key must exist in both languages, and
@@ -34,6 +36,8 @@ const Map<String, Map<String, String>> uiStrings = {
   'save': {'en': 'Save', 'ar': 'حفظ'},
   'cancel': {'en': 'Cancel', 'ar': 'إلغاء'},
   'delete': {'en': 'Delete', 'ar': 'حذف'},
+  'deleted': {'en': 'Entry deleted.', 'ar': 'حُذف السجل.'},
+  'undo': {'en': 'Undo', 'ar': 'تراجع'},
   'history': {'en': 'History', 'ar': 'السجل'},
   'no_entries': {'en': 'Nothing recorded yet.', 'ar': 'لا توجد تسجيلات بعد.'},
   'stats': {'en': 'Summary', 'ar': 'الملخص'},
@@ -130,4 +134,36 @@ String t(String key, String lang) {
   final row = uiStrings[key];
   if (row == null) return key;
   return row[lang] ?? row['en'] ?? key;
+}
+
+/// "5 entries" / "5 تسجيلات" / "12 تسجيلاً". A counted noun agrees with the
+/// number, and the Arabic rule is not the English one: 3 to 10 take the plural,
+/// 11 and up the singular accusative. "12 تسجيلات" reads as a machine
+/// translation to anyone who speaks Arabic.
+String entriesCount(int n, String lang) => countWithUnit(
+      n,
+      lang,
+      one: 'تسجيل واحد',
+      two: 'تسجيلان',
+      few: 'تسجيلات',
+      many: 'تسجيلاً',
+      singular: 'entry',
+      plural: 'entries',
+    );
+
+/// "9 of 36 steps completed" / "9 من 36 خطوة مكتملة".
+String stepsDone(int done, int total, String lang) {
+  if (lang == 'ar') {
+    // Under three the dual and the singular carry the number themselves, and
+    // "2 من 2 خطوتين" is not how it is said.
+    if (total == 1) return done == 1 ? 'خطوة واحدة مكتملة' : 'خطوة واحدة، لم تكتمل';
+    if (total == 2) {
+      return done == 2 ? 'اكتملت الخطوتان' : '${lat(done)} من خطوتين مكتملة';
+    }
+    final unit = arUnit(total,
+        one: 'خطوة', two: 'خطوتين', few: 'خطوات', many: 'خطوة');
+    return '${lat(done)} من ${lat(total)} $unit مكتملة';
+  }
+  if (total == 1) return done == 1 ? 'the only step is done' : '1 step, not done';
+  return '${lat(done)} of ${lat(total)} steps completed';
 }
