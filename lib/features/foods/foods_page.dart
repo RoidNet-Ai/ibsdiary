@@ -30,6 +30,17 @@ class _FoodsPageState extends State<FoodsPage> {
     'free': ['Low FODMAP', 'منخفض'],
   };
 
+  /// A letter per group, so the badge reads without relying on colour.
+  static const _marks = <String, String>{
+    'fructans': 'F',
+    'gos': 'G',
+    'lactose': 'L',
+    'fructose': 'Fr',
+    'sorbitol': 'S',
+    'mannitol': 'M',
+    'free': 'OK',
+  };
+
   Color _tone(String group, ColorScheme scheme) {
     switch (group) {
       case 'free':
@@ -131,15 +142,15 @@ class _FoodsPageState extends State<FoodsPage> {
                     children: [
                       Text(
                         lang == 'ar'
-                            ? '${lat(spec.foods.length)} طعاماً موزعة على ست مجموعات'
-                            : '${lat(spec.foods.length)} foods across six groups',
+                            ? '${lat(spec.foods.length)} طعاماً: ست مجموعات فودماب وقائمة منخفضة'
+                            : '${lat(spec.foods.length)} foods: six FODMAP groups and the low-FODMAP list',
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         lang == 'ar'
-                            ? 'كل قطعة في الطبق مجموعة. اضغط المجموعة أدناه لترى أطعمةها.'
-                            : 'Each slice of the plate is one group. Tap a group below to see its foods.',
+                            ? 'كل قطعة مجموعة، وحجمها بعدد أطعمتها. اضغط مجموعة أدناه.'
+                            : 'Each slice is one group, sized by its foods. Tap a group below.',
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
@@ -167,11 +178,20 @@ class _FoodsPageState extends State<FoodsPage> {
                       return ListTile(
                         contentPadding: const EdgeInsets.symmetric(vertical: 6),
                         leading: Container(
-                          width: 10,
-                          height: 34,
+                          width: 30,
+                          height: 30,
+                          alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: tone,
-                            borderRadius: BorderRadius.circular(6),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            _marks[food.group] ?? '?',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
                         ),
                         title: Text(food.name(lang),
