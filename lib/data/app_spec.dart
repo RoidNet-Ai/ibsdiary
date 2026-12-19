@@ -1286,7 +1286,7 @@ const AppSpec spec = AppSpec(
         ),
         Item(
           titleEn: 'Slow breathing before a meal, two minutes',
-          titleAr: 'تنفس بطيء قبل الطعام، دقيقتان',
+          titleAr: 'تنفّس ببطء قبل الطعام، دقيقتان',
           bodyEn: 'Breathing at six breaths a minute for two minutes before eating shifts the body out of fight-or-flight, which is the state in which the gut stops moving properly.',
           bodyAr: 'التنفس بست أنفاس في الدقيقة لدقيقتين قبل الأكل ينقل الجسم خارج حالة القتال أو الهرب، وهي الحالة التي تتوقف فيها الأمعاء عن الحركة السليمة.',
           source: Source('NICE CG61: irritable bowel syndrome', 'https://www.nice.org.uk/guidance/cg61'),
