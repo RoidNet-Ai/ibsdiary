@@ -27,6 +27,19 @@ void main() {
     }
   });
 
+  test('a note does not carry an amount the source did not give', () {
+    // The amount belongs in the portion chip, where it names its source. A
+    // quantity word in a note is a portion claim with nothing behind it.
+    final quantity = RegExp(
+        r'(a large|a small|a little|a generous|a bowl|a glass|a pot|'
+        r'a handful|a few slices|plenty|spoonful)',
+        caseSensitive: false);
+    for (final food in spec.foods) {
+      expect(quantity.hasMatch(food.noteEn), isFalse,
+          reason: 'note carries a quantity: ${food.nameEn}');
+    }
+  });
+
   test('no food name carries a portion in it', () {
     // "Lentils, half a cup" reads as advice in a name, and the number in it
     // was not from any source. The portion belongs in the portion field.
