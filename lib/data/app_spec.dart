@@ -14,6 +14,7 @@ const AppSpec spec = AppSpec(
   introAr: 'سجل مبني على منهج الفودماب التدريجي: أسبوعان من التسجيل الصادق، ثم مرحلة تقييد قصيرة، ثم إعادة إدخال مجموعة طعام واحدة في كل مرة لتعرف مسبباتك بدل التخمين.',
   hasSignature: true,
   hasSound: false,
+  hasMedicines: false,
   signatureTitleEn: 'Reintroduction board',
   signatureTitleAr: 'لوحة إعادة الإدخال',
   reportTitleEn: 'Two-week summary',
