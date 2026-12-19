@@ -54,11 +54,6 @@ class SignatureSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          lang == 'ar' ? 'لوحة إعادة الإدخال' : 'Reintroduction board',
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        const SizedBox(height: 4),
-        Text(
           lang == 'ar'
               ? 'اضغط المجموعة لتغيير حالتها. اختبر واحدة في كل مرة، ثلاثة أيام لكل طعام.'
               : 'Tap a group to change its state. Test one at a time, three days per food.',
