@@ -24,6 +24,7 @@ flutter test
 - Monash University FODMAP program: https://www.monashfodmap.com/
 - NHS: Irritable bowel syndrome: https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/
 - Bristol stool form scale (NHS description): https://www.nhs.uk/conditions/constipation/
+- NHS Gloucestershire Hospitals: The low FODMAP diet: https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf
 
 ## Status
 

@@ -101,6 +101,10 @@ class FoodEntry {
     required this.group,
     required this.noteEn,
     required this.noteAr,
+    this.portionEn = '',
+    this.portionAr = '',
+    this.sourceName = '',
+    this.sourceUrl = '',
   });
 
   final String nameEn;
@@ -111,8 +115,19 @@ class FoodEntry {
   final String noteEn;
   final String noteAr;
 
+  /// The amount a published source gives for this food, empty when that source
+  /// gives none. Never a number this app made up.
+  final String portionEn;
+  final String portionAr;
+
+  /// The source the portion comes from: named, with the page it was read from.
+  final String sourceName;
+  final String sourceUrl;
+
   String name(String lang) => lang == 'ar' ? nameAr : nameEn;
   String note(String lang) => lang == 'ar' ? noteAr : noteEn;
+  String portion(String lang) => lang == 'ar' ? portionAr : portionEn;
+  bool get hasPortion => portionEn.isNotEmpty || portionAr.isNotEmpty;
 }
 
 class AppSpec {
