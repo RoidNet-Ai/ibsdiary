@@ -4,7 +4,7 @@ IBS food and symptom diary with a staged low-FODMAP program, Bristol stool log a
 
 - Package: `com.roidnet.ibsdiary`
 - Name: IBS Food & Symptom Diary / سجل القولون العصبي والطعام
-- Content: 86 guide entries in English and Arabic, 13 sections, 10 programme weeks, 5 log fields.
+- Content: 91 guide entries in English and Arabic, 14 sections, 10 programme weeks, 5 log fields.
 - Languages: English and Arabic, full RTL, Latin digits.
 - Storage: on device only (shared_preferences). No account, no network calls, no analytics, no ads.
 
