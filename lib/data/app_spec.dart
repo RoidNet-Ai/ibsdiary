@@ -52,7 +52,7 @@ const AppSpec spec = AppSpec(
     ),
     FoodEntry(
       nameEn: 'Spring onion, green part',
-      nameAr: 'بصل أخضر، الورق',
+      nameAr: 'بصل أخضر، الأوراق',
       group: 'free',
       noteEn: 'The green tops are on the sheet\'s suitable list; the white bulb is not.',
       noteAr: 'الأوراق الخضراء في قائمة المقبول عند المصدر، والجزء الأبيض ليس كذلك.',
@@ -66,7 +66,7 @@ const AppSpec spec = AppSpec(
       nameAr: 'خبز القمح',
       group: 'fructans',
       noteEn: 'Wheat bread is on the avoid list. The bread the sheet lists as suitable is 100% spelt sourdough.',
-      noteAr: 'خبز القمح في قائمة التجنب، والخبز الذي يذكره المصدر كمقبول هو خبز الحامض من دقيق الحنطة الكامل.',
+      noteAr: 'خبز القمح في قائمة التجنب، والخبز الذي يذكره المصدر كمقبول هو خبز مخمّر من دقيق الحنطة الكامل.',
     ),
     FoodEntry(
       nameEn: 'Sourdough bread',
@@ -208,7 +208,7 @@ const AppSpec spec = AppSpec(
       nameAr: 'حليب بقري',
       group: 'lactose',
       noteEn: 'Cow\'s milk is on the high-lactose list. Lactose-free milk removes the question.',
-      noteAr: 'حليب البقر في قائمة اللاكتوز العالي، وهناك حليب خالٍ من اللاكتوز بديلاً عنه.',
+      noteAr: 'حليب البقر في قائمة اللاكتوز العالي، وهناك حليب خالٍ من اللاكتوز بديلٌ عنه.',
       portionEn: '¼ cup (50 ml) at a time',
       portionAr: 'ربع كوب (50 مل) في المرة',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
@@ -540,7 +540,7 @@ const AppSpec spec = AppSpec(
       nameAr: 'بطاطس',
       group: 'free',
       noteEn: 'White potato is on the suitable list, boiled or baked.',
-      noteAr: 'البطاطا البيضاء في قائمة المقبول، مسلوقة أو مخبوزة.',
+      noteAr: 'البطاطس البيضاء في قائمة المقبول، مسلوقة أو مخبوزة.',
       portionEn: '80 g (3-4 tbsp)',
       portionAr: '80 غم (من 3 إلى 4 ملاعق كبيرة)',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
@@ -630,7 +630,7 @@ const AppSpec spec = AppSpec(
       nameAr: 'حلتيت',
       group: 'free',
       noteEn: 'The sheet names asafoetida as a way to get the onion note without onion.',
-      noteAr: 'المصدر يذكر الأشقاق طريقةً لنكهة البصل دون بصل.',
+      noteAr: 'المصدر يذكر الحلتيت طريقةً لنكهة البصل دون بصل.',
     ),
     FoodEntry(
       nameEn: 'Honey',
@@ -672,7 +672,7 @@ const AppSpec spec = AppSpec(
       nameAr: 'شاي نعناع',
       group: 'free',
       noteEn: 'Peppermint tea is not on the avoid list; the sheet asks you to check herbal teas for fruit.',
-      noteAr: 'شاي النعناع ليس في قائمة التجنب، والمصدر يطلب التحقق من الأعشاب بحثاً عن فواكه.',
+      noteAr: 'شاي النعناع ليس في قائمة التجنب، والمصدر يطلب التحقق من شاي الأعشاب بحثاً عن فواكه.',
     ),
     FoodEntry(
       nameEn: 'Almonds',
@@ -796,7 +796,7 @@ const AppSpec spec = AppSpec(
     Section(
       id: 'how',
       titleEn: 'How to keep a diary that means something',
-      titleAr: 'كيف تحفظ سجلاً مفيداً',
+      titleAr: 'كيف تحتفظ بسجل مفيد',
       subtitleEn: '',
       subtitleAr: '',
       items: [
@@ -1159,14 +1159,14 @@ const AppSpec spec = AppSpec(
           titleEn: 'Mannitol: mushrooms, cauliflower, celery',
           titleAr: 'المانيتول: المشروم والقرنبيط والكرفس',
           bodyEn: 'The other common polyol, and one people rarely suspect because the foods are vegetables. Mushrooms are the usual culprit.',
-          bodyAr: 'البوليّ الآخر وهو من يقلّ اتهامه لأن الأطعمة خضار. المشروم هو المتهم المعتاد.',
+          bodyAr: 'البوليّ الآخر ونادراً ما يُشتبه به لأن الأطعمة خضار. المشروم هو المتهم المعتاد.',
           source: Source('Monash FODMAP: polyols', 'https://www.monashfodmap.com/'),
         ),
         Item(
           titleEn: 'The low-FODMAP foods worth leaning on',
           titleAr: 'أطعمة منخفضة الفودماب يُعتمد عليها',
           bodyEn: 'Rice, oats, potatoes, carrots, courgette, spinach, bananas, oranges, grapes, hard cheese, plain meat and fish, eggs and tofu. A diet built only on what you cannot eat is not a diet.',
-          bodyAr: 'الأرز والشوفان والبطاطا والجزر والكوسا والسبانخ والموز والبرتقال والعنب والجبن الصلب واللحم والسمك والبيض والتوفو. حمية مبنية على الممنوع فقط ليست حمية.',
+          bodyAr: 'الأرز والشوفان والبطاطس والجزر والكوسا والسبانخ والموز والبرتقال والعنب والجبن الصلب واللحم والسمك والبيض والتوفو. حمية مبنية على الممنوع فقط ليست حمية.',
           source: Source('Monash FODMAP: food lists', 'https://www.monashfodmap.com/'),
         ),
         Item(
@@ -1245,7 +1245,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Do not test while travelling or stressed',
           titleAr: 'لا تختبر أثناء السفر أو التوتر',
           bodyEn: 'A test week needs a normal week around it, or the result is about the trip. Plan the tests for ordinary weeks.',
-          bodyAr: 'أسبوع الاختبار يحتاج أسبوعاً عادياً حوله وإلا كان النتيجة عن الرحلة. خطط الاختبارات لأسابيع عادية.',
+          bodyAr: 'أسبوع الاختبار يحتاج أسبوعاً عادياً حوله وإلا كانت النتيجة عن الرحلة. خطط الاختبارات لأسابيع عادية.',
           source: Source('Monash FODMAP', 'https://www.monashfodmap.com/'),
         ),
         Item(
@@ -1319,12 +1319,12 @@ const AppSpec spec = AppSpec(
           titleEn: 'Onion and garlic are the two that matter most',
           titleAr: 'البصل والثوم هما الأهم',
           bodyEn: 'Between them they carry the fructans in almost every savoury dish. The fix is not to give up the cuisine: use the green tops of spring onion, garlic-infused oil, and a pinch of asafoetida, and the base tastes like itself.',
-          bodyAr: 'بينهما يحملان الفركتان في كل طبق مالح تقريباً. الحل ليس ترك المطبخ: استخدم ورق البصل الأخضر وزيت الثوم المنقوع ورشة حلتيت، فيبقى الطعم كما هو.',
+          bodyAr: 'بينهما يحملان الفركتان في كل طبق مالح تقريباً. الحل ليس ترك المطبخ: استخدم أوراق البصل الأخضر وزيت الثوم المنقوع ورشة حلتيت، فيبقى الطعم كما هو.',
           source: Source('Monash University: low FODMAP diet', 'https://www.monashfodmap.com/'),
         ),
         Item(
           titleEn: 'Stock cubes hide onion and garlic powder',
-          titleAr: 'مكعبات المرقة تخفي البصل والثوم المجفف',
+          titleAr: 'مكعبات المرقة تخفي البصل والثوم البودرة',
           bodyEn: 'Read the label once and you will find it in almost every cube and soup powder. Home stock, or a cube without onion and garlic, is the quiet fix.',
           bodyAr: 'اقرأ الملصق مرة وستجده في كل مكعب ومسحوق شوربة تقريباً. مرقة البيت أو مكعب بلا بصل وثوم هو الحل الهادئ.',
           source: Source('NHS: irritable bowel syndrome', 'https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/'),
@@ -1442,7 +1442,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Sleep is part of the treatment, not a luxury',
           titleAr: 'النوم جزء من العلاج لا رفاهية',
           bodyEn: 'Poor sleep raises pain sensitivity the next day. The same two weeks you spend on the diet are the two weeks to fix the bedtime, because both act on the same loop.',
-          bodyAr: 'النوم السيئ يرفع حساسية الألم في اليوم التالي. الأسبوعان اللذان تصرفهما على النظام هما نفسها لإصلاح موعد النوم، لأن كليهما يعمل على الحلقة نفسها.',
+          bodyAr: 'النوم السيئ يرفع حساسية الألم في اليوم التالي. الأسبوعان اللذان تصرفهما على النظام هما نفس الأسبوعين لإصلاح موعد النوم، لأن كليهما يعمل على الحلقة نفسها.',
           source: Source('NHS: insomnia', 'https://www.nhs.uk/conditions/insomnia/'),
         ),
         Item(
