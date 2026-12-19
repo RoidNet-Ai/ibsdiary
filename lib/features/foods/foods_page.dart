@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/l10n/strings.dart';
+import '../../core/l10n/digits.dart';
 import '../../core/state/app_state.dart';
 import '../../data/app_spec.dart';
 
@@ -103,6 +103,51 @@ class _FoodsPageState extends State<FoodsPage> {
               ],
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 96,
+                  height: 96,
+                  child: CustomPaint(
+                    painter: _PlatePainter(
+                      counts: {
+                        for (final entry in _groupLabels.keys)
+                          entry: spec.foods.where((f) => f.group == entry).length,
+                      },
+                      tones: {
+                        for (final entry in _groupLabels.keys)
+                          entry: _tone(entry, scheme),
+                      },
+                      base: scheme.surfaceContainerHighest,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        lang == 'ar'
+                            ? '${lat(spec.foods.length)} طعاماً موزعة على ست مجموعات'
+                            : '${lat(spec.foods.length)} foods across six groups',
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        lang == 'ar'
+                            ? 'كل قطعة في الطبق مجموعة. اضغط المجموعة أدناه لترى أطعمةها.'
+                            : 'Each slice of the plate is one group. Tap a group below to see its foods.',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 4),
           Expanded(
             child: foods.isEmpty
@@ -113,7 +158,7 @@ class _FoodsPageState extends State<FoodsPage> {
                     ),
                   )
                 : ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                     itemCount: foods.length,
                     separatorBuilder: (context, index) => const Divider(height: 1),
                     itemBuilder: (context, index) {
@@ -142,16 +187,53 @@ class _FoodsPageState extends State<FoodsPage> {
                     },
                   ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            child: Text(
-              t('offline_note', lang),
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ),
         ],
       ),
     );
   }
+}
+
+
+/// A plate seen from above, divided into one slice per FODMAP group, with the
+/// slice area in proportion to how many foods the app carries for that group.
+/// Generated, not an asset: no licence, no file, and it changes with the data.
+class _PlatePainter extends CustomPainter {
+  _PlatePainter({required this.counts, required this.tones, required this.base});
+
+  final Map<String, int> counts;
+  final Map<String, Color> tones;
+  final Color base;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final centre = Offset(size.width / 2, size.height / 2);
+    final radius = size.shortestSide / 2;
+    final total = counts.values.fold<int>(0, (sum, value) => sum + value);
+    canvas.drawCircle(centre, radius, Paint()..color = base);
+    if (total == 0) return;
+    var start = -1.5707963267948966;
+    for (final entry in counts.entries) {
+      final sweep = (entry.value / total) * 6.283185307179586;
+      if (sweep > 0) {
+        canvas.drawArc(
+          Rect.fromCircle(center: centre, radius: radius),
+          start,
+          sweep,
+          true,
+          Paint()..color = tones[entry.key] ?? base,
+        );
+      }
+      start += sweep;
+    }
+    // an inner disc turns the pie into a plate with a rim
+    canvas.drawCircle(
+      centre,
+      radius * 0.34,
+      Paint()..color = base,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _PlatePainter old) =>
+      old.counts != counts || old.base != base;
 }

@@ -100,6 +100,10 @@ class HomePage extends StatelessWidget {
               ),
             ),
           ],
+          if (spec.weeks.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            _WeekCard(state: state),
+          ],
           if (total > 0) ...[
             const SectionLabel(''),
             Card(
@@ -246,6 +250,118 @@ class _RedFlagPage extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+
+/// Which week of the programme the person is in, worked out from a start date,
+/// and the next step of that week. The programme page is the reference; this
+/// card is the only thing most days need.
+class _WeekCard extends StatelessWidget {
+  const _WeekCard({required this.state});
+
+  final AppState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = state.lang;
+    final start = state.dateFlag('programme_start');
+    final scheme = Theme.of(context).colorScheme;
+    if (start == null) {
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(lang == 'ar' ? 'أي أسبوع أنت فيه؟' : 'Which week are you in?',
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
+              const SizedBox(height: 4),
+              Text(
+                lang == 'ar'
+                    ? 'حدد تاريخ البداية ليعرض التطبيق خطوة اليوم بدل أن تعد الأسابيع بنفسك.'
+                    : "Set the start date and the app shows today's step instead of asking you to count weeks.",
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: FilledButton.tonal(
+                  onPressed: () async {
+                    final picked = await showDatePicker(
+                      context: context,
+                      initialDate: DateTime.now(),
+                      firstDate: DateTime.now().subtract(const Duration(days: 400)),
+                      lastDate: DateTime.now(),
+                    );
+                    if (picked != null) {
+                      await state.setDateFlag('programme_start', picked);
+                    }
+                  },
+                  child: Text(lang == 'ar' ? 'حدد التاريخ' : 'Set the date'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    final days = DateTime.now().difference(start).inDays;
+    final weekIndex = (days ~/ 7).clamp(0, spec.weeks.length - 1);
+    final week = spec.weeks[weekIndex];
+    var nextIndex = 0;
+    for (var i = 0; i < week.steps.length; i++) {
+      if (!state.isStepDone('w${weekIndex}s$i')) {
+        nextIndex = i;
+        break;
+      }
+    }
+    var allDone = true;
+    for (var i = 0; i < week.steps.length; i++) {
+      if (!state.isStepDone('w${weekIndex}s$i')) allDone = false;
+    }
+    return Card(
+      color: scheme.secondaryContainer.withValues(alpha: 0.4),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 12, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '${lang == 'ar' ? 'الأسبوع' : 'Week'} ${lat(weekIndex + 1)} · ${week.title(lang)}',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ),
+                Pill('${lat(days + 1)} ${lang == 'ar' ? 'يوم' : 'days'}'),
+              ],
+            ),
+            const SizedBox(height: 6),
+            if (allDone)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  lang == 'ar'
+                      ? 'أنجزت خطوات هذا الأسبوع. الأسبوع القادم يبدأ وحده.'
+                      : "This week's steps are done. The next week starts on its own.",
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              )
+            else
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: false,
+                onChanged: (_) => state.toggleStep('w${weekIndex}s$nextIndex'),
+                title: Text(week.steps[nextIndex].title(lang)),
+                subtitle: Text(lang == 'ar' ? 'خطوة اليوم' : "Today's step"),
+              ),
+          ],
+        ),
       ),
     );
   }
