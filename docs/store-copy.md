@@ -5,7 +5,8 @@ Copy is final for both stores. Nothing here is uploaded: the repo only holds the
 ## English
 
 - App name (24 chars): IBS Food & Symptom Diary
-- Subtitle / short description (78 chars): Low-FODMAP stages, Bristol stool log and a two-week report for your dietitian.
+- App Store subtitle (29 chars): Low-FODMAP stages and a diary
+- Play short description (78 chars): Low-FODMAP stages, Bristol stool log and a two-week report for your dietitian.
 - Keywords: ibs diet, low fodmap, fodmap diet, ibs tracker, ibs symptom tracker, gut diary
 
 Full description:
@@ -20,14 +21,15 @@ The guide covers the groups that cause most trouble, the four names that hide on
 
 A two-week summary, ready to copy, condenses the diary into one page for a ten-minute appointment.
 
-Works offline. No account and no cloud: your entries stay on the phone. The free version shows one non-personalised banner ad, and Pro removes it. English and Arabic with full right-to-left layout.
+Works offline. No account and no cloud: your entries stay on the phone. The app carries one non-personalised banner ad, and the lifetime purchase removes it. English and Arabic with full right-to-left layout.
 
 This is a diary and general dietary information, not a medical device, and it does not replace a dietitian or doctor.
 
 ## Arabic
 
 - App name (26 chars): سجل القولون العصبي والطعام
-- Subtitle / short description (59 chars): مراحل الفودماب وسجل بريستول وملخص أسبوعين لاختصاصي التغذية.
+- App Store subtitle (19 chars): مراحل الفودماب وسجل
+- Play short description (59 chars): مراحل الفودماب وسجل بريستول وملخص أسبوعين لاختصاصي التغذية.
 - Keywords: القولون العصبي, حمية فودماب, سجل الطعام, انتفاخ, ألم البطن, سجل الأعراض
 
 Full description:
@@ -42,7 +44,7 @@ Full description:
 
 وملخص أسبوعين جاهز للنسخ يجمع السجل في صفحة واحدة لموعد عشر دقائق.
 
-يعمل دون إنترنت. لا حساب ولا سحابة: تسجيلاتك تبقى على الهاتف. النسخة المجانية تعرض إعلاناً واحداً غير مخصص، وبرو تزيله. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
+يعمل دون إنترنت. لا حساب ولا سحابة: تسجيلاتك تبقى على الهاتف. يحمل التطبيق إعلاناً واحداً غير مخصص، والشراء لمرة واحدة يزيله. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
 
 هذا سجل ومعلومات غذائية عامة وليس جهازاً طبياً ولا يستبدل اختصاصي التغذية أو الطبيب.
 
