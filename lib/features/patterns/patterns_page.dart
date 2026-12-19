@@ -1,0 +1,228 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/l10n/digits.dart';
+import '../../core/state/app_state.dart';
+import 'patterns.dart';
+
+/// The pattern screen: the last two weeks of the person's own scores as a
+/// chart, and the foods that were logged on the worse days. It ranks his
+/// record; it does not diagnose him, and it says so.
+class PatternsPage extends StatelessWidget {
+  const PatternsPage({super.key, required this.state});
+
+  final AppState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = state.lang;
+    final ar = lang == 'ar';
+    final scheme = Theme.of(context).colorScheme;
+    final now = DateTime.now();
+    final entries = state.showExample ? _exampleEntries(now, ar) : state.entries;
+    final days = lastDays(entries, now: now);
+    final stats = foodStats(days);
+    final scale = days.isEmpty
+        ? 1.0
+        : days.map((day) => day.score).reduce((a, b) => a > b ? a : b);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(ar ? 'الأنماط' : 'Patterns')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+        children: [
+          Text(
+            ar
+                ? 'هذا سجلك أنت، لا تشخيص. يجمع درجاتك اليومية ويرتّب الأطعمة التي سجّلتها في أيامك الأسوأ، لتأخذها إلى طبيبك أو أخصائي التغذية.'
+                : 'This is your own record, not a diagnosis. It adds up your daily scores and ranks the foods you logged on your worse days, so you can take it to your doctor or dietitian.',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 14),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    ar ? 'آخر 14 يوماً' : 'The last 14 days',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    ar
+                        ? 'كل عمود يوم، وطوله متوسط الألم والانتفاخ فيه'
+                        : 'One column per day, as tall as the day\'s mean pain and bloating',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 12),
+                  if (days.isEmpty)
+                    Text(
+                      ar
+                          ? 'لا توجد أيام مسجلة في الأسبوعين الماضيين.'
+                          : 'No days logged in the past two weeks.',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    )
+                  else
+                    SizedBox(
+                      height: 110,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          for (final day in days.reversed)
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 2),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      lat(day.score.toStringAsFixed(1)),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall
+                                          ?.copyWith(fontSize: 9),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Container(
+                                      height: scale == 0
+                                          ? 4
+                                          : (day.score / scale) * 72 + 4,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(4),
+                                        color: day.score >= scale * 0.66
+                                            ? scheme.error
+                                            : day.score >= scale * 0.33
+                                                ? scheme.tertiary
+                                                : scheme.primary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          if (stats.isNotEmpty) ...[
+            Text(
+              ar ? 'أطعمة ظهرت في أيامك الأسوأ' : 'Foods logged on your worse days',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 6),
+            for (final stat in stats.take(6))
+              Card(
+                margin: const EdgeInsets.only(bottom: 8),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              stat.food,
+                              style: const TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            Text(
+                              ar
+                                  ? 'سُجّل في ${lat(stat.days)} ${stat.days == 1 ? 'يوم' : 'أيام'}'
+                                  : 'logged on ${stat.days} ${stat.days == 1 ? 'day' : 'days'}',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            ar
+                                ? 'مع الطعام ${lat(stat.meanWith.toStringAsFixed(1))}'
+                                : 'with ${stat.meanWith.toStringAsFixed(1)}',
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          Text(
+                            ar
+                                ? 'بدونه ${lat(stat.meanWithout.toStringAsFixed(1))}'
+                                : 'without ${stat.meanWithout.toStringAsFixed(1)}',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ] else if (days.isNotEmpty)
+            Text(
+              ar
+                  ? 'لم تسجّل طعاماً مشبوهاً في هذه الأيام، فليس هناك ما يُرتَّب. اكتب الطعام في حقل الطعام المشبوه عند التسجيل.'
+                  : 'No suspect food was logged on these days, so there is nothing to rank. Write the food in the suspect-food field when you log.',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          const SizedBox(height: 8),
+          for (final day in days.take(14))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 56,
+                    child: Text(
+                      '${lat(day.day.day.toString().padLeft(2, '0'))}/${lat(day.day.month.toString().padLeft(2, '0'))}',
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 44,
+                    child: Text(
+                      lat(day.score.toStringAsFixed(1)),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      day.foods.isEmpty
+                          ? (ar ? 'بلا طعام مذكور' : 'no food noted')
+                          : day.foods.join(' · '),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// The first-run sample: five days with foods and scores, so the chart and
+  /// the ranking show what they do before there is a real record.
+  List<LogEntry> _exampleEntries(DateTime now, bool ar) {
+    final sample = <(int, int, int, String)>[
+      (0, 7, 6, ar ? 'بصل' : 'Onion'),
+      (1, 6, 5, ar ? 'بصل' : 'Onion'),
+      (2, 2, 1, ar ? 'أرز' : 'Rice'),
+      (3, 8, 7, ar ? 'حليب' : 'Milk'),
+      (4, 3, 2, ar ? 'أرز' : 'Rice'),
+    ];
+    return [
+      for (final row in sample)
+        LogEntry(
+          date: now.subtract(Duration(days: row.$1, hours: 2)),
+          values: {
+            'pain': row.$2,
+            'bloating': row.$3,
+            'trigger': row.$4,
+            'stress': 4,
+          },
+        ),
+    ];
+  }
+}

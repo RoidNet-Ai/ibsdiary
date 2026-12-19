@@ -8,6 +8,7 @@ import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
 import '../about/about_page.dart';
 import '../foods/foods_page.dart';
+import '../patterns/patterns_page.dart'; // PATTERNS
 import '../guide/guide_page.dart';
 import '../log/log_page.dart';
 import '../program/program_page.dart';
@@ -167,6 +168,23 @@ class HomePage extends StatelessWidget {
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(builder: (_) => FoodsPage(state: state)),
+                    ),
+                  ),
+                // PATTERNS
+                if (spec.hasPatterns)
+                  ListTile(
+                    leading: const Icon(Icons.insights_outlined),
+                    title: Text(lang == 'ar' ? 'الأنماط' : 'Patterns'),
+                    subtitle: Text(
+                      lang == 'ar'
+                          ? 'أطعمة أيامك الأسوأ، من سجلك'
+                          : 'Foods on your worse days, from your log',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => PatternsPage(state: state),
+                      ),
                     ),
                   ),
                 if (spec.logFields.isNotEmpty)

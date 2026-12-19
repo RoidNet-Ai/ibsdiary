@@ -143,6 +143,7 @@ class AppSpec {
     this.foodTitleAr = '',
     this.hasSound = false,
     this.hasMedicines = false,
+    this.hasPatterns = false,
     this.proHeadlineEn = '',
     this.proHeadlineAr = '',
     this.proBenefitsEn = const [],
@@ -178,6 +179,10 @@ class AppSpec {
   final String foodTitleAr;
   final bool hasSound;
   final bool hasMedicines;
+
+  /// True for the apps whose log carries a scored symptom and a food, and so
+  /// can rank the foods logged on the worse days.
+  final bool hasPatterns;
 
   /// What Pro is for this app, in this app's own terms, and the one line the
   /// appointment sheet opens with. Both come from the spec, so the paywall and

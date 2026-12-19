@@ -15,6 +15,7 @@ const AppSpec spec = AppSpec(
   hasSignature: true,
   hasSound: false,
   hasMedicines: false,
+  hasPatterns: true,
   proHeadlineEn: 'No ads, and one page for the dietitian.',
   proHeadlineAr: 'بلا إعلانات، وصفحة واحدة لأخصائي التغذية.',
   sheetIntroEn: 'Your symptom scores, the foods you noted, and how the weeks went.',
