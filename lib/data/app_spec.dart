@@ -19,6 +19,7 @@ const AppSpec spec = AppSpec(
   proHeadlineAr: 'بلا إعلانات، وصفحة واحدة لأخصائي التغذية.',
   sheetIntroEn: 'Your symptom scores, the foods you noted, and how the weeks went.',
   sheetIntroAr: 'درجات أعراضك، والأطعمة التي دونتها، وكيف مضت الأسابيع.',
+  feminine: false,
   proBenefitsEn: [
     'Your symptom scores and the foods you noted on one sheet',
     'The full diary, not only the last weeks',
@@ -755,7 +756,7 @@ const AppSpec spec = AppSpec(
         Item(
           titleEn: 'The app tracks the stage, not just the food',
           titleAr: 'يتابع التطبيق المرحلة لا الطعام فقط',
-          bodyEn: 'Each week of the programme marks where you are, so you cannot drift into a sixth month of stage one without noticing.',
+          bodyEn: 'Each week of the program marks where you are, so you cannot drift into a sixth month of stage one without noticing.',
           bodyAr: 'كل أسبوع في البرنامج يحدد موقعك، حتى لا تنزلق إلى الشهر السادس من المرحلة الأولى دون أن تلاحظ.',
           source: Source('Monash FODMAP', 'https://www.monashfodmap.com/'),
         ),
@@ -1156,7 +1157,7 @@ const AppSpec spec = AppSpec(
           titleAr: 'انتبه لتحول التقييد إلى اضطراب أكل',
           bodyEn: 'A diet that keeps shrinking, fear of eating out, and weight loss are warning signs. Stop the elimination and get help.',
           bodyAr: 'حمية تستمر في التضيق وخوف من الأكل خارجاً وفقدان وزن علامات تحذير. أوقف الحذف واطلب مساعدة.',
-          source: Source('NICE CG61: eating behaviour', 'https://www.nice.org.uk/guidance/cg61'),
+          source: Source('NICE CG61: eating behavior', 'https://www.nice.org.uk/guidance/cg61'),
         ),
         Item(
           titleEn: 'Fibre type matters more than fibre amount',
@@ -1372,7 +1373,7 @@ const AppSpec spec = AppSpec(
         Item(
           titleEn: 'Some diarrhoea is bile acid, and it is treatable',
           titleAr: 'بعض الإسهال حمض صفراوي وقابل للعلاج',
-          bodyEn: 'If diarrhoea persists after meals, wakes you at night, and the standard tests are normal, bile acid diarrhoea is a recognised and treatable cause worth naming at the appointment.',
+          bodyEn: 'If diarrhoea persists after meals, wakes you at night, and the standard tests are normal, bile acid diarrhoea is a recognized and treatable cause worth naming at the appointment.',
           bodyAr: 'إن استمر الإسهال بعد الطعام وأيقظك ليلاً وكانت التحاليل المعتادة طبيعية، فالإسهال الحمضي الصفراوي سبب معروف وقابل للعلاج يستحق ذكره في الموعد.',
           source: Source('NICE CG61: irritable bowel syndrome', 'https://www.nice.org.uk/guidance/cg61'),
         ),

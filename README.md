@@ -1,6 +1,6 @@
 # ibsdiary
 
-IBS food and symptom diary with a staged low-FODMAP programme, Bristol stool log and a two-week baseline you can take to a dietitian.
+IBS food and symptom diary with a staged low-FODMAP program, Bristol stool log and a two-week baseline you can take to a dietitian.
 
 - Package: `com.roidnet.ibsdiary`
 - Name: IBS Food & Symptom Diary / سجل القولون العصبي والطعام

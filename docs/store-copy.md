@@ -15,7 +15,7 @@ IBS Food and Symptom Diary is built around the staged low-FODMAP approach that d
 
 Start with two weeks of ordinary eating, logged daily: pain, bloating, stool type on the Bristol scale, stress and the food you suspect. The app keeps that baseline and compares every later week to it.
 
-The programme then walks the three stages: a short restriction of two to six weeks, reintroduction of one FODMAP group at a time, and personalisation, where you bring back everything your gut tolerates and keep out only what it does not. Most people end up reacting to two or three groups, not all of them, and the app is built to find out which.
+The program then walks the three stages: a short restriction of two to six weeks, reintroduction of one FODMAP group at a time, and personalisation, where you bring back everything your gut tolerates and keep out only what it does not. Most people end up reacting to two or three groups, not all of them, and the app is built to find out which.
 
 The guide covers the groups that cause most trouble, the four names that hide on ingredient lists, how to eat out without stacking three moderate foods into one bad meal, and the habits that help whatever the trigger is.
 
@@ -52,7 +52,7 @@ Full description:
 
 - Today's log with pain and bloating sliders filled
 - The Bristol stool picker with a choice made
-- The eight-week programme with three weeks marked done
+- The eight-week program with three weeks marked done
 - The guide open on the FODMAP groups
 - The two-week summary with averages and worst days
 - The reintroduction screen with one group under test
