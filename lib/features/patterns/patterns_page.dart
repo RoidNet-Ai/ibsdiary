@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/arabic_counts.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/state/app_state.dart';
 import 'patterns.dart';
@@ -26,14 +27,7 @@ class PatternsPage extends StatelessWidget {
         : days.map((day) => day.score).reduce((a, b) => a > b ? a : b);
     // The chart is a calendar, not a list of logged days: an empty day keeps
     // its column so a gap in the record reads as a gap, not as a good day.
-    final byDay = <String, DayScore>{
-      for (final day in days) day.day.toIso8601String(): day,
-    };
-    final today = DateTime(now.year, now.month, now.day);
-    final series = [
-      for (var back = 13; back >= 0; back--)
-        byDay[today.subtract(Duration(days: back)).toIso8601String()],
-    ];
+    final series = scoreSeries(days, now: now);
 
     return Scaffold(
       appBar: AppBar(title: Text(ar ? 'الأنماط' : 'Patterns')),
@@ -147,7 +141,7 @@ class PatternsPage extends StatelessWidget {
                             ),
                             Text(
                               ar
-                                  ? 'سُجّل في ${lat(stat.days)} ${stat.days == 1 ? 'يوم' : 'أيام'}'
+                                  ? 'سُجّل في ${arabicInDays(stat.days)}'
                                   : 'logged on ${stat.days} ${stat.days == 1 ? 'day' : 'days'}',
                               style: Theme.of(context).textTheme.bodySmall,
                             ),

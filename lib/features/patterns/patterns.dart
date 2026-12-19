@@ -128,3 +128,20 @@ double _mean(List<double> values) {
   if (values.isEmpty) return 0;
   return values.reduce((a, b) => a + b) / values.length;
 }
+
+/// The window as a calendar, oldest first, with null for a day that has no
+/// entry, so a bar's position is its date rather than its place in the list.
+List<DayScore?> scoreSeries(
+  List<DayScore> days, {
+  required DateTime now,
+  int window = 14,
+}) {
+  final today = DateTime(now.year, now.month, now.day);
+  final byDay = <String, DayScore>{
+    for (final day in days) day.day.toIso8601String(): day,
+  };
+  return [
+    for (var back = window - 1; back >= 0; back--)
+      byDay[today.subtract(Duration(days: back)).toIso8601String()],
+  ];
+}
