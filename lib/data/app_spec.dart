@@ -101,7 +101,7 @@ const AppSpec spec = AppSpec(
       nameAr: 'كسكس',
       group: 'fructans',
       noteEn: 'Wheat, so fructans, and on the avoid list. Rice or quinoa in its place removes the question.',
-      noteAr: 'قمح، أي فركتان، وفي قائمة التجنب. والأرز أو الكينوا مكانه يزيل السؤال.',
+      noteAr: 'قمح، أي فركتان، وفي قائمة التجنب. ويمكن أن يحل الأرز أو الكينوا مكانه.',
     ),
     FoodEntry(
       nameEn: 'Freekeh',
@@ -129,7 +129,7 @@ const AppSpec spec = AppSpec(
       nameAr: 'عدس',
       group: 'gos',
       noteEn: 'A pulse, so it sits with the beans and pulses the sheet says to avoid. Whether you tolerate it is what your own log answers.',
-      noteAr: 'من البقوليات، فهو مع البقول التي ينصح المصدر بتجنبها. أما تحمّلك له فسجلك هو الذي يجيب.',
+      noteAr: 'من البقوليات، والمصدر يذكر البقوليات في قائمة التجنب. أما تحمّلك لها فسجلك هو الذي يجيب.',
     ),
     FoodEntry(
       nameEn: 'Chickpeas',
@@ -208,7 +208,7 @@ const AppSpec spec = AppSpec(
       nameAr: 'حليب بقري',
       group: 'lactose',
       noteEn: 'Cow\'s milk is on the high-lactose list. Lactose-free milk removes the question.',
-      noteAr: 'حليب البقر في قائمة اللاكتوز العالي، والحليب الخالي من اللاكتوز يزيل السؤال.',
+      noteAr: 'حليب البقر في قائمة اللاكتوز العالي، وهناك حليب خالٍ من اللاكتوز بديلاً عنه.',
       portionEn: '¼ cup (50 ml) at a time',
       portionAr: 'ربع كوب (50 مل) في المرة',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',

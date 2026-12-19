@@ -159,6 +159,12 @@ class AppSpec {
     this.hasSound = false,
     this.hasMedicines = false,
     this.hasPatterns = false,
+    this.hasTrends = false,
+    this.trendCountKey = '',
+    this.trendTagKey = '',
+    this.trendSideKeys = const [],
+    this.trendTitleEn = '',
+    this.trendTitleAr = '',
     this.proHeadlineEn = '',
     this.proHeadlineAr = '',
     this.proBenefitsEn = const [],
@@ -198,6 +204,16 @@ class AppSpec {
   /// True for the apps whose log carries a scored symptom and a food, and so
   /// can rank the foods logged on the worse days.
   final bool hasPatterns;
+
+  /// True for the apps whose log carries a counted symptom and a note, and so
+  /// can draw a fortnight trend of the count and rank the notes written on the
+  /// worse days.
+  final bool hasTrends;
+  final String trendCountKey;
+  final String trendTagKey;
+  final List<String> trendSideKeys;
+  final String trendTitleEn;
+  final String trendTitleAr;
 
   /// What Pro is for this app, in this app's own terms, and the one line the
   /// appointment sheet opens with. Both come from the spec, so the paywall and
