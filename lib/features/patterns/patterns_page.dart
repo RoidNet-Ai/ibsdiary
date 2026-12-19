@@ -79,14 +79,27 @@ class PatternsPage extends StatelessWidget {
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
-                                    Text(
-                                      day == null
-                                          ? ''
-                                          : lat(day.score.toStringAsFixed(1)),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelSmall
-                                          ?.copyWith(fontSize: 9),
+                                    // One column is about eighteen pixels
+                                    // wide on a small phone, so the score
+                                    // label has to shrink to fit rather than
+                                    // wrap: a wrapped label pushed the column
+                                    // past the chart height and overflowed.
+                                    SizedBox(
+                                      width: double.infinity,
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          day == null
+                                              ? ''
+                                              : lat(day.score.toStringAsFixed(1)),
+                                          maxLines: 1,
+                                          softWrap: false,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .labelSmall
+                                              ?.copyWith(fontSize: 9),
+                                        ),
+                                      ),
                                     ),
                                     const SizedBox(height: 2),
                                     Container(
