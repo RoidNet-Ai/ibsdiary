@@ -110,13 +110,16 @@ class PatternsPage extends StatelessWidget {
                                               : (day.score / scale) * 72 + 4,
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(4),
+                                        // One colour for every bar. The
+                                        // height and the printed score carry
+                                        // the reading, so a column means the
+                                        // same thing in a good fortnight and
+                                        // a bad one; a red that darkened as
+                                        // the fortnight got worse would
+                                        // change its meaning under the reader.
                                         color: day == null
                                             ? scheme.outlineVariant
-                                            : day.score >= scale * 0.66
-                                                ? scheme.error
-                                                : day.score >= scale * 0.33
-                                                    ? scheme.tertiary
-                                                    : scheme.primary,
+                                            : scheme.primary,
                                       ),
                                     ),
                                   ],
