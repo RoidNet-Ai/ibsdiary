@@ -13,6 +13,7 @@ const AppSpec spec = AppSpec(
   introEn: 'A diary built around the staged low-FODMAP approach: two weeks of honest baseline, a short restriction phase, then one food group reintroduced at a time so you learn your own triggers instead of guessing.',
   introAr: 'سجل مبني على منهج الفودماب التدريجي: أسبوعان من التسجيل الصادق، ثم مرحلة تقييد قصيرة، ثم إعادة إدخال مجموعة طعام واحدة في كل مرة لتعرف مسبباتك بدل التخمين.',
   hasSignature: true,
+  hasSound: false,
   signatureTitleEn: 'Reintroduction board',
   signatureTitleAr: 'لوحة إعادة الإدخال',
   reportTitleEn: 'Two-week summary',
