@@ -1512,50 +1512,6 @@ const AppSpec spec = AppSpec(
         ),
       ],
     ),
-    Section(
-      id: 'portion_limits',
-      titleEn: 'Portions that carry a limit',
-      titleAr: 'مقادير لها حد أعلى',
-      subtitleEn: '',
-      subtitleAr: '',
-      items: [
-        Item(
-          titleEn: 'A quarter of an avocado, not a whole one',
-          titleAr: 'ربع أفوكادو، لا حبة كاملة',
-          bodyEn: 'The NHS sheet gives a limit of under a quarter of an avocado (about 60 g) at a time. Half an avocado is a different meal from a slice of it, and the sheet treats it that way.',
-          bodyAr: 'تضع ورقة هيئة الصحة البريطانية حداً بأقل من ربع حبة أفوكادو (نحو 60 غم) في المرة. نصف حبة ليس كشريحة منها، والورقة تتعامل معه على هذا الأساس.',
-          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
-        ),
-        Item(
-          titleEn: 'Celery: a third of a stick',
-          titleAr: 'الكرفس: ثلث عود',
-          bodyEn: 'The limit is about a third of a stick (15 g). Celery is easy to eat in quantity in a salad or a soup base without noticing, which is how a low-FODMAP meal turns into a high one.',
-          bodyAr: 'الحد نحو ثلث عود (15 غم). والكرفس يؤكل بكمية في السلطة أو كأساس للحساء دون أن تنتبه، وهكذا تتحول وجبة منخفضة إلى مرتفعة.',
-          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
-        ),
-        Item(
-          titleEn: 'Sweetcorn: one tablespoon',
-          titleAr: 'الذرة الحلوة: ملعقة كبيرة',
-          bodyEn: 'About 15 g. A side of corn is several times that, so corn belongs in a salad by the spoon, not on the plate by the cob.',
-          bodyAr: 'نحو 15 غم. وطبق جانبي من الذرة يزيد على ذلك أضعافاً، فالذرة تُضاف بالملعقة إلى السلطة لا تُقدَّم كوزاً في الطبق.',
-          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
-        ),
-        Item(
-          titleEn: 'Peas: one tablespoon',
-          titleAr: 'البازلاء: ملعقة كبيرة',
-          bodyEn: 'About 20 g. Peas are a GOS food, and a handful of them in a dish is what a serving usually looks like, which is several times the limit the sheet gives.',
-          bodyAr: 'نحو 20 غم. البازلاء من أطعمة GOS، والحصة المعتادة في طبق تكون حفنة، وهي أضعاف الحد الذي تذكره الورقة.',
-          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
-        ),
-        Item(
-          titleEn: 'Three small portions in one meal are one large portion',
-          titleAr: 'ثلاثة مقادير صغيرة في وجبة واحدة مقدار كبير',
-          bodyEn: 'A quarter of an avocado, a spoon of corn and a third of a celery stick each sit under their own limit, and together they are a FODMAP load the same meal has to carry. Keep one limited food per meal while you are working out your tolerance.',
-          bodyAr: 'ربع أفوكادو وملعقة ذرة وثلث عود كرفس كل منها تحت حده، ومجتمعة تصبح حملاً واحداً تحمله الوجبة. أبقِ طعاماً واحداً محدوداً في الوجبة أثناء معرفة مدى تحملك.',
-          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
-        ),
-      ],
-    ),
   ],
   weeks: [
     Week(
@@ -1723,7 +1679,6 @@ const AppSpec spec = AppSpec(
     ),
   ],
   sources: [
-    Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/', labelAr: 'مستشفيات جامعة كامبريدج: حمية فودماب المنخفضة'),
     Source('NICE CG61: Irritable bowel syndrome in adults', 'https://www.nice.org.uk/guidance/cg61'),
     Source('Monash University FODMAP program', 'https://www.monashfodmap.com/'),
     Source('NHS: Irritable bowel syndrome', 'https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/'),

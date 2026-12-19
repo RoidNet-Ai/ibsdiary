@@ -3,9 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/l10n/digits.dart';
 import '../../core/state/app_state.dart';
-import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
-import '../../spec.dart';
 
 /// A searchable food list: one row per food, its FODMAP group, and the portion
 /// note that makes it useful in a kitchen. Built for a phone held in one hand
@@ -156,7 +154,6 @@ class _FoodsPageState extends State<FoodsPage> {
                             : 'Each slice is one group, sized by its foods. Tap a group below.',
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
-
                     ],
                   ),
                 ),
@@ -174,28 +171,10 @@ class _FoodsPageState extends State<FoodsPage> {
                   )
                 : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-                    itemCount: foods.length + 1,
+                    itemCount: foods.length,
                     separatorBuilder: (context, index) => const Divider(height: 1),
                     itemBuilder: (context, index) {
-                      if (index == 0) {
-                        // Why most rows carry no amount. A number the app made
-                        // up would be worse than an empty space, and saying so
-                        // is more useful than leaving the gap unexplained. It
-                        // lives in the list, not the header: in the header it
-                        // pushed the column past the screen at 320 dp.
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: Text(
-                            lang == 'ar'
-                                ? 'حيث لا يذكر المصدر مقداراً لا يعرض التطبيق رقماً من عنده: المقدار المعروض يأتي من ورقة هيئة الصحة البريطانية المذكورة تحت كل طعام.'
-                                : 'Where the source gives no amount the row shows none: the app does not invent a number. Every amount comes from an NHS sheet named under that food.',
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  color: scheme.onSurfaceVariant,
-                                ),
-                          ),
-                        );
-                      }
-                      final food = foods[index - 1];
+                      final food = foods[index];
                       final tone = _tone(food.group, scheme);
                       return ListTile(
                         contentPadding: const EdgeInsets.symmetric(vertical: 6),
@@ -256,7 +235,7 @@ class _FoodsPageState extends State<FoodsPage> {
                                       : () => launchUrl(Uri.parse(food.sourceUrl)),
                                   child: Text(
                                     lang == 'ar'
-                                        ? 'المقدار من: ${sourceLabel(Source(food.sourceName, food.sourceUrl), lang)}'
+                                        ? 'المقدار من: ${food.sourceName}'
                                         : 'Amount from: ${food.sourceName}',
                                     style: Theme.of(context)
                                         .textTheme
