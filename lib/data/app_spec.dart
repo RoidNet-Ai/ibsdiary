@@ -1073,7 +1073,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Blood in the stool',
           titleAr: 'دم في البراز',
           bodyEn: 'Never assume it is a flare. Get it looked at, every time it is new.',
-          bodyAr: 'لا تفترض أبداً أنه انتكاسة. افحصه في كل مرة يكون جديداً.',
+          bodyAr: 'لا تفترض أبداً أنه انتكاسة. اطلب فحصه في كل مرة يكون جديداً.',
           source: Source('NICE CG61: referral', 'https://www.nice.org.uk/guidance/cg61'),
         ),
         Item(
@@ -1701,7 +1701,7 @@ const AppSpec spec = AppSpec(
       titleEn: 'Blood in your stool',
       titleAr: 'دم في البراز',
       bodyEn: 'Fresh or black blood is never assumed to be IBS. Get it checked, especially the first time.',
-      bodyAr: 'الدم الأحمر أو الأسود لا يُفترض أبداً أنه قولون عصبي. افحصه خصوصاً في المرة الأولى.',
+      bodyAr: 'الدم الأحمر أو الأسود لا يُفترض أبداً أنه قولون عصبي. اطلب فحصه خصوصاً في المرة الأولى.',
     ),
     Item(
       titleEn: 'Unintended weight loss',
