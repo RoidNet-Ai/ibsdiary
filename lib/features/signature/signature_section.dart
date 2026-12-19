@@ -10,12 +10,18 @@ class SignatureSection extends StatelessWidget {
   final AppState state;
 
   static const _groups = <List<String>>[
-    ['fructans', 'Fructans', 'فركتان', 'onion, garlic, wheat, inulin'],
-    ['gos', 'GOS', 'غالاكتو', 'lentils, chickpeas, beans'],
-    ['lactose', 'Lactose', 'لاكتوز', 'milk, soft cheese, yoghurt'],
-    ['fructose', 'Excess fructose', 'فركتوز زائد', 'apple, pear, mango, honey'],
-    ['sorbitol', 'Sorbitol', 'سوربيتول', 'stone fruit, avocado, mint'],
-    ['mannitol', 'Mannitol', 'مانيتول', 'mushrooms, cauliflower, celery'],
+    ['fructans', 'Fructans', 'فركتان', 'onion, garlic, wheat, inulin',
+        'بصل، ثوم، قمح، إينولين'],
+    ['gos', 'GOS', 'غالاكتو', 'lentils, chickpeas, beans',
+        'عدس، حمص، فاصولياء'],
+    ['lactose', 'Lactose', 'لاكتوز', 'milk, soft cheese, yoghurt',
+        'حليب، جبن طري، زبادي'],
+    ['fructose', 'Excess fructose', 'فركتوز زائد', 'apple, pear, mango, honey',
+        'تفاح، كمثرى، مانجو، عسل'],
+    ['sorbitol', 'Sorbitol', 'سوربيتول', 'stone fruit, avocado, mint',
+        'فواكه ذات نوى، أفوكادو، نعناع'],
+    ['mannitol', 'Mannitol', 'مانيتول', 'mushrooms, cauliflower, celery',
+        'مشروم، قرنبيط، كرفس'],
   ];
 
   static const _states = ['untested', 'testing', 'tolerated', 'avoid'];
@@ -92,7 +98,7 @@ class SignatureSection extends StatelessWidget {
                               lang == 'ar' ? group[2] : group[1],
                               style: const TextStyle(fontWeight: FontWeight.w700),
                             ),
-                            Text(group[3],
+                            Text(lang == 'ar' ? group[4] : group[3],
                                 style: Theme.of(context).textTheme.bodySmall),
                           ],
                         ),
