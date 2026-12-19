@@ -20,7 +20,7 @@ The guide covers the groups that cause most trouble, the four names that hide on
 
 A two-week summary, ready to copy, condenses the diary into one page for a ten-minute appointment.
 
-Works offline. No account, no cloud, no analytics, no ads. English and Arabic with full right-to-left layout.
+Works offline. No account and no cloud: your entries stay on the phone. The free version shows one non-personalised banner ad, and Pro removes it. English and Arabic with full right-to-left layout.
 
 This is a diary and general dietary information, not a medical device, and it does not replace a dietitian or doctor.
 
@@ -42,7 +42,7 @@ Full description:
 
 وملخص أسبوعين جاهز للنسخ يجمع السجل في صفحة واحدة لموعد عشر دقائق.
 
-يعمل دون إنترنت. لا حساب ولا سحابة ولا تحليلات ولا إعلانات. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
+يعمل دون إنترنت. لا حساب ولا سحابة: تسجيلاتك تبقى على الهاتف. النسخة المجانية تعرض إعلاناً واحداً غير مخصص، وبرو تزيله. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
 
 هذا سجل ومعلومات غذائية عامة وليس جهازاً طبياً ولا يستبدل اختصاصي التغذية أو الطبيب.
 
@@ -59,4 +59,4 @@ Full description:
 
 ## Store declarations
 
-Health declaration: diary and general dietary information, no diagnosis, no treatment claim. Data safety: all data stays on device. Ads: none. Privacy policy required before upload.
+Health declaration: diary and general dietary information, no diagnosis, no treatment claim. Data safety: all data stays on device. Ads: one non-personalised banner, no tracking and no ATT prompt; one lifetime in-app purchase (Pro) removes it and adds the appointment sheet. Privacy policy required before upload.
