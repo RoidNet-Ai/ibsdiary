@@ -24,6 +24,16 @@ class PatternsPage extends StatelessWidget {
     final scale = days.isEmpty
         ? 1.0
         : days.map((day) => day.score).reduce((a, b) => a > b ? a : b);
+    // The chart is a calendar, not a list of logged days: an empty day keeps
+    // its column so a gap in the record reads as a gap, not as a good day.
+    final byDay = <String, DayScore>{
+      for (final day in days) day.day.toIso8601String(): day,
+    };
+    final today = DateTime(now.year, now.month, now.day);
+    final series = [
+      for (var back = 13; back >= 0; back--)
+        byDay[today.subtract(Duration(days: back)).toIso8601String()],
+    ];
 
     return Scaffold(
       appBar: AppBar(title: Text(ar ? 'الأنماط' : 'Patterns')),
@@ -50,8 +60,8 @@ class PatternsPage extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     ar
-                        ? 'كل عمود يوم، وطوله متوسط الألم والانتفاخ فيه'
-                        : 'One column per day, as tall as the day\'s mean pain and bloating',
+                        ? 'كل عمود يوم في الأسبوعين، وطوله متوسط الألم والانتفاخ فيه، والعمود الفارغ يوم بلا تسجيل'
+                        : 'One column per day in the fortnight, as tall as the day\'s mean pain and bloating. An empty column is a day with no entry.',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 12),
@@ -68,7 +78,7 @@ class PatternsPage extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          for (final day in days.reversed)
+                          for (final day in series)
                             Expanded(
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 2),
@@ -76,7 +86,9 @@ class PatternsPage extends StatelessWidget {
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
                                     Text(
-                                      lat(day.score.toStringAsFixed(1)),
+                                      day == null
+                                          ? ''
+                                          : lat(day.score.toStringAsFixed(1)),
                                       style: Theme.of(context)
                                           .textTheme
                                           .labelSmall
@@ -84,16 +96,20 @@ class PatternsPage extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 2),
                                     Container(
-                                      height: scale == 0
-                                          ? 4
-                                          : (day.score / scale) * 72 + 4,
+                                      height: day == null
+                                          ? 3
+                                          : scale == 0
+                                              ? 4
+                                              : (day.score / scale) * 72 + 4,
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(4),
-                                        color: day.score >= scale * 0.66
-                                            ? scheme.error
-                                            : day.score >= scale * 0.33
-                                                ? scheme.tertiary
-                                                : scheme.primary,
+                                        color: day == null
+                                            ? scheme.outlineVariant
+                                            : day.score >= scale * 0.66
+                                                ? scheme.error
+                                                : day.score >= scale * 0.33
+                                                    ? scheme.tertiary
+                                                    : scheme.primary,
                                       ),
                                     ),
                                   ],
