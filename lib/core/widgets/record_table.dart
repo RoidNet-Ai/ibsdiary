@@ -192,9 +192,14 @@ class RecordTable extends StatelessWidget {
     if (numbers.isEmpty) return '';
     final mean = numbers.reduce((a, b) => a + b) / numbers.length;
     final rounded = (mean * 10).round() / 10;
-    return rounded == rounded.roundToDouble()
+    final text = rounded == rounded.roundToDouble()
         ? lat(rounded.toInt())
         : lat(rounded);
+    // A mean over two rows printed beside a mean over five is a number with an
+    // invisible denominator. The count rides with the number, and a full column
+    // stays clean.
+    if (numbers.length >= entries.length) return text;
+    return ltrRun('$text (${lat(numbers.length)})');
   }
 
   String _scaleNote(List<LogField> columns) {
