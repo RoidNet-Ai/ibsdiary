@@ -151,6 +151,20 @@ String entriesCount(int n, String lang) => countWithUnit(
       plural: 'entries',
     );
 
+/// "6 items" / "6 عناصر" - a list's rows, not the diary's records. A section of
+/// the guide holds items; the log holds entries, and Arabic uses a different
+/// word for each (عناصر against تسجيلات).
+String itemsCount(int n, String lang) => countWithUnit(
+      n,
+      lang,
+      one: 'عنصر واحد',
+      two: 'عنصران',
+      few: 'عناصر',
+      many: 'عنصراً',
+      singular: 'item',
+      plural: 'items',
+    );
+
 /// "9 of 36 steps completed" / "9 من 36 خطوة مكتملة".
 String stepsDone(int done, int total, String lang) {
   if (lang == 'ar') {
