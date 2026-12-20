@@ -4,8 +4,8 @@ import 'package:flutter/services.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
+import '../../core/widgets/record_table.dart';
 import '../../data/app_spec.dart';
-import '../../spec.dart';
 
 class ReportPage extends StatelessWidget {
   const ReportPage({super.key, required this.state});
@@ -21,6 +21,29 @@ class ReportPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(spec.name(lang),
+                      style: Theme.of(context).textTheme.titleMedium),
+                  const SizedBox(height: 4),
+                  Text(
+                    lang == 'ar'
+                        ? 'أُعدّ في ${readableDate(DateTime.now(), lang)}'
+                        : 'Prepared ${readableDate(DateTime.now(), lang)}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(_span(lang),
+                      style: const TextStyle(fontWeight: FontWeight.w600)),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
           if (entries.isEmpty)
             Card(
               child: Padding(
@@ -34,13 +57,7 @@ class ReportPage extends StatelessWidget {
               ),
             )
           else
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: SelectableText(lines.join('\n'),
-                    style: const TextStyle(height: 1.6)),
-              ),
-            ),
+            RecordTable(entries: entries, lang: lang, shortLabels: _short),
           const SizedBox(height: 12),
           if (entries.isNotEmpty)
           FilledButton.tonalIcon(
@@ -63,41 +80,31 @@ class ReportPage extends StatelessWidget {
     );
   }
 
+  String _span(String lang) {
+    final entries = state.entries;
+    final count = '${lat(entries.length)} ${t('entries', lang)}';
+    if (entries.isEmpty) return count;
+    final newest = shortDate(entries.first.date, lang);
+    final oldest = shortDate(entries.last.date, lang);
+    if (newest == oldest) return '$count · $newest';
+    return lang == 'ar'
+        ? '$count · من $oldest إلى $newest'
+        : '$count · $oldest to $newest';
+  }
+
+  static const _short = <String, List<String>>{
+    'pain': ['Pain', 'الألم'],
+    'stool': ['Stool', 'البراز'],
+  };
+
   List<String> _buildLines(List<LogEntry> entries, String lang) {
     final lines = <String>[];
     lines.add('${spec.name(lang)} - ${spec.reportTitle(lang)}');
     if (entries.isEmpty) return lines;
-    // The header names the span the report covers rather than a bare count.
-    lines.add('${lat(entries.length)} ${t('entries', lang)}: '
+    lines.add('${t('entries', lang)}: ${lat(entries.length)} '
         '${readableDate(entries.last.date, lang)} - ${readableDate(entries.first.date, lang)}');
-    for (final field in spec.logFields) {
-      final numbers = entries
-          .map((entry) => entry.values[field.key])
-          .whereType<num>()
-          .map((value) => value.toDouble())
-          .toList();
-      if (numbers.isEmpty) continue;
-      final avg = numbers.reduce((a, b) => a + b) / numbers.length;
-      final rounded = (avg * 10).round() / 10;
-      lines.add('${field.label(lang)}: ${t('average', lang)} ${lat(rounded)}');
-    }
     lines.add('');
-    for (final entry in entries.take(30)) {
-      final parts = <String>[readableDate(entry.date, lang)];
-      for (final field in spec.logFields) {
-        final value = entry.values[field.key];
-        if (value == null || value.toString().isEmpty) continue;
-        var text = value.toString();
-        if (field.kind == FieldKind.choice) {
-          for (final choice in field.choices) {
-            if (choice.value == text) text = choice.label(lang);
-          }
-        }
-        parts.add('${field.label(lang)} ${lat(text)}');
-      }
-      if (entry.note.isNotEmpty) parts.add(entry.note);
-      lines.add(parts.join(' | '));
-    }
+    lines.addAll(recordTableLines(entries, lang, shortLabels: _short));
     return lines;
   }
 }
