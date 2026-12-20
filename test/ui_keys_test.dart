@@ -5,21 +5,20 @@ import 'package:ibsdiary/core/l10n/strings.dart';
 /// a key that names one app's subject would appear in all of them. This list is
 /// the contract: if a key is added that is not generic, this fails.
 const _genericKeys = {
-  'app_language', 'english', 'arabic', 'home', 'today', 'programme', 'log',
-  'guide', 'settings', 'about', 'sources', 'disclaimer', 'start_here',
-  'your_progress', 'example_title', 'example_body', 'example_clear', 'week_n',
-  'day_n', 'mark_done', 'done', 'not_started', 'add_entry', 'save', 'cancel',
-  'delete', 'history', 'no_entries', 'stats', 'share_report', 'reset',
-  'reset_confirm', 'reset_done', 'offline_note', 'open_source', 'entries',
+  'app_language', 'english', 'arabic', 'home', 'today', 'programme',
+  'log', 'guide', 'settings', 'about', 'sources', 'disclaimer',
+  'start_here', 'your_progress', 'example_title', 'example_body', 'example_clear', 'week_n',
+  'day_n', 'mark_done', 'done', 'not_started', 'add_entry', 'save',
+  'cancel', 'delete', 'history', 'no_entries', 'stats', 'share_report',
+  'reset', 'reset_confirm', 'reset_done', 'offline_note', 'open_source', 'entries',
   'completed', 'read_more', 'read_less', 'search', 'nothing_found', 'step',
   'notes', 'optional', 'required', 'saved', 'red_flags', 'quick_actions',
   'week_of', 'streak', 'contact', 'understood', 'average', 'of_word',
   'pro_title', 'pro_body', 'pro_no_ads', 'pro_sheet', 'pro_open', 'pro_active',
-  'pro_restore', 'pro_unavailable', 'pro_thanks', 'not_now', 'sheet_title',
-  'sheet_tile_body', 'sheet_prepared', 'sheet_medicines', 'sheet_record',
-  'sheet_ask', 'sheet_locked_title', 'sheet_locked_body', 'ads_note',
-  'deleted', 'undo', 'steps_word', 'pick_date', 'pick_date_f', 'example_clear_f', 'add_entry_f',
-  'read_more_f', 'share_report_f', 'open_source_f',
+  'pro_restore', 'pro_unavailable', 'pro_thanks', 'not_now', 'sheet_title', 'sheet_tile_body',
+  'sheet_prepared', 'sheet_medicines', 'sheet_record', 'sheet_ask', 'sheet_locked_title', 'sheet_locked_body',
+  'ads_note', 'deleted', 'undo', 'steps_word', 'pick_date', 'pick_date_f',
+  'example_clear_f', 'add_entry_f', 'read_more_f', 'share_report_f', 'open_source_f', 'items',
 };
 
 void main() {

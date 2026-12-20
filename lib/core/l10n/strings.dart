@@ -6,6 +6,9 @@ import 'digits.dart';
 /// UI chrome strings. Content lives in data/content.dart; this file only holds
 /// the labels the screens share. Every key must exist in both languages, and
 /// the content test enforces that.
+/// UI chrome strings. Content lives in data/content.dart; this file only holds
+/// the labels the screens share. Every key must exist in both languages, and
+/// the content test enforces that.
 const Map<String, Map<String, String>> uiStrings = {
   'app_language': {'en': 'Language', 'ar': 'اللغة'},
   'english': {'en': 'English', 'ar': 'الإنجليزية'},
@@ -24,7 +27,7 @@ const Map<String, Map<String, String>> uiStrings = {
   'example_title': {'en': 'This is an example', 'ar': 'هذا مثال'},
   'example_body': {
     'en': 'The screen is showing sample entries so you can see how it works. They are not your records and nothing was saved.',
-    'ar': 'الشاشة تعرض تسجيلات تجريبية لترى كيف تعمل. ليست تسجيلاتك ولم يُحفظ منها شيء.',
+    'ar': 'الشاشة تعرض مدخلات تجريبية لترى كيف تعمل. ليست سجلاتك ولم يُحفظ منها شيء.',
   },
   'example_clear': {'en': 'Clear the example', 'ar': 'امسح المثال'},
   'week_n': {'en': 'Week', 'ar': 'الأسبوع'},
@@ -36,8 +39,6 @@ const Map<String, Map<String, String>> uiStrings = {
   'save': {'en': 'Save', 'ar': 'حفظ'},
   'cancel': {'en': 'Cancel', 'ar': 'إلغاء'},
   'delete': {'en': 'Delete', 'ar': 'حذف'},
-  'deleted': {'en': 'Entry deleted.', 'ar': 'حُذف السجل.'},
-  'undo': {'en': 'Undo', 'ar': 'تراجع'},
   'history': {'en': 'History', 'ar': 'السجل'},
   'no_entries': {'en': 'Nothing recorded yet.', 'ar': 'لا توجد تسجيلات بعد.'},
   'stats': {'en': 'Summary', 'ar': 'الملخص'},
@@ -54,6 +55,10 @@ const Map<String, Map<String, String>> uiStrings = {
   },
   'open_source': {'en': 'Open source', 'ar': 'افتح المصدر'},
   'entries': {'en': 'entries', 'ar': 'تسجيلات'},
+  // A section's rows are list items, not logged records. The two are different
+  // words in Arabic - تسجيلات for what the diary holds, عناصر for what a list
+  // holds - and a guide section is the second.
+  'items': {'en': 'items', 'ar': 'عناصر'},
   'completed': {'en': 'completed', 'ar': 'مكتمل'},
   'read_more': {'en': 'Read more', 'ar': 'اقرأ المزيد'},
   'read_less': {'en': 'Read less', 'ar': 'أقل'},
@@ -73,12 +78,6 @@ const Map<String, Map<String, String>> uiStrings = {
   'average': {'en': 'average', 'ar': 'المتوسط'},
   'steps_word': {'en': 'steps', 'ar': 'خطوة'},
   'pick_date': {'en': 'Set the start date', 'ar': 'حدد تاريخ البداية'},
-  'pick_date_f': {'en': 'Set the start date', 'ar': 'حددي تاريخ البداية'},
-  'example_clear_f': {'en': 'Clear the example', 'ar': 'امسحي المثال'},
-  'add_entry_f': {'en': 'Add entry', 'ar': 'أضيفي تسجيلاً'},
-  'read_more_f': {'en': 'Read more', 'ar': 'اقرئي المزيد'},
-  'share_report_f': {'en': 'Share summary', 'ar': 'شاركي الملخص'},
-  'open_source_f': {'en': 'Open source', 'ar': 'افتحي المصدر'},
   'of_word': {'en': 'of', 'ar': 'من'},
   'pro_title': {'en': 'Pro', 'ar': 'برو'},
   'pro_body': {
@@ -120,6 +119,8 @@ const Map<String, Map<String, String>> uiStrings = {
     'en': 'The free version shows one banner ad. It is non-personalised: no profile, no tracking, and nothing you log is sent with it.',
     'ar': 'النسخة المجانية تعرض إعلاناً واحداً أسفل الشاشة. وهو غير مخصص: بلا ملف تعريفي وبلا تتبع، ولا يُرسل معه أي شيء تسجله.'
   },
+  'deleted': {'en': 'Entry deleted.', 'ar': 'حُذف السجل.'},
+  'undo': {'en': 'Undo', 'ar': 'تراجع'},
 };
 
 /// The voice of the app comes from the spec, not from a startup call, so a
@@ -128,6 +129,10 @@ const Map<String, Map<String, String>> uiStrings = {
 /// button reads as two authors.
 String t(String key, String lang) {
   if (lang == 'ar' && spec.feminine) {
+    // The feminine twins live in the app's spec, not in the shared table: a
+    // table every app carries should hold no register that only two of them use.
+    final local = spec.strings['${key}_f'];
+    if (local != null && local.length > 1 && local[1].isNotEmpty) return local[1];
     final gendered = uiStrings['${key}_f'];
     if (gendered != null) return gendered['ar'] ?? key;
   }
@@ -135,6 +140,8 @@ String t(String key, String lang) {
   if (row == null) return key;
   return row[lang] ?? row['en'] ?? key;
 }
+
+// ---- kept from this app's own copy: declarations the engine does not have ----
 
 /// "5 entries" / "5 تسجيلات" / "12 تسجيلاً". A counted noun agrees with the
 /// number, and the Arabic rule is not the English one: 3 to 10 take the plural,
