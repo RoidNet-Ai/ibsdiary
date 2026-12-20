@@ -62,8 +62,11 @@ class PatternsPage extends StatelessWidget {
                   if (days.isEmpty)
                     Text(
                       ar
-                          ? 'لا توجد أيام مسجلة في الأسبوعين الماضيين.'
-                          : 'No days logged in the past two weeks.',
+                          ? 'لا توجد أيام مسجلة في الأسبوعين الماضيين. سجّل يومك لعدة أيام '
+                            'وسيظهر النمط هنا: أسبوعان من التسجيلات هما ما يجعله يقول شيئاً.'
+                          : 'No days logged in the past two weeks. Log how the day went for '
+                            'a few days and the pattern appears here - a fortnight of '
+                            'entries is what makes it say something.',
                       style: Theme.of(context).textTheme.bodyMedium,
                     )
                   else
