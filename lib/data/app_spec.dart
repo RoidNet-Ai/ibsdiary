@@ -13,14 +13,14 @@ const AppSpec spec = AppSpec(
   introEn: 'A diary built around the staged low-FODMAP approach: two weeks of honest baseline, a short restriction phase, then one food group reintroduced at a time so you learn your own triggers instead of guessing.',
   introAr: 'سجل مبني على منهج الفودماب التدريجي: أسبوعان من التسجيل الصادق، ثم مرحلة تقييد قصيرة، ثم إعادة إدخال مجموعة طعام واحدة في كل مرة لتعرف مسبباتك بدل التخمين.',
   hasSignature: true,
+  hasPatterns: true,
   hasSound: false,
   hasMedicines: false,
-  hasPatterns: true,
+  feminine: false,
   proHeadlineEn: 'No ads, and one page for the dietitian.',
   proHeadlineAr: 'بلا إعلانات، وصفحة واحدة لأخصائي التغذية.',
   sheetIntroEn: 'Your symptom scores, the foods you noted, and how the weeks went.',
   sheetIntroAr: 'درجات أعراضك، والأطعمة التي دونتها، وكيف مضت الأسابيع.',
-  feminine: false,
   proBenefitsEn: [
     'Your symptom scores and the foods you noted on one sheet',
     'The full diary, not only the last weeks',
@@ -59,6 +59,7 @@ const AppSpec spec = AppSpec(
       portionEn: '80 g (3-4 tbsp)',
       portionAr: '80 غم (من 3 إلى 4 ملاعق كبيرة)',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -168,6 +169,7 @@ const AppSpec spec = AppSpec(
       portionEn: 'under 2 tbsp a day',
       portionAr: 'أقل من ملعقتين كبيرتين في اليوم',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -179,6 +181,7 @@ const AppSpec spec = AppSpec(
       portionEn: '80 g (3-4 tbsp)',
       portionAr: '80 غم (من 3 إلى 4 ملاعق كبيرة)',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -190,6 +193,7 @@ const AppSpec spec = AppSpec(
       portionEn: 'one portion, about 100 g',
       portionAr: 'حصة واحدة، نحو 100 غم',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -201,6 +205,7 @@ const AppSpec spec = AppSpec(
       portionEn: 'one portion, about 100 g',
       portionAr: 'حصة واحدة، نحو 100 غم',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -212,6 +217,7 @@ const AppSpec spec = AppSpec(
       portionEn: '¼ cup (50 ml) at a time',
       portionAr: 'ربع كوب (50 مل) في المرة',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -230,6 +236,7 @@ const AppSpec spec = AppSpec(
       portionEn: '2 tbsp',
       portionAr: 'ملعقتان كبيرتان',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -262,6 +269,7 @@ const AppSpec spec = AppSpec(
       portionEn: '2 slices',
       portionAr: 'شريحتان',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -301,6 +309,7 @@ const AppSpec spec = AppSpec(
       portionEn: '80 g',
       portionAr: '80 غم',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -312,6 +321,7 @@ const AppSpec spec = AppSpec(
       portionEn: '80 g',
       portionAr: '80 غم',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -330,6 +340,7 @@ const AppSpec spec = AppSpec(
       portionEn: '6 grapes',
       portionAr: '6 حبات عنب',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -341,6 +352,7 @@ const AppSpec spec = AppSpec(
       portionEn: '5 strawberries',
       portionAr: '5 حبات فراولة',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -352,6 +364,7 @@ const AppSpec spec = AppSpec(
       portionEn: '20 blueberries',
       portionAr: '20 حبة بلوبيري',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -384,6 +397,7 @@ const AppSpec spec = AppSpec(
       portionEn: 'under a quarter of a fruit',
       portionAr: 'أقل من ربع حبة',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -423,6 +437,7 @@ const AppSpec spec = AppSpec(
       portionEn: '1 tbsp',
       portionAr: 'ملعقة كبيرة واحدة',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -434,6 +449,7 @@ const AppSpec spec = AppSpec(
       portionEn: 'under 2 tbsp a day',
       portionAr: 'أقل من ملعقتين كبيرتين في اليوم',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -445,6 +461,7 @@ const AppSpec spec = AppSpec(
       portionEn: 'under 2 tbsp a day',
       portionAr: 'أقل من ملعقتين كبيرتين في اليوم',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -456,6 +473,7 @@ const AppSpec spec = AppSpec(
       portionEn: 'under 2 tbsp a day',
       portionAr: 'أقل من ملعقتين كبيرتين في اليوم',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -467,6 +485,7 @@ const AppSpec spec = AppSpec(
       portionEn: 'under 2 tbsp a day',
       portionAr: 'أقل من ملعقتين كبيرتين في اليوم',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -478,6 +497,7 @@ const AppSpec spec = AppSpec(
       portionEn: '80 g (3-4 tbsp)',
       portionAr: '80 غم (من 3 إلى 4 ملاعق كبيرة)',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -489,6 +509,7 @@ const AppSpec spec = AppSpec(
       portionEn: '80 g (3-4 tbsp)',
       portionAr: '80 غم (من 3 إلى 4 ملاعق كبيرة)',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -500,6 +521,7 @@ const AppSpec spec = AppSpec(
       portionEn: '80 g (3-4 tbsp)',
       portionAr: '80 غم (من 3 إلى 4 ملاعق كبيرة)',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -511,6 +533,7 @@ const AppSpec spec = AppSpec(
       portionEn: '80 g (3-4 tbsp)',
       portionAr: '80 غم (من 3 إلى 4 ملاعق كبيرة)',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -522,6 +545,7 @@ const AppSpec spec = AppSpec(
       portionEn: '80 g (3-4 tbsp)',
       portionAr: '80 غم (من 3 إلى 4 ملاعق كبيرة)',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -533,6 +557,7 @@ const AppSpec spec = AppSpec(
       portionEn: '80 g (3-4 tbsp)',
       portionAr: '80 غم (من 3 إلى 4 ملاعق كبيرة)',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -544,6 +569,7 @@ const AppSpec spec = AppSpec(
       portionEn: '80 g (3-4 tbsp)',
       portionAr: '80 غم (من 3 إلى 4 ملاعق كبيرة)',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -555,6 +581,7 @@ const AppSpec spec = AppSpec(
       portionEn: 'under 2 tbsp a day',
       portionAr: 'أقل من ملعقتين كبيرتين في اليوم',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -566,6 +593,7 @@ const AppSpec spec = AppSpec(
       portionEn: '80 g (3-4 tbsp)',
       portionAr: '80 غم (من 3 إلى 4 ملاعق كبيرة)',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -577,6 +605,7 @@ const AppSpec spec = AppSpec(
       portionEn: '80 g (3-4 tbsp)',
       portionAr: '80 غم (من 3 إلى 4 ملاعق كبيرة)',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -588,6 +617,7 @@ const AppSpec spec = AppSpec(
       portionEn: 'under 2 tbsp a day',
       portionAr: 'أقل من ملعقتين كبيرتين في اليوم',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -683,6 +713,7 @@ const AppSpec spec = AppSpec(
       portionEn: '10 a day at most',
       portionAr: '10 حبات في اليوم كحد أقصى',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -694,6 +725,7 @@ const AppSpec spec = AppSpec(
       portionEn: 'a small handful',
       portionAr: 'حفنة صغيرة',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -761,6 +793,7 @@ const AppSpec spec = AppSpec(
       portionEn: 'balsamic: 1 tbsp',
       portionAr: 'البلسمك: ملعقة كبيرة واحدة',
       sourceName: 'NHS Gloucestershire Hospitals: The low FODMAP diet',
+      sourceNameAr: 'مستشفيات غلوسترشر التابعة لهيئة الصحة البريطانية: ورقة النظام الغذائي منخفض الفودماب',
       sourceUrl: 'https://www.gloshospitals.nhs.uk/media/documents/FODMAP_dietsheet_for_website_Jan2022_update.pdf',
     ),
     FoodEntry(
@@ -1309,6 +1342,50 @@ const AppSpec spec = AppSpec(
       ],
     ),
     Section(
+      id: 'portion_limits',
+      titleEn: 'Portions that carry a limit',
+      titleAr: 'مقادير لها حد أعلى',
+      subtitleEn: '',
+      subtitleAr: '',
+      items: [
+        Item(
+          titleEn: 'A quarter of an avocado, not a whole one',
+          titleAr: 'ربع أفوكادو، لا حبة كاملة',
+          bodyEn: 'The NHS sheet gives a limit of under a quarter of an avocado (about 60 g) at a time. Half an avocado is a different meal from a slice of it, and the sheet treats it that way.',
+          bodyAr: 'تضع ورقة هيئة الصحة البريطانية حداً بأقل من ربع حبة أفوكادو (نحو 60 غم) في المرة. نصف حبة ليس كشريحة منها، والورقة تتعامل معه على هذا الأساس.',
+          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
+        ),
+        Item(
+          titleEn: 'Celery: a third of a stick',
+          titleAr: 'الكرفس: ثلث عود',
+          bodyEn: 'The limit is about a third of a stick (15 g). Celery is easy to eat in quantity in a salad or a soup base without noticing, which is how a low-FODMAP meal turns into a high one.',
+          bodyAr: 'الحد نحو ثلث عود (15 غم). والكرفس يؤكل بكمية في السلطة أو كأساس للحساء دون أن تنتبه، وهكذا تتحول وجبة منخفضة إلى مرتفعة.',
+          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
+        ),
+        Item(
+          titleEn: 'Sweetcorn: one tablespoon',
+          titleAr: 'الذرة الحلوة: ملعقة كبيرة',
+          bodyEn: 'About 15 g. A side of corn is several times that, so corn belongs in a salad by the spoon, not on the plate by the cob.',
+          bodyAr: 'نحو 15 غم. وطبق جانبي من الذرة يزيد على ذلك أضعافاً، فالذرة تُضاف بالملعقة إلى السلطة لا تُقدَّم كوزاً في الطبق.',
+          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
+        ),
+        Item(
+          titleEn: 'Peas: one tablespoon',
+          titleAr: 'البازلاء: ملعقة كبيرة',
+          bodyEn: 'About 20 g. Peas are a GOS food, and a handful of them in a dish is what a serving usually looks like, which is several times the limit the sheet gives.',
+          bodyAr: 'نحو 20 غم. البازلاء من أطعمة GOS، والحصة المعتادة في طبق تكون حفنة، وهي أضعاف الحد الذي تذكره الورقة.',
+          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
+        ),
+        Item(
+          titleEn: 'Three small portions in one meal are one large portion',
+          titleAr: 'ثلاثة مقادير صغيرة في وجبة واحدة مقدار كبير',
+          bodyEn: 'A quarter of an avocado, a spoon of corn and a third of a celery stick each sit under their own limit, and together they are a FODMAP load the same meal has to carry. Keep one limited food per meal while you are working out your tolerance.',
+          bodyAr: 'ربع أفوكادو وملعقة ذرة وثلث عود كرفس كل منها تحت حده، ومجتمعة تصبح حملاً واحداً تحمله الوجبة. أبقِ طعاماً واحداً محدوداً في الوجبة أثناء معرفة مدى تحملك.',
+          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
+        ),
+      ],
+    ),
+    Section(
       id: 'arabic_kitchen',
       titleEn: 'Cooking the food you actually eat',
       titleAr: 'طبخ الطعام الذي تأكله فعلاً',
@@ -1509,50 +1586,6 @@ const AppSpec spec = AppSpec(
           bodyEn: 'If diarrhoea persists after meals, wakes you at night, and the standard tests are normal, bile acid diarrhoea is a recognized and treatable cause worth naming at the appointment.',
           bodyAr: 'إن استمر الإسهال بعد الطعام وأيقظك ليلاً وكانت التحاليل المعتادة طبيعية، فالإسهال الحمضي الصفراوي سبب معروف وقابل للعلاج يستحق ذكره في الموعد.',
           source: Source('NICE CG61: irritable bowel syndrome', 'https://www.nice.org.uk/guidance/cg61'),
-        ),
-      ],
-    ),
-    Section(
-      id: 'portion_limits',
-      titleEn: 'Portions that carry a limit',
-      titleAr: 'مقادير لها حد أعلى',
-      subtitleEn: '',
-      subtitleAr: '',
-      items: [
-        Item(
-          titleEn: 'A quarter of an avocado, not a whole one',
-          titleAr: 'ربع أفوكادو، لا حبة كاملة',
-          bodyEn: 'The NHS sheet gives a limit of under a quarter of an avocado (about 60 g) at a time. Half an avocado is a different meal from a slice of it, and the sheet treats it that way.',
-          bodyAr: 'تضع ورقة هيئة الصحة البريطانية حداً بأقل من ربع حبة أفوكادو (نحو 60 غم) في المرة. نصف حبة ليس كشريحة منها، والورقة تتعامل معه على هذا الأساس.',
-          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
-        ),
-        Item(
-          titleEn: 'Celery: a third of a stick',
-          titleAr: 'الكرفس: ثلث عود',
-          bodyEn: 'The limit is about a third of a stick (15 g). Celery is easy to eat in quantity in a salad or a soup base without noticing, which is how a low-FODMAP meal turns into a high one.',
-          bodyAr: 'الحد نحو ثلث عود (15 غم). والكرفس يؤكل بكمية في السلطة أو كأساس للحساء دون أن تنتبه، وهكذا تتحول وجبة منخفضة إلى مرتفعة.',
-          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
-        ),
-        Item(
-          titleEn: 'Sweetcorn: one tablespoon',
-          titleAr: 'الذرة الحلوة: ملعقة كبيرة',
-          bodyEn: 'About 15 g. A side of corn is several times that, so corn belongs in a salad by the spoon, not on the plate by the cob.',
-          bodyAr: 'نحو 15 غم. وطبق جانبي من الذرة يزيد على ذلك أضعافاً، فالذرة تُضاف بالملعقة إلى السلطة لا تُقدَّم كوزاً في الطبق.',
-          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
-        ),
-        Item(
-          titleEn: 'Peas: one tablespoon',
-          titleAr: 'البازلاء: ملعقة كبيرة',
-          bodyEn: 'About 20 g. Peas are a GOS food, and a handful of them in a dish is what a serving usually looks like, which is several times the limit the sheet gives.',
-          bodyAr: 'نحو 20 غم. البازلاء من أطعمة GOS، والحصة المعتادة في طبق تكون حفنة، وهي أضعاف الحد الذي تذكره الورقة.',
-          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
-        ),
-        Item(
-          titleEn: 'Three small portions in one meal are one large portion',
-          titleAr: 'ثلاثة مقادير صغيرة في وجبة واحدة مقدار كبير',
-          bodyEn: 'A quarter of an avocado, a spoon of corn and a third of a celery stick each sit under their own limit, and together they are a FODMAP load the same meal has to carry. Keep one limited food per meal while you are working out your tolerance.',
-          bodyAr: 'ربع أفوكادو وملعقة ذرة وثلث عود كرفس كل منها تحت حده، ومجتمعة تصبح حملاً واحداً تحمله الوجبة. أبقِ طعاماً واحداً محدوداً في الوجبة أثناء معرفة مدى تحملك.',
-          source: Source('Cambridge University Hospitals NHS: the low FODMAP diet', 'https://www.cuh.nhs.uk/patient-information/low-fodmap-diet-reducing-fermentable-carbohydrates-in-your-diet/'),
         ),
       ],
     ),
