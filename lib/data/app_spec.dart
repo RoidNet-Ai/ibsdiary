@@ -811,7 +811,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Log symptoms once a day, at the same time',
           titleAr: 'سجّل الأعراض مرة يومياً في الوقت نفسه',
           bodyEn: 'Evening is easiest. A daily entry beats three perfect entries followed by a week of nothing.',
-          bodyAr: 'المساء أسهل. تسجيلة يومية أفضل من ثلاث تسجيلات مثالية يتبعها أسبوع بلا شيء.',
+          bodyAr: 'المساء أسهل. تسجيل يومي أفضل من ثلاثة تسجيلات مثالية يتبعها أسبوع بلا شيء.',
           source: Source('Monash FODMAP: the diary', 'https://www.monashfodmap.com/'),
         ),
         Item(
