@@ -34,3 +34,11 @@ read".
 ## Open items
 None left open. The blood-in-stool red flags now say اطلب فحصه ("have it
 looked at"), not افحصه ("examine it yourself"), in both places.
+
+## How much was looked at
+
+566 pairs were extracted and compared against their English, out of
+738 Arabic strings in this repo - about 77%. Everything outside the
+pair set was not read at all. Inside it, the strings in the sections above are
+the ones that failed a check; the rest passed a comparison against their
+English, which is not the same as a full review by a reader.
