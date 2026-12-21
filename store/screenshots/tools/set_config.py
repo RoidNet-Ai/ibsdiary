@@ -26,13 +26,15 @@ APPLE = [
     # header that already prints it. Patterns carries the promise and repeats
     # nothing. The tiles frame is home scrolled to the log list, which is the
     # second screen a person actually uses.
+    ("home", 0, "Two weeks of baseline, then one food group at a time",
+                "أسبوعان من الأساس، ثم مجموعة طعام واحدة في كل مرة"),
     ("tiles", 0, "Your days, logged in one place",
                  "أيامك مسجلة في مكان واحد"),
     ("patterns", 0, "The last fourteen days, and the foods behind the worst of them",
                     "آخر أربعة عشر يوماً، والأطعمة وراء أسوأ أيامها"),
 ]
 
-PLAY = APPLE[:2]
+PLAY = [s for s in APPLE if s[0] != 'home']
 
 SEARCH = {
     "capture": "tiles",
