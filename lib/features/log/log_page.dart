@@ -86,7 +86,11 @@ class _LogPageState extends State<LogPage> {
                     minLines: 2,
                     maxLines: 4,
                     decoration: InputDecoration(
-                      labelText: '${t('notes', lang)} (${t('optional', lang)})',
+                      // "(optional)" in the label made the label one long line
+                      // that a floating label cannot wrap, and it was cut at
+                      // 320 and 360. The word still appears, under the field.
+                      labelText: t('notes', lang),
+                      helperText: t('optional', lang),
                     ),
                   ),
                   const SizedBox(height: 16),
