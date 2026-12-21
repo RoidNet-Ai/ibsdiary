@@ -14,7 +14,14 @@ ThemeData buildTheme(AppSpec spec) {
     seedColor: spec.seedColor,
     brightness: Brightness.light,
   );
-  final base = ThemeData(useMaterial3: true, colorScheme: scheme);
+  // The family the app bundles, not the platform default: a store capture drawn
+  // in the test renderer's fallback face is a frame of boxes, and the bundled
+  // face is what the app draws on every device anyway.
+  final base = ThemeData(
+    useMaterial3: true,
+    colorScheme: scheme,
+    fontFamily: 'Noto Sans',
+  );
   final text = base.textTheme
       .copyWith(
         headlineSmall: base.textTheme.headlineSmall?.copyWith(
@@ -30,10 +37,6 @@ ThemeData buildTheme(AppSpec spec) {
       .apply(fontFamilyFallback: const ['Noto Sans Arabic', 'Noto Naskh Arabic']);
 
   return base.copyWith(
-    // The family the app bundles, not the platform default: a store capture
-    // drawn in the test renderer's fallback face is a frame of boxes, and the
-    // bundled face is what the app draws on every device anyway.
-    fontFamily: 'Noto Sans',
     scaffoldBackgroundColor: const Color(0xFFF7F8FA),
     textTheme: text,
     cardTheme: CardThemeData(
