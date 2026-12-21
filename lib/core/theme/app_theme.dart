@@ -16,7 +16,10 @@ ThemeData buildTheme(AppSpec spec) {
   );
   // The family the app bundles, not the platform default: a store capture drawn
   // in the test renderer's fallback face is a frame of boxes, and the bundled
-  // face is what the app draws on every device anyway.
+  // face is what the app draws on every device anyway. Almarai leads the Arabic
+  // fallback because it is the one Arabic face this app actually bundles - Noto
+  // Sans Arabic is not in pubspec, so in a test it resolves to nothing and every
+  // Arabic glyph came out as a box.
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
@@ -34,7 +37,7 @@ ThemeData buildTheme(AppSpec spec) {
           fontWeight: FontWeight.w600,
         ),
       )
-      .apply(fontFamilyFallback: const ['Noto Sans Arabic', 'Noto Naskh Arabic']);
+      .apply(fontFamilyFallback: const ['Almarai', 'Noto Sans Arabic', 'Noto Naskh Arabic']);
 
   return base.copyWith(
     scaffoldBackgroundColor: const Color(0xFFF7F8FA),
