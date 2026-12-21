@@ -66,3 +66,11 @@ Contains ads: yes, one banner, non-personalised (no profile, no tracking).
 In-app purchases: yes, one lifetime product (Pro) that removes the ads and opens the appointment sheet.
 Tracking: no. ATT prompt: none, because nothing is tracked across apps or sites.
 Privacy policy required before upload.
+
+## App Store: promotional text
+
+### Promotional text (limit 170, changeable without a new build)
+
+    EN  Two weeks of baseline, then one FODMAP group at a time, so you learn your own triggers instead of guessing.
+    AR  أسبوعان من الأساس، ثم مجموعة فودماب واحدة في كل مرة، لتعرف مسبباتك بدل التخمين.
+
