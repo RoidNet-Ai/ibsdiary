@@ -109,6 +109,33 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
         await tester.pump(const Duration(milliseconds: 400));
         await _shoot(tester, key, 'patterns$suffix');
+
+        // Two more screens so the Play set clears the two-frame minimum. Both are
+        // reached without guessing a translated label: the settings gear is an
+        // icon, and the second shot is the same home screen scrolled to the tiles
+        // that sit below the fold. A run that cannot reach them fails rather than
+        // writing a smaller set and calling it done.
+        if (find.byType(BackButton).evaluate().isNotEmpty) {
+          await tester.pageBack();
+          await tester.pump(const Duration(milliseconds: 300));
+        }
+        final gear = find.byIcon(Icons.settings);
+        if (gear.evaluate().isEmpty) {
+          fail('capture target not found: the settings gear');
+        }
+        await tester.tap(gear.first);
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pump(const Duration(milliseconds: 400));
+        await _shoot(tester, key, 'settings$suffix');
+
+        if (find.byType(BackButton).evaluate().isNotEmpty) {
+          await tester.pageBack();
+          await tester.pump(const Duration(milliseconds: 300));
+        }
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -620));
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pump(const Duration(milliseconds: 400));
+        await _shoot(tester, key, 'tiles$suffix');
       }
     });
   }
