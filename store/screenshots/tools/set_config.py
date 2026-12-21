@@ -49,3 +49,17 @@ FEATURE = {
     "promise_en": "A staged low-FODMAP diary: two weeks of baseline, then one food group at a time",
     "promise_ar": "سجل فودماب تدريجي: أسبوعان أساس، ثم مجموعة طعام واحدة في كل مرة",
 }
+
+# Derived crop offsets, one per frame per store per language.
+#
+# The card's top and bottom edges must both land in a blank band of that
+# language's capture: an offset that ends English cleanly can end Arabic
+# inside a row, because the rows are a different height. Each value below
+# was computed from the capture's own ink profile, and a frame with no
+# blank band to land in is refused rather than nudged to the least-bad row.
+OFFSETS = {
+    ("apple", "patterns", "ar"): 38,
+    ("apple", "patterns", "en"): 1,
+    ("play", "patterns", "ar"): 38,
+    ("play", "patterns", "en"): 10,
+}
