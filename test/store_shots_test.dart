@@ -92,6 +92,18 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pump(const Duration(milliseconds: 300));
       await _shoot(tester, key, 'home$suffix');
+
+      // A frame of home repeats the app's own name under a header that already
+      // prints it, so the set needs an inner screen. Patterns is the one that
+      // carries the app's promise without restating its name.
+      final patterns = arabic ? 'الأنماط' : 'Patterns';
+      final tile = find.text(patterns);
+      if (tile.evaluate().isNotEmpty) {
+        await tester.tap(tile.first);
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pump(const Duration(milliseconds: 400));
+        await _shoot(tester, key, 'patterns$suffix');
+      }
     });
   }
 }
