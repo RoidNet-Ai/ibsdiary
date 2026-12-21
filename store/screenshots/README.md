@@ -1,19 +1,19 @@
 # IBS Food & Symptom Diary: store screenshots
 
-The renderer and its config are here; **no frame is shipped yet**.
+The first set is here: one frame per language, from the patterns screen.
 
-The only capture this repo has is `store/captures/home.png` (and its Arabic
-twin), written by `test/store_shots_test.dart`. Rendered into a frame, the home
-screen prints the app's own name inside the card, directly under the frame's
-header that already prints it, which is the repetition the other apps' sets
-avoid by shipping an inner screen instead of home. So the config exists to make
-the next capture run cheap, not because there is a set to upload.
+`test/store_shots_test.dart` writes four captures: home and patterns, in both
+languages. Home is not a shipped frame - its card prints the app's own name
+directly under a header that already prints it, which is the repetition every
+set in the fleet avoids by shipping an inner screen. Patterns is that inner
+screen: the fourteen-day chart, its legend and the foods logged on the worse
+days, with no name repeated.
 
 ## What the next run needs
 
-Captures of screens that do not restate the app name: the pattern list, the
-report, and one food group with its state changed, in both languages. The
-capture test already boots the app and writes PNGs; it needs those routes.
+More of the same: the report, one food group with its state changed, and the
+programme, in both languages. The capture test already boots the app, scrolls to
+a tile and writes PNGs; each new screen is another tile and another shot.
 
 ## Rebuilding
 

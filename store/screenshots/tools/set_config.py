@@ -17,19 +17,22 @@ APP = {
     "palette": dict(primary="#2F5D8C", paper="#F7F8FA", accent="#1F4568", ink="#14181C"),
     "motif": "checklist",
     "captures_dir": "store/captures",
-    "captures_commit": "e4c99e9",
+    "captures_commit": "4254f0d",
 }
 
 # capture, offset, caption en, caption ar
 APPLE = [
-    ("home", 0, "The food groups you are testing, one at a time",
-                 "مجموعات الطعام التي تختبرها، واحدة في كل مرة"),
+    # Home is not a shipped frame: its card prints the app name directly under a
+    # header that already prints it. Patterns carries the promise and repeats
+    # nothing.
+    ("patterns", 0, "The last fourteen days, and the foods behind the worst of them",
+                    "آخر أربعة عشر يوماً، والأطعمة وراء أسوأ أيامها"),
 ]
 
 PLAY = APPLE[:1]
 
 SEARCH = {
-    "capture": "home",
+    "capture": "patterns",
     "claim_en": "Find the food that sets your gut off",
     "claim_ar": "اعرف الطعام الذي يزعج قولونك",
     "phone_top": 1080,
@@ -37,7 +40,7 @@ SEARCH = {
 }
 
 FEATURE = {
-    "capture": "home",
+    "capture": "patterns",
     "promise_en": "A staged low-FODMAP diary: two weeks of baseline, then one food group at a time",
     "promise_ar": "سجل فودماب تدريجي: أسبوعان أساس، ثم مجموعة طعام واحدة في كل مرة",
 }
