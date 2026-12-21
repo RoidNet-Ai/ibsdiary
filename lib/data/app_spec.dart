@@ -1719,7 +1719,10 @@ const AppSpec spec = AppSpec(
     LogField(
       key: 'trigger',
       labelEn: 'Suspect food',
-      labelAr: 'الطعام المشتبه به',
+      // Shorter by the width the floating label needed: the full phrase was
+      // cut at 320 and 360, and a field name that loses its pronoun still
+      // reads as a field name where a fragment does not.
+      labelAr: 'طعام مشتبه',
       kind: FieldKind.text,
     ),
     LogField(
