@@ -17,22 +17,25 @@ APP = {
     "palette": dict(primary="#2F5D8C", paper="#F7F8FA", accent="#1F4568", ink="#14181C"),
     "motif": "checklist",
     "captures_dir": "store/captures",
-    "captures_commit": "4254f0d",
+    "captures_commit": "c71a858",
 }
 
 # capture, offset, caption en, caption ar
 APPLE = [
     # Home is not a shipped frame: its card prints the app name directly under a
     # header that already prints it. Patterns carries the promise and repeats
-    # nothing.
+    # nothing. The tiles frame is home scrolled to the log list, which is the
+    # second screen a person actually uses.
+    ("tiles", 0, "Your days, logged in one place",
+                 "أيامك مسجلة في مكان واحد"),
     ("patterns", 0, "The last fourteen days, and the foods behind the worst of them",
                     "آخر أربعة عشر يوماً، والأطعمة وراء أسوأ أيامها"),
 ]
 
-PLAY = APPLE[:1]
+PLAY = APPLE[:2]
 
 SEARCH = {
-    "capture": "patterns",
+    "capture": "tiles",
     "claim_en": "Find the food that sets your gut off",
     "claim_ar": "اعرف الطعام الذي يزعج قولونك",
     "phone_top": 1080,
