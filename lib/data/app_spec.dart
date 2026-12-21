@@ -1701,8 +1701,10 @@ const AppSpec spec = AppSpec(
     ),
     LogField(
       key: 'stool',
-      labelEn: 'Stool type (Bristol)',
-      labelAr: 'شكل البراز (بريستول)',
+      labelEn: 'Stool type',
+      labelAr: 'شكل البراز',
+      helperEn: 'Bristol scale',
+      helperAr: 'مقياس بريستول',
       kind: FieldKind.choice,
       choices: [
         Choice('1', '1 hard lumps', '1 كتل صلبة'),

@@ -227,7 +227,11 @@ class _FieldInput extends StatelessWidget {
           // field and drew the overflow stripes over the form.
           isExpanded: true,
           initialValue: current as String?,
-          decoration: InputDecoration(labelText: field.label(lang)),
+          decoration: InputDecoration(
+            labelText: field.label(lang),
+            helperText: field.helper(lang).isEmpty ? null : field.helper(lang),
+            helperMaxLines: 2,
+          ),
           items: [
             for (final choice in field.choices)
               DropdownMenuItem(value: choice.value, child: Text(choice.label(lang))),
