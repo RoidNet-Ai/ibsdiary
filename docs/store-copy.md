@@ -74,3 +74,14 @@ Privacy policy required before upload.
     EN  Two weeks of baseline, then one FODMAP group at a time, so you learn your own triggers instead of guessing.
     AR  أسبوعان من الأساس، ثم مجموعة فودماب واحدة في كل مرة، لتعرف مسبباتك بدل التخمين.
 
+## Links both stores require on the listing
+
+The per-app pages, not the fleet page: a listing must point at a page that
+names the app and its package. The fleet page carries the same text and the
+list of every app, and it is what the per-app page points to at the end.
+
+    EN  Privacy policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/ibsdiary/privacy/en/
+        Terms of use:   https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/ibsdiary/terms/en/
+
+    AR  سياسة الخصوصية: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/ibsdiary/privacy/ar/
+        شروط الاستخدام: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/ibsdiary/terms/ar/
