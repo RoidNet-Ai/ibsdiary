@@ -98,6 +98,12 @@ void main() {
       // carries the app's promise without restating its name.
       final patterns = arabic ? 'الأنماط' : 'Patterns';
       final tile = find.text(patterns);
+      // The tile sits below the fold on a phone, so scroll to it rather than
+      // hoping it is on screen.
+      if (tile.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(tile, 240,
+            scrollable: find.byType(Scrollable).first, maxScrolls: 20);
+      }
       if (tile.evaluate().isNotEmpty) {
         await tester.tap(tile.first);
         await tester.pump(const Duration(milliseconds: 400));
