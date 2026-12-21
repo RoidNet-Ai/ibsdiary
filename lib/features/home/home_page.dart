@@ -85,7 +85,7 @@ class HomePage extends StatelessWidget {
               child: ListTile(
                 leading: const Icon(Icons.show_chart),
                 title: Text(spec.trendTitleEn.isEmpty
-                    ? (lang == 'ar' ? 'الاتجاه' : 'Trends')
+                    ? (lang == 'ar' ? 'الاتجاهات' : 'Trends')
                     : (lang == 'ar' ? spec.trendTitleAr : spec.trendTitleEn)),
                 subtitle: Text(lang == 'ar'
                     ? 'آخر أسبوعين، وما كتبته في أيامك الأسوأ'

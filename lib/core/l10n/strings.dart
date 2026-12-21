@@ -119,7 +119,7 @@ const Map<String, Map<String, String>> uiStrings = {
     'en': 'The free version shows one banner ad. It is non-personalised: no profile, no tracking, and nothing you log is sent with it.',
     'ar': 'النسخة المجانية تعرض إعلاناً واحداً أسفل الشاشة. وهو غير مخصص: بلا ملف تعريفي وبلا تتبع، ولا يُرسل معه أي شيء تسجله.'
   },
-  'deleted': {'en': 'Entry deleted.', 'ar': 'حُذف السجل.'},
+  'deleted': {'en': 'Entry deleted.', 'ar': 'حُذفت التسجيلة.'},
   'undo': {'en': 'Undo', 'ar': 'تراجع'},
 };
 

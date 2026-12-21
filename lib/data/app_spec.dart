@@ -27,7 +27,7 @@ const AppSpec spec = AppSpec(
   ],
   proBenefitsAr: [
     'درجات أعراضك والأطعمة التي دونتها في ورقة واحدة',
-    'المفكرة كاملة، لا الأسابيع الأخيرة فقط',
+    'السجل كامل، لا الأسابيع الأخيرة فقط',
   ],
   signatureTitleEn: 'What you are testing this week',
   signatureTitleAr: 'ما تختبره هذا الأسبوع',
@@ -67,7 +67,7 @@ const AppSpec spec = AppSpec(
       nameAr: 'خبز القمح',
       group: 'fructans',
       noteEn: 'Wheat bread is on the avoid list. The bread the sheet lists as suitable is 100% spelt sourdough.',
-      noteAr: 'خبز القمح في قائمة التجنب، والخبز الذي يذكره المصدر كمقبول هو خبز مخمّر من دقيق الحنطة الكامل.',
+      noteAr: 'خبز القمح في قائمة التجنب، والخبز الذي يذكره المصدر كمقبول هو خبز مخمّر 100% من دقيق السِّبيلت.',
     ),
     FoodEntry(
       nameEn: 'Sourdough bread',
@@ -837,7 +837,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Record before you change anything',
           titleAr: 'سجّل قبل أن تغيّر شيئاً',
           bodyEn: 'Two weeks of your normal diet is the baseline every later comparison depends on. Changing your food on day one leaves nothing to compare against.',
-          bodyAr: 'أسبوعان من طعامك المعتاد هما الأساس الذي تعتمد عليه كل مقارنة لاحقة. تغيير طعامك من اليوم الأول يترك لا شيء للمقارنة.',
+          bodyAr: 'أسبوعان من طعامك المعتاد هما الأساس الذي تعتمد عليه كل مقارنة لاحقة. تغيير طعامك من اليوم الأول لا يترك شيئاً للمقارنة.',
           source: Source('NICE CG61: irritable bowel syndrome', 'https://www.nice.org.uk/guidance/cg61'),
         ),
         Item(
@@ -1004,7 +1004,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Read the ingredient list, not the front',
           titleAr: 'اقرأ قائمة المكونات لا الواجهة',
           bodyEn: 'Front-of-pack words such as natural and healthy say nothing about fructans. The ingredient list is the only part that does.',
-          bodyAr: 'كلمات مثل طبيعي وصحي على الواجهة لا تقول شيئاً عن الفركتان. قائمة المكونات هي الجزء الوحيد الذي يقول.',
+          bodyAr: 'كلمات مثل طبيعي وصحي على الواجهة لا تقول شيئاً عن الفركتان. قائمة المكونات هي الوحيدة التي تخبرك بها.',
           source: Source('Monash FODMAP: label reading', 'https://www.monashfodmap.com/'),
         ),
         Item(
@@ -1038,8 +1038,8 @@ const AppSpec spec = AppSpec(
         Item(
           titleEn: 'Plan the day you eat out',
           titleAr: 'خطّط ليوم الأكل خارج البيت',
-          bodyEn: 'Keep the other two meals simple and low in FODMAPs so one restaurant meal is not stacked on top of three others.',
-          bodyAr: 'اجعل الوجبتين الأخريين بسيطتين ومنخفضتي الفودماب حتى لا تتراكم وجبة المطعم فوق ثلاث وجبات.',
+          bodyEn: 'Keep the other two meals simple and low in FODMAPs so one restaurant meal is not stacked on top of the other two.',
+          bodyAr: 'اجعل الوجبتين الأخريين بسيطتين ومنخفضتي الفودماب حتى لا تتراكم وجبة المطعم فوق وجبتين أخريين.',
           source: Source('Monash FODMAP', 'https://www.monashfodmap.com/'),
         ),
       ],
@@ -1090,7 +1090,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Sleep and stress are part of the record',
           titleAr: 'النوم والتوتر جزء من السجل',
           bodyEn: 'The brain and gut talk constantly. A diary that ignores both will blame a food that was not the cause.',
-          bodyAr: 'الدماغ والأمعاء يتحدثان باستمرار. سجل يتجاهل الاثنين سيتهم طعاماً لم يكن السبب.',
+          bodyAr: 'الدماغ والأمعاء يتحدثان باستمرار. سجل يتجاهلهما سيتهم طعاماً لم يكن السبب.',
           source: Source('NICE CG61: psychological therapy', 'https://www.nice.org.uk/guidance/cg61'),
         ),
       ],
@@ -1164,7 +1164,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'GOS: legumes, pulses and some nuts',
           titleAr: 'غالاكتو-أوليغوساكاريد: البقول والمكسرات',
           bodyEn: 'Galacto-oligosaccharides ferment and produce gas. Rinsing canned pulses and keeping the portion small is often enough, which is why the group is worth testing rather than banning.',
-          bodyAr: 'تتخمر وتنتج غازات. غسل البقول المعلبة وإبقاء الحصة صغيرة كثيراً ما يكفي ولهذا يستحق الصنف الاختبار لا المنع.',
+          bodyAr: 'تتخمر وتنتج غازات. غسل البقول المعلبة وإبقاء الحصة صغيرة كثيراً ما يكفي ولهذا تستحق المجموعة الاختبار لا المنع.',
           source: Source('Monash FODMAP: GOS', 'https://www.monashfodmap.com/'),
         ),
         Item(
@@ -1199,7 +1199,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'The low-FODMAP foods worth leaning on',
           titleAr: 'أطعمة منخفضة الفودماب يُعتمد عليها',
           bodyEn: 'Rice, oats, potatoes, carrots, courgette, spinach, bananas, oranges, grapes, hard cheese, plain meat and fish, eggs and tofu. A diet built only on what you cannot eat is not a diet.',
-          bodyAr: 'الأرز والشوفان والبطاطس والجزر والكوسا والسبانخ والموز والبرتقال والعنب والجبن الصلب واللحم والسمك والبيض والتوفو. حمية مبنية على الممنوع فقط ليست حمية.',
+          bodyAr: 'الأرز والشوفان والبطاطس والجزر والكوسا والسبانخ والموز والبرتقال والعنب والجبن الصلب واللحم والسمك غير المتّبل والبيض والتوفو. حمية مبنية على الممنوع فقط ليست حمية.',
           source: Source('Monash FODMAP: food lists', 'https://www.monashfodmap.com/'),
         ),
         Item(
@@ -1322,7 +1322,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Watch for restrictive eating turning into a disorder',
           titleAr: 'انتبه لتحول التقييد إلى اضطراب أكل',
           bodyEn: 'A diet that keeps shrinking, fear of eating out, and weight loss are warning signs. Stop the elimination and get help.',
-          bodyAr: 'حمية تستمر في التضيق وخوف من الأكل خارجاً وفقدان وزن علامات تحذير. أوقف الحذف واطلب مساعدة.',
+          bodyAr: 'حمية تستمر في التضيق وخوف من الأكل خارجاً وفقدان وزن علامات تحذير. أوقف التقييد واطلب مساعدة.',
           source: Source('NICE CG61: eating behavior', 'https://www.nice.org.uk/guidance/cg61'),
         ),
         Item(
@@ -1424,7 +1424,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Molokhia is fine, the broth is the question',
           titleAr: 'الملوخية بخير، والسؤال في المرق',
           bodyEn: 'The leaves are low in FODMAPs. The garlic crushed into the broth is what causes trouble, so infuse the garlic in oil and add that instead.',
-          bodyAr: 'الأوراق منخفضة الفودماب. الثوم المدقوق في المرق هو ما يسبب، فانقع الثوم في الزيت وأضف الزيت بدلاً منه.',
+          bodyAr: 'الأوراق منخفضة الفودماب. الثوم المدقوق في المرق هو ما يسبب المشكلة، فانقع الثوم في الزيت وأضف الزيت بدلاً منه.',
           source: Source('Monash University: low FODMAP diet', 'https://www.monashfodmap.com/'),
         ),
         Item(
@@ -1482,7 +1482,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Airports and long days: pack the safe meal',
           titleAr: 'المطارات والأيام الطويلة: احمل الوجبة الآمنة',
           bodyEn: 'The day you cannot choose is the day to carry food: rice cakes, a banana, nuts within your portion, a plain sandwich you made. Hungry plus no options is how a good week ends.',
-          bodyAr: 'اليوم الذي لا تستطيع الاختيار فيه هو يوم تحمل طعامك: أقراص أرز وموزة ومكسرات داخل حصتك وساندويتش بسيط من صنعك. الجوع مع لا خيارات هو كيف ينتهي أسبوع جيد.',
+          bodyAr: 'اليوم الذي لا تستطيع الاختيار فيه هو يوم تحمل طعامك: أقراص أرز وموزة ومكسرات داخل حصتك وساندويتش بسيط من صنعك. الجوع مع انعدام الخيارات هو ما يُنهي أسبوعاً جيداً.',
           source: Source('NHS: healthy eating', 'https://www.nhs.uk/live-well/eat-well/'),
         ),
         Item(
@@ -1584,7 +1584,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Some diarrhoea is bile acid, and it is treatable',
           titleAr: 'بعض الإسهال حمض صفراوي وقابل للعلاج',
           bodyEn: 'If diarrhoea persists after meals, wakes you at night, and the standard tests are normal, bile acid diarrhoea is a recognized and treatable cause worth naming at the appointment.',
-          bodyAr: 'إن استمر الإسهال بعد الطعام وأيقظك ليلاً وكانت التحاليل المعتادة طبيعية، فالإسهال الحمضي الصفراوي سبب معروف وقابل للعلاج يستحق ذكره في الموعد.',
+          bodyAr: 'إن استمر الإسهال بعد الطعام وأيقظك ليلاً وكانت التحاليل المعتادة طبيعية، فإسهال حمض الصفراء سبب معروف وقابل للعلاج يستحق ذكره في الموعد.',
           source: Source('NICE CG61: irritable bowel syndrome', 'https://www.nice.org.uk/guidance/cg61'),
         ),
       ],
@@ -1642,7 +1642,7 @@ const AppSpec spec = AppSpec(
       steps: [
         PlanStep('Test one food for three days', 'اختبر طعاماً واحداً ثلاثة أيام'),
         PlanStep('Rest for three days afterwards', 'ارتح ثلاثة أيام بعده'),
-        PlanStep('Write the verdict down', 'اكتب النتيجة'),
+        PlanStep('Write the verdict down', 'اكتب الحكم'),
       ],
     ),
     Week(
@@ -1706,7 +1706,7 @@ const AppSpec spec = AppSpec(
       kind: FieldKind.choice,
       choices: [
         Choice('1', '1 hard lumps', '1 كتل صلبة'),
-        Choice('2', '2 lumpy', '2 غير منتظم'),
+        Choice('2', '2 lumpy', '2 متكتل'),
         Choice('3', '3 cracked', '3 متشقق'),
         Choice('4', '4 smooth', '4 ناعم'),
         Choice('5', '5 soft blobs', '5 كتل طرية'),
