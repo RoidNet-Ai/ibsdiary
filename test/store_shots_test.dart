@@ -109,6 +109,29 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
         await tester.pump(const Duration(milliseconds: 400));
         await _shoot(tester, key, 'patterns$suffix');
+
+        // Two more screens so the Play set clears the two-frame minimum and the
+        // App Store set has something to show besides one chart. Each is found by
+        // its label rather than by position, and a screen that cannot be found is
+        // a failure: a capture run that silently writes fewer frames than it was
+        // asked for is how a set ends up looking complete and being empty.
+        for (final entry in [('Report', 'التقرير', 'report'), ('Foods', 'الأطعمة', 'foods')]) {
+          await tester.pageBack();
+          await tester.pump(const Duration(milliseconds: 300));
+          final target = arabic ? entry.$2 : entry.$1;
+          var tile = find.textContaining(target);
+          if (tile.evaluate().isEmpty) {
+            await tester.scrollUntilVisible(tile, 240,
+                scrollable: find.byType(Scrollable).first, maxScrolls: 20);
+          }
+          if (tile.evaluate().isEmpty) {
+            fail('capture target not found: ' + target);
+          }
+          await tester.tap(tile.first);
+          await tester.pump(const Duration(milliseconds: 400));
+          await tester.pump(const Duration(milliseconds: 400));
+          await _shoot(tester, key, entry.$3 + suffix);
+        }
       }
     });
   }
