@@ -17,7 +17,7 @@ APP = {
     "palette": dict(primary="#2F5D8C", paper="#F7F8FA", accent="#1F4568", ink="#14181C"),
     "motif": "checklist",
     "captures_dir": "store/captures",
-    "captures_commit": "c71a858",
+    "captures_commit": "8b7b0e4",
 }
 
 # capture, offset, caption en, caption ar
@@ -26,7 +26,7 @@ APPLE = [
     # header that already prints it. Patterns carries the promise and repeats
     # nothing. The tiles frame is home scrolled to the log list, which is the
     # second screen a person actually uses.
-    ("home", 0, "Two weeks of baseline, then one food group at a time",
+    ("home", 145, "Two weeks of baseline, then one food group at a time",
                 "أسبوعان من الأساس، ثم مجموعة طعام واحدة في كل مرة"),
     ("tiles", 0, "Your days, logged in one place",
                  "أيامك مسجلة في مكان واحد"),
