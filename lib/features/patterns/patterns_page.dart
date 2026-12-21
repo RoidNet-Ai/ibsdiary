@@ -30,7 +30,7 @@ class PatternsPage extends StatelessWidget {
     final series = scoreSeries(days, now: now);
 
     return Scaffold(
-      appBar: AppBar(title: Text(ar ? 'الأنماط' : 'Patterns')),
+      appBar: AppBar(title: Text(ar ? 'الأنماط' : 'Patterns', maxLines: 2, overflow: TextOverflow.ellipsis)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
