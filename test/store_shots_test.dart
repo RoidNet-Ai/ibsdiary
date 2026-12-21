@@ -93,23 +93,27 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       await _shoot(tester, key, 'home$suffix');
 
-      // A frame of home repeats the app's own name under a header that already
-      // prints it, so the set needs an inner screen. Patterns is the one that
-      // carries the app's promise without restating its name.
+      // A second frame of home, scrolled to the tiles that sit below the fold: no
+      // navigation, so nothing depends on a back button or a translated label.
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -620));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 400));
+      await _shoot(tester, key, 'tiles$suffix');
+
+      // The patterns screen carries the app's promise without repeating its name.
       final patterns = arabic ? 'الأنماط' : 'Patterns';
       final tile = find.text(patterns);
-      // The tile sits below the fold on a phone, so scroll to it rather than
-      // hoping it is on screen.
       if (tile.evaluate().isEmpty) {
         await tester.scrollUntilVisible(tile, 240,
             scrollable: find.byType(Scrollable).first, maxScrolls: 20);
       }
-      if (tile.evaluate().isNotEmpty) {
-        await tester.tap(tile.first);
-        await tester.pump(const Duration(milliseconds: 400));
-        await tester.pump(const Duration(milliseconds: 400));
-        await _shoot(tester, key, 'patterns$suffix');
+      if (tile.evaluate().isEmpty) {
+        fail('capture target not found: ' + patterns);
       }
+      await tester.tap(tile.first);
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 400));
+      await _shoot(tester, key, 'patterns$suffix');
     });
   }
 }
