@@ -134,6 +134,32 @@ class _FoodsPageState extends State<FoodsPage> {
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
+                // Where the list comes from, once, at the top. The per-entry
+                // citation appears only where a portion is quoted, so a reader
+                // deciding whether to trust the list should not have to open an
+                // entry to find out who published it.
+                if (spec.foods.isNotEmpty && spec.foods.first.sourceName.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: InkWell(
+                      onTap: spec.foods.first.sourceUrl.isEmpty
+                          ? null
+                          : () => launchUrl(
+                                Uri.parse(spec.foods.first.sourceUrl),
+                              ),
+                      child: Text(
+                        lang == 'ar'
+                            ? 'القائمة من: ${portionSourceLabel(spec.foods.first.sourceName, lang)}'
+                            : 'The list is from: ${portionSourceLabel(spec.foods.first.sourceName, lang)}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          height: 1.35,
+                          decoration: TextDecoration.underline,
+                          color: scheme.primary,
+                        ),
+                      ),
+                    ),
+                  ),
                 // The groups are named with their counts instead of drawn as
                 // slices. A pie of six slices invites a comparison of areas
                 // that nobody can make, and nothing on the screen said which
