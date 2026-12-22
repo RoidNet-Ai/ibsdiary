@@ -118,7 +118,7 @@ void main() {
             scrollable: find.byType(Scrollable).first, maxScrolls: 20);
       }
       if (tile.evaluate().isEmpty) {
-        fail('capture target not found: ' + patterns);
+        fail('capture target not found: $patterns');
       }
       await tester.tap(tile.first);
       await tester.pump(const Duration(milliseconds: 400));
