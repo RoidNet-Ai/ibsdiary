@@ -54,10 +54,15 @@ def pal():
     return Pal(p["primary"], p["paper"], p["accent"], ink=p["ink"])
 
 
-def capture_path(name, lang):
-    """Where the store captures live: the app's own captures dir, never test/goldens."""
+def capture_path(name, lang, tablet=False):
+    """Where the store captures live: the app's own captures dir, never test/goldens.
+
+    A tablet frame takes the capture drawn at tablet size. A phone capture scaled up
+    is not a tablet layout: the rows and the columns are a different composition.
+    """
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
-    return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
+    suffix = ("_ar" if lang == "ar" else "") + ("_tablet" if tablet else "")
+    return os.path.join(ROOT, d, name + suffix + ".png")
 
 
 def frame(shot_cfg, lang, out, profile="apple"):
@@ -69,12 +74,15 @@ def frame(shot_cfg, lang, out, profile="apple"):
     key = (profile, capture, "en" if lang == "en" else "ar")
     if key in getattr(cfg, "OFFSETS", {}):
         offset = cfg.OFFSETS[key]
-    src = capture_path(capture, lang)
+    src = capture_path(capture, lang, tablet=(profile == "ipad"))
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
     shift = "margin-top:-%dpx;" % offset if offset else ""
+    # The capture is drawn at the width the profile expects: 396 logical px for a
+    # phone capture, 1032 for a tablet one.
+    screen_w = canvas2.PROFILES[profile]["screen_w"]
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
-             "style='display:block;width:396px'></div>" % (shift, src))
+             "style='display:block;width:%dpx'></div>" % (shift, src, screen_w))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
@@ -183,7 +191,7 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both", choices=["apple", "play", "ipad", "both"])
     ap.add_argument("--skip-graphics", action="store_true")
     args = ap.parse_args()
     global ROOT
@@ -204,6 +212,11 @@ def main():
             for i, s in enumerate(cfg.PLAY, start=1):
                 frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
                       profile="play")
+                made += 1
+        if args.profile in ("ipad", "both"):
+            for i, s in enumerate(cfg.APPLE, start=1):
+                frame(s, lang, os.path.join(args.out, "ipad", lang, "%02d.png" % i),
+                      profile="ipad")
                 made += 1
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
             graphics(lang, os.path.join(args.out, "graphics"))

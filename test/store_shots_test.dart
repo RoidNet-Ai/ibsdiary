@@ -46,12 +46,15 @@ Future<void> _loadFonts() async {
   await icons.load();
 }
 
-Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
+Future<void> _shoot(WidgetTester tester, GlobalKey key, String name,
+    {double ratio = 3.0}) async {
   final path = '${captureDir()}/$name.png';
-  if (File(path).existsSync()) return;
+  // Always write. This used to return early when the file existed, which meant a
+  // capture run re-shot nothing: the set could not go stale because it could not
+  // be refreshed, and a green run said the app still looked like last month.
   final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
-    final image = await boundary.toImage(pixelRatio: 3.0);
+    final image = await boundary.toImage(pixelRatio: ratio);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
     File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
     image.dispose();
@@ -68,8 +71,15 @@ void main() {
     await _loadFonts();
   });
 
+  // Two canvases. The iPad frame needs a capture laid out at tablet width: a phone
+  // capture scaled up is a different composition, not a bigger one.
+  const layouts = [
+    (suffix: '', size: Size(1170, 2900), ratio: 3.0),
+    (suffix: '_tablet', size: Size(2064, 2752), ratio: 2.0),
+  ];
+  for (final layout in layouts) {
   for (final arabic in [false, true]) {
-    final suffix = arabic ? '_ar' : '';
+    final suffix = (arabic ? '_ar' : '') + layout.suffix;
 
     testWidgets('capture ${arabic ? 'ar' : 'en'} home', (tester) async {
       debugDisableShadows = false;
@@ -82,8 +92,8 @@ void main() {
       await state.load();
       // Taller than a phone: the lists have room to end above the floating
       // button, and the card bleeds off the bottom of the frame anyway.
-      tester.view.physicalSize = const Size(1170, 2900);
-      tester.view.devicePixelRatio = 3.0;
+      tester.view.physicalSize = layout.size;
+      tester.view.devicePixelRatio = layout.ratio;
       addTearDown(tester.view.reset);
 
       final key = GlobalKey();
@@ -91,14 +101,14 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pump(const Duration(milliseconds: 300));
-      await _shoot(tester, key, 'home$suffix');
+      await _shoot(tester, key, 'home$suffix', ratio: layout.ratio);
 
       // A second frame of home, scrolled to the tiles that sit below the fold: no
       // navigation, so nothing depends on a back button or a translated label.
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -620));
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump(const Duration(milliseconds: 400));
-      await _shoot(tester, key, 'tiles$suffix');
+      await _shoot(tester, key, 'tiles$suffix', ratio: layout.ratio);
 
       // The patterns screen carries the app's promise without repeating its name.
       final patterns = arabic ? 'الأنماط' : 'Patterns';
@@ -113,7 +123,8 @@ void main() {
       await tester.tap(tile.first);
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump(const Duration(milliseconds: 400));
-      await _shoot(tester, key, 'patterns$suffix');
+      await _shoot(tester, key, 'patterns$suffix', ratio: layout.ratio);
     });
+  }
   }
 }
