@@ -17,7 +17,7 @@ APP = {
     "palette": dict(primary="#2F5D8C", paper="#F7F8FA", accent="#1F4568", ink="#14181C"),
     "motif": "checklist",
     "captures_dir": "store/captures",
-    "captures_commit": "c766332",
+    "captures_commit": "f717183",
 }
 
 # capture, offset, caption en, caption ar
@@ -62,4 +62,15 @@ OFFSETS = {
     ("apple", "patterns", "en"): 1,
     ("play", "patterns", "ar"): 38,
     ("play", "patterns", "en"): 10,
+    # iPad: the blank band above each frame's first heading, measured on the tablet
+    # capture and then halved, because an offset in this app is a CSS shift in
+    # logical px inside a screen drawn 1032 logical wide from a 2064 px capture -
+    # one logical px is two capture rows, and the first numbers cut twice as deep
+    # as intended and sliced the card under the app bar.
+    ("ipad", "home", "en"): 95,
+    ("ipad", "home", "ar"): 97,
+    ("ipad", "tiles", "en"): 107,
+    ("ipad", "tiles", "ar"): 110,
+    ("ipad", "patterns", "en"): 105,
+    ("ipad", "patterns", "ar"): 90,
 }
