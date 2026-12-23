@@ -54,14 +54,15 @@ def pal():
     return Pal(p["primary"], p["paper"], p["accent"], ink=p["ink"])
 
 
-def capture_path(name, lang, tablet=False):
+def capture_path(name, lang, tablet=False, play=False):
     """Where the store captures live: the app's own captures dir, never test/goldens.
 
-    A tablet frame takes the capture drawn at tablet size. A phone capture scaled up
-    is not a tablet layout: the rows and the columns are a different composition.
+    A frame takes the capture drawn at its own store's surface. A capture scaled
+    between them is not a layout: a 6.7-inch phone squeezed into 9:16 shows a Play
+    buyer a screen they will never see, which is a mock however good the pixels.
     """
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
-    suffix = ("_ar" if lang == "ar" else "") + ("_tablet" if tablet else "")
+    suffix = ("_ar" if lang == "ar" else "") + ("_tablet" if tablet else "") + ("_play" if play else "")
     return os.path.join(ROOT, d, name + suffix + ".png")
 
 
@@ -74,7 +75,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
     key = (profile, capture, "en" if lang == "en" else "ar")
     if key in getattr(cfg, "OFFSETS", {}):
         offset = cfg.OFFSETS[key]
-    src = capture_path(capture, lang, tablet=(profile == "ipad"))
+    src = capture_path(capture, lang, tablet=(profile == "ipad"), play=(profile == "play"))
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
     shift = "margin-top:-%dpx;" % offset if offset else ""

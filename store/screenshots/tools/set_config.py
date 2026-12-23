@@ -17,7 +17,7 @@ APP = {
     "palette": dict(primary="#2F5D8C", paper="#F7F8FA", accent="#1F4568", ink="#14181C"),
     "motif": "checklist",
     "captures_dir": "store/captures",
-    "captures_commit": "d0a1c44",
+    "captures_commit": "e045bc2",
 }
 
 # capture, offset, caption en, caption ar
@@ -63,8 +63,10 @@ FEATURE = {
 OFFSETS = {
     ("apple", "patterns", "ar"): 38,
     ("apple", "patterns", "en"): 1,
-    ("play", "patterns", "ar"): 38,
-    ("play", "patterns", "en"): 10,
+    # Play frames take the capture drawn at Play's own surface, which is the
+    # frame's shape already: nothing is cropped off it.
+    ("play", "patterns", "ar"): 0,
+    ("play", "patterns", "en"): 0,
     # iPad: the blank band above each frame's first heading, measured on the tablet
     # capture and then halved, because an offset in this app is a CSS shift in
     # logical px inside a screen drawn 1032 logical wide from a 2064 px capture -
