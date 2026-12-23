@@ -54,10 +54,16 @@ def pal():
     return Pal(p["primary"], p["paper"], p["accent"], ink=p["ink"])
 
 
-def capture_path(name, lang):
-    """Where the store captures live: the app's own captures dir, never test/goldens."""
+def capture_path(name, lang, tablet=False, play=False):
+    """Where the store captures live: the app's own captures dir, never test/goldens.
+
+    A frame takes the capture drawn at its own store's surface. A capture scaled
+    between them is not a layout: a 6.7-inch phone squeezed into 9:16 shows a Play
+    buyer a screen they will never see, which is a mock however good the pixels.
+    """
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
-    return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
+    suffix = ("_ar" if lang == "ar" else "") + ("_tablet" if tablet else "") + ("_play" if play else "")
+    return os.path.join(ROOT, d, name + suffix + ".png")
 
 
 def frame(shot_cfg, lang, out, profile="apple"):
@@ -69,12 +75,15 @@ def frame(shot_cfg, lang, out, profile="apple"):
     key = (profile, capture, "en" if lang == "en" else "ar")
     if key in getattr(cfg, "OFFSETS", {}):
         offset = cfg.OFFSETS[key]
-    src = capture_path(capture, lang)
+    src = capture_path(capture, lang, tablet=(profile == "ipad"), play=(profile == "play"))
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
     shift = "margin-top:-%dpx;" % offset if offset else ""
+    # The capture is drawn at the width the profile expects: 396 logical px for a
+    # phone capture, 1032 for a tablet one.
+    screen_w = canvas2.PROFILES[profile]["screen_w"]
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
-             "style='display:block;width:396px'></div>" % (shift, src))
+             "style='display:block;width:%dpx'></div>" % (shift, src, screen_w))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
@@ -130,8 +139,43 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
                                headline_size=cfg.SEARCH["headline_size"])
     os.makedirs(os.path.join(os.path.dirname(out_dir), "search-ads", lang), exist_ok=True)
     shot(html, os.path.join(os.path.dirname(out_dir), "search-ads", lang, "search.png"),
-         (canvas2.PROFILES["apple"]["W"], canvas2.PROFILES["apple"]["H"]))
+         cfg.SEARCH["size"])
 
+
+
+def check_freshness(root):
+    """A set is only as current as the last commit on the branch.
+
+    captures_commit names the head the captures were shot at. A commit after it
+    that can move a pixel - a lib change, a dependency bump, a new asset, a
+    change to the capture harness - means these frames may certify a tree that no
+    longer exists, and nothing else here would notice: the captures still match
+    the commit they came from, because that commit is in the past. Refuse to
+    build and say how far behind the set is.
+    """
+    commit = cfg.APP.get("captures_commit")
+    if not commit:
+        return
+    # captures_dir is deliberately absent: the capture workflow commits the set
+    # on top of the head it ran on, so that commit always sits after
+    # captures_commit and would make every freshly shot set look stale. The set
+    # is checked against captures_commit instead, by check_captures.
+    paths = ["lib", "pubspec.yaml", "pubspec.lock", "assets", "test"]
+    r = subprocess.run(["git", "-C", root, "rev-list", "--count", "%s..HEAD" % commit, "--"] + paths,
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit("captures_commit %s is not a commit in this clone: %s"
+                         % (commit, r.stderr.strip()))
+    behind = int(r.stdout.strip() or "0")
+    if behind:
+        log = subprocess.run(["git", "-C", root, "log", "--oneline", "%s..HEAD" % commit, "--"] + paths,
+                             capture_output=True, text=True).stdout.strip()
+        raise SystemExit(
+            "%d commit(s) after captures_commit (%s) can move a pixel:\n%s\n"
+            "Re-run the store-captures workflow at head and put that head in "
+            "captures_commit. If the captures come back byte-identical the set "
+            "stands, and the bump records that it was checked at that head."
+            % (behind, commit, log))
 
 
 def check_captures(root):
@@ -183,12 +227,13 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both", choices=["apple", "play", "ipad", "both"])
     ap.add_argument("--skip-graphics", action="store_true")
     args = ap.parse_args()
     global ROOT
     root = repo_root(args.repo)
     ROOT = root
+    check_freshness(root)
     check_captures(root)
     fonts = os.path.join(root, "assets", "fonts", "almarai")
     if os.path.isdir(fonts):
@@ -204,6 +249,11 @@ def main():
             for i, s in enumerate(cfg.PLAY, start=1):
                 frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
                       profile="play")
+                made += 1
+        if args.profile in ("ipad", "both"):
+            for i, s in enumerate(cfg.APPLE, start=1):
+                frame(s, lang, os.path.join(args.out, "ipad", lang, "%02d.png" % i),
+                      profile="ipad")
                 made += 1
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
             graphics(lang, os.path.join(args.out, "graphics"))

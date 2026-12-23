@@ -8,6 +8,7 @@ import '../../core/monetize/paywall.dart';
 import '../../core/state/app_state.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
+import 'package:clock/clock.dart';
 
 /// The appointment sheet: the record gathered into one page a person can hand
 /// over or read out in a consultation.
@@ -44,7 +45,7 @@ class _ClinicSheetPageState extends State<ClinicSheetPage> {
       spec.name(lang),
       spec.sheetIntro(lang),
       '',
-      '${t('sheet_prepared', lang)}: ${readableDate(DateTime.now(), lang)}',
+      '${t('sheet_prepared', lang)}: ${readableDate(clock.now(), lang)}',
       '${t('entries', lang)}: ${lat(entries.length)}',
     ];
     if (spec.stepCount > 0) {

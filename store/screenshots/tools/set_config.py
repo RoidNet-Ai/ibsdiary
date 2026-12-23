@@ -17,7 +17,7 @@ APP = {
     "palette": dict(primary="#2F5D8C", paper="#F7F8FA", accent="#1F4568", ink="#14181C"),
     "motif": "checklist",
     "captures_dir": "store/captures",
-    "captures_commit": "c766332",
+    "captures_commit": "e045bc2",
 }
 
 # capture, offset, caption en, caption ar
@@ -42,6 +42,9 @@ SEARCH = {
     "claim_ar": "اعرف الطعام الذي يزعج قولونك",
     "phone_top": 1080,
     "headline_size": 124,
+    # Apple's search-ad creative is its own size: 1290x2796, while the
+    # app-store frames are drawn at whatever canvas the profile names.
+    "size": (1290, 2796),
 }
 
 FEATURE = {
@@ -60,6 +63,35 @@ FEATURE = {
 OFFSETS = {
     ("apple", "patterns", "ar"): 38,
     ("apple", "patterns", "en"): 1,
-    ("play", "patterns", "ar"): 38,
-    ("play", "patterns", "en"): 10,
+    # Play frames take the capture drawn at Play's own surface, which is the
+    # frame's shape already: nothing is cropped off it.
+    ("play", "patterns", "ar"): 0,
+    ("play", "patterns", "en"): 0,
+    # iPad: the blank band above each frame's first heading, measured on the tablet
+    # capture and then halved, because an offset in this app is a CSS shift in
+    # logical px inside a screen drawn 1032 logical wide from a 2064 px capture -
+    # one logical px is two capture rows, and the first numbers cut twice as deep
+    # as intended and sliced the card under the app bar.
+    ("ipad", "home", "en"): 95,
+    ("ipad", "home", "ar"): 97,
+    ("ipad", "tiles", "en"): 107,
+    ("ipad", "tiles", "ar"): 110,
+    ("ipad", "patterns", "en"): 105,
+    ("ipad", "patterns", "ar"): 90,
 }
+
+# The unit every offset above is measured in. Two apps, two units, one name:
+#
+#   capture_row  the frame crops the capture with PIL, so the number is a row of
+#                the capture as it was written (2064 rows wide on a tablet), and
+#                it is used as measured.
+#   logical_px   the card shifts the screen in CSS inside a scaled layout, so the
+#                number is a logical pixel of the profile's screen width and is
+#                half a capture row at ratio 2.0.
+#
+# This is not a style question. kneerehab's offsets were written as logical px
+# from the ibsdiary habit, and a tablet frame opened 45 rows above its band, so
+# the crop sliced the app bar in one language and sat in the gap in the other.
+# render.py applies the offset the way this says; checks/shot_units.py in
+# roidnet-workflows fails an app whose declaration and mechanism disagree.
+OFFSET_UNIT = "logical_px"

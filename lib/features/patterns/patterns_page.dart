@@ -4,6 +4,7 @@ import '../../core/l10n/arabic_counts.dart';
 import '../../core/l10n/digits.dart';
 import '../../core/state/app_state.dart';
 import 'patterns.dart';
+import 'package:clock/clock.dart';
 
 /// The pattern screen: the last two weeks of the person's own scores as a
 /// chart, and the foods that were logged on the worse days. It ranks his
@@ -18,7 +19,7 @@ class PatternsPage extends StatelessWidget {
     final lang = state.lang;
     final ar = lang == 'ar';
     final scheme = Theme.of(context).colorScheme;
-    final now = DateTime.now();
+    final now = clock.now();
     final entries = state.showExample ? _exampleEntries(now, ar) : state.entries;
     final days = lastDays(entries, now: now);
     final stats = foodStats(days);
