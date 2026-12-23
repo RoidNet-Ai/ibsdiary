@@ -83,9 +83,14 @@ void main() {
   final DateTime kShotAt = DateTime(2026, 12, 22, 7, 0);
 
   // capture scaled up is a different composition, not a bigger one.
+  // Three surfaces, because a store frame shows the app as that store's phone
+  // lays it out. The Play frames were composed from the Apple captures, which is
+  // a 6.7-inch layout squeezed into 9:16 - a screen a Play buyer never sees. The
+  // Play surface is 360x640 logical at 3x, which is 1080x1920.
   const layouts = [
     (suffix: '', size: Size(1170, 2900), ratio: 3.0),
     (suffix: '_tablet', size: Size(2064, 2752), ratio: 2.0),
+    (suffix: '_play', size: Size(1080, 1920), ratio: 3.0),
   ];
   for (final layout in layouts) {
   for (final arabic in [false, true]) {
