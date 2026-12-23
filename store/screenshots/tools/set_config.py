@@ -42,6 +42,9 @@ SEARCH = {
     "claim_ar": "اعرف الطعام الذي يزعج قولونك",
     "phone_top": 1080,
     "headline_size": 124,
+    # Apple's search-ad creative is its own size: 1290x2796, while the
+    # app-store frames are drawn at whatever canvas the profile names.
+    "size": (1290, 2796),
 }
 
 FEATURE = {
