@@ -13,6 +13,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -72,6 +73,15 @@ void main() {
   });
 
   // Two canvases. The iPad frame needs a capture laid out at tablet width: a phone
+  /// The instant every frame is drawn at - a literal, not today at 07:00.
+  ///
+  /// The patterns screen renders a last-N-days axis from the clock, so its
+  /// capture asserts the day it was shot: a run on 23 December moved the day
+  /// column from 22 to 23 and changed four captures with no commit to blame.
+  /// Pinned to the day the committed set was shot on, and refreshed at each
+  /// deliberate re-shoot so the art does not accumulate age.
+  final DateTime kShotAt = DateTime(2026, 12, 22, 7, 0);
+
   // capture scaled up is a different composition, not a bigger one.
   const layouts = [
     (suffix: '', size: Size(1170, 2900), ratio: 3.0),
@@ -81,7 +91,8 @@ void main() {
   for (final arabic in [false, true]) {
     final suffix = (arabic ? '_ar' : '') + layout.suffix;
 
-    testWidgets('capture ${arabic ? 'ar' : 'en'} home', (tester) async {
+    testWidgets('capture ${arabic ? 'ar' : 'en'} home',
+        (tester) => withClock(Clock.fixed(kShotAt), () async {
       debugDisableShadows = false;
       addTearDown(() => debugDisableShadows = true);
       SharedPreferences.setMockInitialValues({
@@ -124,7 +135,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump(const Duration(milliseconds: 400));
       await _shoot(tester, key, 'patterns$suffix', ratio: layout.ratio);
-    });
+        }));
   }
   }
 }

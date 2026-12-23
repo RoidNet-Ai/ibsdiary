@@ -6,6 +6,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/record_table.dart';
 import '../../data/app_spec.dart';
+import 'package:clock/clock.dart';
 
 class ReportPage extends StatelessWidget {
   const ReportPage({super.key, required this.state});
@@ -32,8 +33,8 @@ class ReportPage extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     lang == 'ar'
-                        ? 'أُعدّ في ${readableDate(DateTime.now(), lang)}'
-                        : 'Prepared ${readableDate(DateTime.now(), lang)}',
+                        ? 'أُعدّ في ${readableDate(clock.now(), lang)}'
+                        : 'Prepared ${readableDate(clock.now(), lang)}',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 8),
