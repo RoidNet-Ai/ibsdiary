@@ -108,3 +108,26 @@ that fits its meaning but overflows its box was not caught here. Store copy,
 the README and the docs were not read for meaning. The counting helpers
 (`countWithUnit`, `arUnit`, `arabicDayCount`) were read as code and are covered
 by tests, not exercised for every number in every screen.
+
+## Third look, 24 December 2026: verification, not a new audit
+
+The two audits above stand. This pass asked whether the app on disk today is the
+app they describe, and read the highest-stakes text again rather than trusting
+the tally.
+
+- No Arabic content commit since 21 December. The only commit since is an art
+  manifest (498f2c7, 23 Dec), so the audited state is the shipped state.
+- The three named fixes are still in the tree: Bristol type 2 is «متكتل», not
+  «غير منتظم»; the deleted-entry message is «حُذفت التسجيلة», not the record;
+  both blood-in-stool strings say «اطلب فحصه».
+- Read side by side again, both languages: the red-flag block (blood in stool,
+  unintended weight loss, fever/anaemia/family history, the prompt-review line
+  for weight loss with a change in bowel habit), the coeliac blood-test warning,
+  and the amount and portion text for pulses, lactose, fructose, chocolate and
+  the test-food gaps. No defect found. The masculine imperatives are correct
+  here - this app addresses a man (`feminine: false`).
+- Defects found this pass: 0.
+
+Still not done, and unchanged from the notes above: the screens have not been
+rendered and looked at, and store copy, the README and the docs have not been
+read for meaning.
