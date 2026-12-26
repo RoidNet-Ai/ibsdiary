@@ -10,7 +10,7 @@ Reads captures from the app's captures_dir (store/captures here) and fonts from 
 writes the frames into --out. The repo root is found from this file's path
 (store/screenshots/tools/render.py -> three levels up), or pass --repo.
 """
-import argparse, os, subprocess, sys
+import argparse, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -78,16 +78,51 @@ def frame(shot_cfg, lang, out, profile="apple"):
     src = capture_path(capture, lang, tablet=(profile == "ipad"), play=(profile == "play"))
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
-    shift = "margin-top:-%dpx;" % offset if offset else ""
+    # The offset is a row in the CAPTURE and the crop is done in pixels before the
+    # card is built. It used to be a css negative margin, which shifts the image by
+    # `offset` css px inside a 396-wide space that the card then scales by ~3: the
+    # real cut sat at about 2.95 x the configured row, so the frame showed a
+    # different part of the screen than the config named. Cropping here makes the
+    # number mean the row it says.
+    #
+    # The bottom is a measured row in a blank band of this capture, and the card is
+    # padded past its cap with that band's own colour, so the clip that used to land
+    # on a text row lands in paper. Without phone_h the composer clamped every card
+    # to its cap and cut whatever row sat there - which is how four frames in this
+    # lane and ibsdiary's own two came to be sliced.
+    bottom, target = None, None
+    key_b = (profile, capture, "en" if lang == "en" else "ar")
+    if key_b in getattr(cfg, "BOTTOMS", {}):
+        bottom, target = cfg.BOTTOMS[key_b]
+    if offset or bottom:
+        from PIL import Image
+        from collections import Counter
+        cropped = os.path.join(tempfile.gettempdir(),
+                               "ibs_crop_%s_%s_%s_%d.png" % (profile, capture, lang, offset or 0))
+        im = Image.open(src)
+        box = im.crop((0, offset or 0, im.width, bottom or im.height))
+        if target and box.height < target - (offset or 0):
+            band = Counter([box.getpixel((x, box.height - 1))
+                            for x in range(0, box.width, 3)]).most_common(1)[0][0]
+            pad = Image.new("RGB", (box.width, target - (offset or 0)), band)
+            pad.paste(box, (0, 0))
+            box = pad
+        box.save(cropped)
+        src = cropped
     # The capture is drawn at the width the profile expects: 396 logical px for a
     # phone capture, 1032 for a tablet one.
     screen_w = canvas2.PROFILES[profile]["screen_w"]
-    inner = ("<div style='%sline-height:0'><img src='file://%s' "
-             "style='display:block;width:%dpx'></div>" % (shift, src, screen_w))
+    inner = ("<div style='line-height:0'><img src='file://%s' "
+             "style='display:block;width:%dpx'></div>" % (src, screen_w))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile)
+    import re as _re
+    _cap = float(_re.search(r'data-card-cap="([0-9.]+)"', html).group(1))
+    html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
+                               motif=cfg.APP["motif"], profile=profile,
+                               phone_h=int(_cap) + 10)
     size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
     return shot(html, out, size)
 
