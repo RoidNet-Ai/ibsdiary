@@ -1,5 +1,6 @@
 # Shipping graphics the store uploads, and the sha256 of each.
-# Written by scripts/art_manifest.py --write; checked by --check.
+# Written by RoidNet-Ai/roidnet-workflows .github/scripts/art_manifest.py --write; checked by --check.
+# The script lives in the kit, not in this repo: an app has no scripts/art_manifest.py.
 # A line that no longer matches is a graphic that changed without the manifest,
 # which is how a stale count or a stale screenshot reaches a store page.
 store/captures/home.png	2ad073c76b8a31c12784acdc2a7204e88dab328ff6ea09c4ad6f3f9b45fee6d1
@@ -20,23 +21,23 @@ store/captures/tiles_ar_play.png	d53eaaea47c3f793e924d6872f2e98779c18d732822b688
 store/captures/tiles_ar_tablet.png	5fd0a659b352d00a07746b370eb7c06deebb2b4f94fdbc7358b1c7bab806e698
 store/captures/tiles_play.png	0e48b46fba91e963c8e7a03a2d6949ab1c476f61697c9072801dcd77c97b920e
 store/captures/tiles_tablet.png	c5313bf4a3b3801ff97682d06f291dfce711222d4702d097e9c9e5c750b42133
-store/screenshots/app-store/ar/01.png	ff27ff7b3be96f699007a3976c84d46e8c7ffe4143e81ea91a66e4c70de6daec
-store/screenshots/app-store/ar/02.png	77692838353802ffc72db6a425f794b76ac0c8621c179cc6be4d026f623b6019
-store/screenshots/app-store/ar/03.png	91d4aa35a7ad1a04dfa8960c0c7aede0a2b6dfd0c9608a9af0b85c85ae2e8459
-store/screenshots/app-store/en/01.png	5f5da83407b0386684c426126129dccc9cafce41c85fff71a2d2c06ffbe12f3a
-store/screenshots/app-store/en/02.png	a1e1bf6ce72b85ed53197ed1f336db0a8860ea4d52705f3303c9e1c31b93455a
-store/screenshots/app-store/en/03.png	d850afeecc68d9c8856dc3ccdf855dc97365bc196a1cc5442406af4557da2d9f
-store/screenshots/google-play/ar/01.png	4cef725601142d066ce9655576fb3e1a7c7b646c1ba40225431b0cf9ac3486c4
-store/screenshots/google-play/ar/02.png	89b0d1943b89763f7ae0fd62053b5b353a00d3ae576c1afef0d30d468d9d41a1
-store/screenshots/google-play/en/01.png	fd07c865506258faed7570bc015cee9f7b42e50eee11ed4767f92c82768782e1
-store/screenshots/google-play/en/02.png	2df52b68eab93e50f00fc0613a713d63463c322a30c0e53d3c9410c7b56a88bb
+store/screenshots/app-store/ar/01.png	a12de7d64f58ecd10e8d1674b7dd5d4c4aaaeb6224fd35faf8b47e633512fac4
+store/screenshots/app-store/ar/02.png	b89bdd9f871fe7fc73a7ba25464f6c23f7c9b7308ccfc664a336ad4c70c8be5d
+store/screenshots/app-store/ar/03.png	bb30df6c64655e7b6e79324f42fe98dba2065c04f1827def7c2cc975367d0ff6
+store/screenshots/app-store/en/01.png	8e9217ac0f14b49f83216bd6c13d9ebe95bee67e600b19ceb0aaa3e4a1af1175
+store/screenshots/app-store/en/02.png	020ccc099e55b80578520cc99bb0ee39f8b68a05b1914dbfb589327756ec6fe0
+store/screenshots/app-store/en/03.png	510cb61f265baa40e5bb28c88f801faaaa9f687238c50dea82525dffebaccf3e
+store/screenshots/google-play/ar/01.png	0232418eed8b59a2923c48ddcf9ab130056fa4ba16e2c4fb301bfd5ab0e972f5
+store/screenshots/google-play/ar/02.png	987579ef25fa325b9636d64b80405abd31ee2f9b574dcba463bebdbebd9c732a
+store/screenshots/google-play/en/01.png	c2a38452dd6217098cf7ee7148a255bbbb505a2bef71c19f1d804e12ed655586
+store/screenshots/google-play/en/02.png	4c5bd82e8ed729c5f3a93cab1e815a444f2a7935fd92839c6a7d20a77881d667
 store/screenshots/graphics/ar/feature.png	cbd3a366e03c682226b42c8a1f80a46883810c41d5d3e273258d20b29da10fad
 store/screenshots/graphics/en/feature.png	6bd97a35e770239a9ed62916c1be83a2333763cd7f104c8998e23b459f1f699c
-store/screenshots/ipad/ar/01.png	a676b771a1886651700fe1b420be5f95815249f8deecec2160940a17a8e705e1
-store/screenshots/ipad/ar/02.png	31cf01033a682dee25100ecb6fc4154f5967afd46ab05ecd9a64ce331f641c8f
-store/screenshots/ipad/ar/03.png	5c1bd89942705ef8396511bd970e891f0bf8ef029e1bdc030345714e24bef85e
-store/screenshots/ipad/en/01.png	0ec457477b2c5b615bd9f239c772329096cad39c6d89aa8152c82936a3ab22d3
-store/screenshots/ipad/en/02.png	a9ae703da90742f89e83481a247e5a48f17340aa00f2c83563e47de83523212b
-store/screenshots/ipad/en/03.png	18640452ddd82b63b313fc4217cebe67b09b7fa7c4de2fce60d31959b4d7aea8
-store/screenshots/search-ads/ar/search.png	b477633050ca01fd0603e68ff21fe858eba719e245516b53414c9da8070721ae
-store/screenshots/search-ads/en/search.png	7637b2e4c87898b5154c38046b6efea1f4fb9c1218a83a971fdfbb5d697a0289
+store/screenshots/ipad/ar/01.png	76bc57ab5753fe53bb3652ee496f428d3af7ab0cfdfd9159b0ea611ebe390114
+store/screenshots/ipad/ar/02.png	de646f82a4afbaae97d2c5cc7ee531f4e98a02bd75efdbac9e3fdc5faa88e97b
+store/screenshots/ipad/ar/03.png	0d5512a8cbe29e0b28557fd7f9be291c9b5df24fe3299aa45488d08aa645c8ab
+store/screenshots/ipad/en/01.png	6c5bb62a47582612eb59ac063f5823b9ad52f02f890a5c129d835fb4adacd430
+store/screenshots/ipad/en/02.png	e9f263d55fe873f84cd9f74f5b0c21614f9f0f63d01b0277e7553add30ca468e
+store/screenshots/ipad/en/03.png	3bc6e2ed07bc81e91e191659d9bac34f665e903dab0090f1be0942b56449863d
+store/screenshots/search-ads/ar/search.png	b94c2e43a15fc4b97c4893926e649e64bee698e8232bb1537ecd86c5257f3c2e
+store/screenshots/search-ads/en/search.png	cb4a956ea68bdaa170dd9c00b414b7d80265dc69549bb332f0845b8124a3bec7
