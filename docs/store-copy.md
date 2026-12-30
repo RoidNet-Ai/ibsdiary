@@ -1,93 +1,95 @@
-# Store copy: IBS Food & Symptom Diary
+# Store copy: IBS Food & Symptom Diary (final, 1.1.2, 2026-12-30)
 
-Copy for both stores, updated for 1.1.1 on 2026-12-30 (Arabic rewritten as natural Arabic, not literal translation). Nothing is submitted before Muhammad tests the APK.
+Source of truth for upload: tools/store/store_prepare.py TEXTS (this file mirrors it).
+Prices USD: weekly 2.99, monthly 5.99, yearly 29.99, lifetime 44.99, discount yearly 19.99, discount lifetime 34.99. Regional prices: stores' standard conversion from the USD base.
 
 ## English
+- Name: IBS Food & Symptom Diary
+- Apple subtitle (25/30): Bristol log, gut patterns
+- Apple keywords (88/100): low,fodmap,bloating,stool,bristol,trigger,reintroduction,elimination,digestive,pain,meal
+- Apple promotional text: Two weeks of baseline, then one FODMAP group at a time, so you learn your own triggers instead of guessing.
+- Play short description (78/80): Low-FODMAP stages, Bristol stool log and a two-week report for your dietitian.
 
-- App name (24 chars): IBS Food & Symptom Diary
-- App Store subtitle (29 chars): Low-FODMAP stages and a diary
-- Play short description (78 chars): Low-FODMAP stages, Bristol stool log and a two-week report for your dietitian.
-- Keywords: ibs diet, low fodmap, fodmap diet, ibs tracker, ibs symptom tracker, gut diary
+Full description (both stores):
+IBS Food & Symptom Diary - Find the food that sets your gut off
 
-Full description:
+Log one question per page, in about a minute a day: pain, bloating, stool type on the Bristol scale, the food you suspect, sleep, water and stress. Edit or delete any entry at any time.
 
-IBS Food and Symptom Diary is built around the staged low-FODMAP approach that dietitians actually use, not around a list of forbidden food.
+✅ Two weeks of ordinary eating first, so you have a baseline
+✅ Then one FODMAP group at a time, three days per food
+✅ A food guide with portions, in simple words
+✅ Patterns from your own record: the foods on your harder days
+✅ A two-week summary you can copy and take to your appointment
 
-Start with two weeks of ordinary eating, logged daily: pain, bloating, stool type on the Bristol scale, stress and the food you suspect. The app keeps that baseline and compares every later week to it.
+How the stages work: a short restriction of 2 to 6 weeks, then reintroduction of one group at a time, then personalisation, where you bring back everything you tolerate and keep out only what troubles you. Most people react to 2 or 3 groups, not all of them.
 
-The program then walks the three stages: a short restriction of two to six weeks, reintroduction of one FODMAP group at a time, and personalisation, where you bring back everything your gut tolerates and keep out only what it does not. Most people end up reacting to two or three groups, not all of them, and the app is built to find out which.
+Your entries stay on your phone and no account is needed. The free version shows non-personalised ads, and ads and purchases use the internet. Pro removes every ad and opens the appointment sheet and deeper pattern detail. English and Arabic with full right-to-left layout and Latin digits.
 
-The guide covers the groups that cause most trouble, the four names that hide on ingredient lists, how to eat out without stacking three moderate foods into one bad meal, and the habits that help whatever the trigger is.
+This is a diary and general dietary information only. It is not a medical device, it does not diagnose or treat any condition, and it does not replace a doctor or dietitian. Talk to a clinician before a restrictive diet.
 
-A two-week summary, ready to copy, condenses the diary into one page for a ten-minute appointment.
-
-Works offline. No account and no cloud: your entries stay on the phone, and they are never locked. The diary, history, food guide, program, basic patterns and two-week summary are free forever. The free version shows non-personalised ads; Pro (weekly, monthly, yearly or lifetime) removes every ad and opens the appointment sheet and deeper patterns. English and Arabic with full right-to-left layout.
-
+For support and inquiries: info@roidnet.com
 Terms of Use (EULA): https://roidnet.com/links/app-terms.html
 Privacy Policy: https://roidnet.com/links/app-privacy.html
 
-This is a diary and general dietary information, not a medical device, and it does not replace a dietitian or doctor.
+Play release notes:
+🎉 Our First Release
+✅ Log pain, bloating and Bristol stool type, one question per page
+🥗 Two weeks of baseline, then one FODMAP group at a time
+📋 A two-week summary to take to your appointment
+🌍 English and Arabic with full right-to-left layout
+⭐ If the app helps you, a rating helps others find it
+
+Apple What's New:
+- Log pain, bloating and Bristol stool type, one question per page
+- Two weeks of baseline, then one FODMAP group at a time
+- A two-week summary to take to your appointment
+- English and Arabic with full right-to-left layout
+- If the app helps you, a rating helps others find it
 
 ## Arabic
+- Name: سجل القولون العصبي والطعام
+- Apple subtitle (24/30): اعرف أي طعام يتعب قولونك
+- Apple keywords (57/100): فودماب,انتفاخ,براز,بريستول,أعراض,بطن,هضم,غازات,معدة,تغذية
+- Apple promotional text: سجّل أسبوعين أولاً، ثم جرّب طعاماً واحداً كل مرة، لتعرف ما يتعبك بدل التخمين.
+- Play short description (75/80): سجّل أكلك وأعراضك كل يوم، وجرّب الأطعمة واحداً واحداً لتعرف ما يتعب قولونك.
 
-- App name: سجل القولون العصبي والطعام
-- App Store subtitle: سجل أكلك واعرف ما يتعبك
-- Play short description: سجّل أكلك وأعراضك كل يوم، وجرّب الأطعمة واحداً واحداً لتعرف ما يتعب قولونك.
-- Keywords: القولون العصبي, فودماب, سجل الطعام, انتفاخ, ألم البطن, سجل الأعراض
+Full description (both stores):
+سجل القولون العصبي والطعام - اعرف أي طعام يتعب قولونك
 
-Full description:
+سجّل سؤالاً واحداً في كل صفحة، في دقيقة تقريباً كل يوم: الألم، والانتفاخ، وشكل البراز على مقياس بريستول، والطعام الذي تشك فيه، والنوم، والماء، والتوتر. عدّل أي تسجيل أو احذفه في أي وقت.
 
-هذا التطبيق يساعدك تفهم قولونك خطوة خطوة، على طريقة الفودماب التي يعمل بها أخصائيو التغذية، وليس قائمة ممنوعات طويلة.
+✅ أسبوعان من الأكل المعتاد أولاً، حتى يكون عندك أساس تقارن به
+✅ بعدها جرّب مجموعة طعام واحدة كل مرة، ثلاثة أيام لكل طعام
+✅ دليل أطعمة مع الكميات، بكلمات بسيطة
+✅ أنماط من سجلك أنت: الأطعمة التي تكررت في أيامك الصعبة
+✅ ملخص أسبوعين جاهز للنسخ، تأخذه معك إلى موعدك
 
-أول أسبوعين تأكل كالعادة وتسجّل كل يوم: الألم، والانتفاخ، وشكل البراز، والتوتر، والطعام الذي تشك فيه. هذه الأيام هي الأساس الذي نقارن به بعد ذلك.
+كيف تمشي المراحل: تخفف أطعمة معينة فترة قصيرة من 2 إلى 6 أسابيع، ثم ترجع كل مجموعة وحدها، وفي النهاية تأكل ما يناسبك وتبتعد فقط عما يتعبك. أغلب الناس يتعبهم صنفان أو ثلاثة، لا كل الأطعمة.
 
-بعدها يمشي معك البرنامج على ثلاث مراحل: تخفف أطعمة معينة فترة قصيرة من أسبوعين إلى ستة أسابيع، ثم ترجع كل مجموعة طعام وحدها، وفي النهاية تأكل ما يناسبك وتبتعد فقط عما يتعبك. أغلب الناس يتعبهم صنفان أو ثلاثة، لا كل الأطعمة، والتطبيق يساعدك تعرف أيها.
+تسجيلاتك تبقى على هاتفك، ولا تحتاج إلى حساب. النسخة المجانية فيها إعلانات غير مخصصة، والإعلانات والمشتريات تحتاج إلى إنترنت. برو يزيل كل الإعلانات ويفتح ورقة الطبيب وقراءة أعمق لسجلك. التطبيق بالعربية والإنجليزية مع اتجاه كامل من اليمين إلى اليسار وأرقام لاتينية.
 
-في الدليل شرح بسيط للمجموعات التي تتعب الناس غالباً، والأسماء التي تختفي في مكونات الأكل الجاهز، وكيف تأكل خارج البيت بدون أن تجمع عدة أطعمة متعبة في وجبة واحدة.
+هذا التطبيق سجل ومعلومات عامة عن الطعام فقط. ليس جهازاً طبياً، ولا يشخّص ولا يعالج أي حالة، ولا يغني عن الطبيب أو أخصائي التغذية. كلّم طبيبك قبل أن تبدأ نظاماً فيه منع وتقييد.
 
-وفيه ملخص لأسبوعين جاهز للنسخ، يجمع سجلك في صفحة واحدة تأخذها معك إلى موعد الطبيب.
-
-التطبيق يعمل بدون إنترنت، وبدون حساب. تسجيلاتك تبقى على هاتفك ولا تُقفل أبداً. السجل، والأيام السابقة، ودليل الأطعمة، والبرنامج، والأنماط الأساسية، وملخص الأسبوعين كلها مجانية دائماً. النسخة المجانية فيها إعلانات غير مخصصة، وبرو (أسبوعي أو شهري أو سنوي أو مرة واحدة مدى الحياة) يزيل الإعلانات ويفتح ورقة الطبيب وقراءة أعمق لسجلك. التطبيق بالعربية والإنجليزية.
-
+للدعم والاستفسارات: info@roidnet.com
 شروط الاستخدام: https://roidnet.com/links/app-terms.html
 سياسة الخصوصية: https://roidnet.com/links/app-privacy.html
 
-هذا التطبيق سجل ومعلومات عامة عن الطعام، وليس جهازاً طبياً، ولا يغني عن الطبيب أو أخصائي التغذية.
+Play release notes:
+🎉 إصدارنا الأول
+✅ سجّل الألم والانتفاخ وشكل البراز، سؤال واحد في كل صفحة
+🥗 سجّل أسبوعين أولاً، ثم جرّب طعاماً واحداً كل مرة
+📋 ملخص أسبوعين تأخذه معك إلى موعدك
+🌍 بالعربية والإنجليزية مع اتجاه كامل من اليمين إلى اليسار
+⭐ إذا أفادك التطبيق، تقييمك يساعد غيرك على إيجاده
 
-## Screenshot plan (phone, 8 shots per language)
+Apple What's New:
+- سجّل الألم والانتفاخ وشكل البراز، سؤال واحد في كل صفحة
+- سجّل أسبوعين أولاً، ثم جرّب طعاماً واحداً كل مرة
+- ملخص أسبوعين تأخذه معك إلى موعدك
+- بالعربية والإنجليزية مع اتجاه كامل من اليمين إلى اليسار
+- إذا أفادك التطبيق، تقييمك يساعد غيرك على إيجاده
 
-- Today's log with pain and bloating sliders filled
-- The Bristol stool picker with a choice made
-- The eight-week program with three weeks marked done
-- The guide open on the FODMAP groups
-- The two-week summary with averages and worst days
-- The reintroduction screen with one group under test
-- Red flags screen
-- Settings with the language switch
-
-## Store declarations
-
-Health declaration: diary and general dietary information, no diagnosis, no treatment claim. Data safety: all data stays on device; nothing collected, nothing shared.
-Contains ads: yes, banner, interstitial, app-open, native (labelled Ad) and rewarded, all non-personalised (no profile, no tracking). Pro removes all ads.
-In-app purchases: yes, Pro weekly 2.99 / monthly 5.99 / yearly 29.99 / lifetime 44.99, discount offer yearly 19.99 / lifetime 34.99. Pro removes ads and opens the appointment sheet and deeper patterns. Free diary and history are never locked.
-Tracking: no. ATT prompt: none, because nothing is tracked across apps or sites.
-Privacy policy required before upload.
-
-## App Store: promotional text
-
-### Promotional text (limit 170, changeable without a new build)
-
-    EN  Two weeks of baseline, then one FODMAP group at a time, so you learn your own triggers instead of guessing.
-    AR  سجّل أسبوعين أولاً، ثم جرّب طعاماً واحداً كل مرة، لتعرف ما يتعبك بدل التخمين.
-
-## Links both stores require on the listing
-
-The per-app pages, not the fleet page: a listing must point at a page that
-names the app and its package. The fleet page carries the same text and the
-list of every app, and it is what the per-app page points to at the end.
-
-    EN  Privacy Policy: https://roidnet.com/links/app-privacy.html
-        Terms of Use (EULA): https://roidnet.com/links/app-terms.html
-
-    AR  سياسة الخصوصية: https://roidnet.com/links/app-privacy.html
-        شروط الاستخدام: https://roidnet.com/links/app-terms.html
+## Images
+Apple iPhone 1320x2868 x10/locale, iPad 2064x2752 x10/locale, header 3840x1646/locale, search 3840x2560/locale.
+Play phone 1080x1920 x8/locale (09-10 prepared in repo), feature 1024x500/locale, icon 512x512.
+Real seeded captures (store/captures), rendered by tools/store/render_images.py.

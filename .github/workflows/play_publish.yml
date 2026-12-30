@@ -1,0 +1,47 @@
+name: ibsdiary Play publish (guarded)
+# internal: upload AAB (binds package) / prepare: products+listings+images
+# / send: explicit production send for review + read-back / verify.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [audit, internal, prepare, send, verify]
+        default: audit
+      version_name:
+        default: '1.1.2'
+      version_code:
+        default: '4'
+      tag:
+        description: 'Release tag holding the AAB (internal mode)'
+        default: 'v1.1.2-4'
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install --quiet pyjwt cryptography requests google-auth pillow
+      - name: Download AAB from release (internal mode)
+        if: inputs.mode == 'internal'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p aab
+          gh release download "${{ inputs.tag }}" --pattern '*.aab' --dir aab || \
+            curl -fsSL -o aab/app-release.aab "https://github.com/RoidNet-Ai/ibsdiary/releases/download/${{ inputs.tag }}/app-release.aab"
+          ls -la aab/
+      - env:
+          PLAY_MODE: ${{ inputs.mode }}
+          VERSION_NAME: ${{ inputs.version_name }}
+          VERSION_CODE: ${{ inputs.version_code }}
+          AAB_PATH: aab/app-release.aab
+          APP_SRC: .
+          GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+          REVENUECAT_DEV_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
+        run: python3 tools/store/play_send.py

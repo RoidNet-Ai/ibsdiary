@@ -211,27 +211,13 @@ class AppState extends ChangeNotifier {
   /// real day rather than a row of zeros.
   Object? _sampleValue(LogField field, int index) {
     const byKey = <String, List<Object>>{
-      'taken': [3, 2, 3],
-      'missed': [0, 1, 0],
-      'systolic': [134, 128, 131],
-      'diastolic': [85, 82, 80],
-      'pulse': [72, 74, 70],
-      // A second reading sits a minute after the first, so the sample has to
-      // be a real pair. Without this the example averages a real systolic with
-      // a placeholder and shows a number nobody would believe.
-      'systolic2': [131, 126, 129],
-      'diastolic2': [83, 80, 79],
-      'pulse2': [70, 72, 71],
-      'pain_before': [5, 4, 4],
-      'pain_after': [3, 3, 2],
-      'mood': [7, 6, 8],
-      'flushes': [4, 6, 3],
-      'cigarettes': [0, 0, 0],
-      'saved': [12, 13, 14],
-      'loudness': [6, 5, 5],
-      'distress': [4, 4, 3],
-      'zones': ['Left toes, Right heel', 'Left sole', 'Right between toes'],
-      'swelling': [2, 1, 1],
+      'pain': [7, 4, 6],
+      'bloating': [8, 5, 7],
+      'stool': ['6', '4', '5'],
+      'trigger': ['Onion', 'Milk', 'Onion'],
+      'sleep': [5, 7, 6],
+      'water': [5, 7, 6],
+      'stress': [7, 4, 6],
     };
     final fixed = byKey[field.key];
     if (fixed != null) return fixed[index % fixed.length];

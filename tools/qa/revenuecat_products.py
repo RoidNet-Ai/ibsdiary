@@ -247,6 +247,19 @@ def main():
                                    {"product_ids": [bare["id"]]})
                         log("LEGACY_BARE_DETACH_PACKAGE", pkg["lookup_key"], st)
 
+    # Delete the stray unprefixed Apple pro_lifetime leftover
+    # (prod811e06b2c0, unlinked) so Apple read-back is exactly 6.
+    if APPLY:
+        bare = find("app_store", "pro_lifetime")
+        if bare:
+            st, data = rc("DELETE", f"/projects/{PID}/products/{bare['id']}")
+            log("STRAY_BARE_DELETE", bare["id"], st, json.dumps(data)[:300])
+            if st >= 400:
+                st2, data2 = rc("POST", f"/projects/{PID}/products/{bare['id']}/actions/archive")
+                log("STRAY_BARE_ARCHIVE", st2, json.dumps(data2)[:300])
+                if st2 >= 400:
+                    ERRORS.append(f"stray bare delete/archive {st}/{st2}")
+
     # Read-back
     products = rc_items(f"/projects/{PID}/products?limit=100")
     store_of = {a["id"]: a.get("type") for a in apps}

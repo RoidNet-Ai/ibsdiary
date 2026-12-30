@@ -1,27 +1,17 @@
-# IBS Food & Symptom Diary: store screenshots
+# IBS Food & Symptom Diary: store screenshots (final set 2026-12-30)
 
-The first set is here: one frame per language, from the patterns screen.
+Real seeded captures from test/store_shots_test.dart (14 diary days,
+captures run in CI), rendered by tools/store/render_images.py.
+Headlines centered, Almarai Arabic, Latin digits, no price/free/discount
+wording, no phone, no RoidNet.
 
-`test/store_shots_test.dart` writes four captures: home and patterns, in both
-languages. Home is not a shipped frame - its card prints the app's own name
-directly under a header that already prints it, which is the repetition every
-set in the fleet avoids by shipping an inner screen. Patterns is that inner
-screen: the fourteen-day chart, its legend and the foods logged on the worse
-days, with no name repeated.
+- app-store/{en,ar}/01-10.png: 1320x2868 (Apple iPhone)
+- ipad/{en,ar}/01-10.png: 2064x2752 (Apple iPad 13)
+- header/{en,ar}/header.png: 3840x1646
+- search-ads/{en,ar}/search.png: 3840x2560
+- google-play/{en,ar}/01-10.png: 1080x1920 (upload 01-08, 09-10 prepared)
+- graphics/{en,ar}/feature.png: 1024x500, graphics/icon-512.png: 512x512
 
-## What the next run needs
-
-More of the same: the report, one food group with its state changed, and the
-programme, in both languages. The capture test already boots the app, scrolls to
-a tile and writes PNGs; each new screen is another tile and another shot.
-
-## Rebuilding
-
-```
-flutter test test/store_shots_test.dart        # captures (needs Flutter, or the CI workflow)
-cd store/screenshots/tools && python3 render.py --out ../..
-```
-
-`render.py` refuses to render when `captures_commit` does not name a commit
-whose captures match the files on disk, so a set cannot certify a tree nobody
-named.
+Screens: home, wizard, patterns, trends, foods, program, guide, report,
+log, guide section. Rebuild: dispatch screenshots.yml, download artifact
+into store/captures, then python3 tools/store/render_images.py.

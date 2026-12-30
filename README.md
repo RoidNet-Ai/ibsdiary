@@ -4,9 +4,9 @@ IBS food and symptom diary with a staged low-FODMAP program, Bristol stool log a
 
 - Package: `com.roidnet.ibsdiary`
 - Name: IBS Food & Symptom Diary / سجل القولون العصبي والطعام
-- Content: 91 guide entries in English and Arabic, 14 sections, 10 programme weeks, 5 log fields.
+- Content: guide entries in English and Arabic, a staged low-FODMAP program, 7 log fields (pain, bloating, Bristol stool type, suspect food, sleep, water, stress).
 - Languages: English and Arabic, full RTL, Latin digits.
-- Storage: on device only (shared_preferences). No account, no network calls, no analytics, no ads.
+- Storage: entries stay on device (shared_preferences), no account. The free version shows non-personalised AdMob ads and Pro purchases run through RevenueCat; both use the internet. No analytics SDK, no tracking.
 
 ## Checks
 
@@ -28,4 +28,4 @@ flutter test
 
 ## Status
 
-Built, analysed and tested locally. Not uploaded to Google Play or the App Store, not signed with his keys, not published. Store copy is in `docs/store-copy.md`.
+Version 1.1.2+4 prepared for store submission. Store copy is in `docs/store-copy.md`, declarations in `docs/declarations.md`, upload workflows in `.github/workflows/play_publish.yml` and `.github/workflows/ios_publish.yml`.

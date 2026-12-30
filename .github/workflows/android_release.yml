@@ -10,15 +10,15 @@ on:
       version_name:
         description: 'Version name (e.g. 1.0.0)'
         required: true
-        default: '1.0.0'
+        default: '1.1.2'
       version_code:
         description: 'Version code (e.g. 1)'
         required: true
-        default: '1'
+        default: '4'
       build_type:
         description: 'Target build format'
         required: true
-        default: 'apk'
+        default: 'both'
         type: choice
         options:
           - aab
@@ -48,4 +48,5 @@ jobs:
       build_type: ${{ inputs.build_type }}
       send_telegram: ${{ inputs.send_telegram }}
       notify_on_failure: ${{ inputs.notify_on_failure }}
+      data_safety_csv: ibsdiary.csv
     secrets: inherit
