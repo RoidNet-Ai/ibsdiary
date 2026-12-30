@@ -1,12 +1,12 @@
 name: ibsdiary Play publish (guarded)
 # internal: upload AAB (binds package) / prepare: products+listings+images
-# / send: explicit production send for review + read-back / verify.
+# / final: explicit production release for review + read-back / verify.
 on:
   workflow_dispatch:
     inputs:
       mode:
         type: choice
-        options: [audit, internal, prepare, send, verify]
+        options: [audit, internal, prepare, final, verify]
         default: audit
       version_name:
         default: '1.1.3'

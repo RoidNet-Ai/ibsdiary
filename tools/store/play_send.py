@@ -431,7 +431,7 @@ def main():
         internal(ps)
     elif MODE == "prepare":
         prepare(ps)
-    elif MODE == "send":
+    elif MODE in ("send", "final"):
         send(ps)
     else:
         log("unknown mode"); return 2

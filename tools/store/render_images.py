@@ -93,11 +93,11 @@ def save(img, path):
     img.save(path, optimize=True)
     print(path.replace(ROOT + "/", ""), img.size)
 
-def phone_shot(capture, text, arabic, size):
+def phone_shot(capture, text, arabic, size, width_frac=0.80):
     w, h = size
     img = gradient(w, h)
     end = headline(img, text, arabic, int(h * 0.045), int(w * 0.082))
-    pw = int(w * 0.80); ph = h - end - int(h * 0.035)
+    pw = int(w * width_frac); ph = h - end - int(h * 0.035)
     framed(img, capture, ((w - pw) // 2, end + int(h * 0.025), pw, ph),
            radius=int(w * 0.055), border=max(8, int(w * 0.012)))
     return img
@@ -109,7 +109,7 @@ def main():
             text = ar if arabic else en
             save(phone_shot(f"{CAP}/{name}{suf}.png", text, arabic, (1320, 2868)),
                  f"{OUT}/app-store/{lang}/{i:02d}.png")
-            save(phone_shot(f"{CAP}/{name}{suf}_tablet.png", text, arabic, (2064, 2752)),
+            save(phone_shot(f"{CAP}/{name}{suf}.png", text, arabic, (2064, 2752), width_frac=0.60),
                  f"{OUT}/ipad/{lang}/{i:02d}.png")
             save(phone_shot(f"{CAP}/{name}{suf}_play.png", text, arabic, (1080, 1920)),
                  f"{OUT}/google-play/{lang}/{i:02d}.png")
