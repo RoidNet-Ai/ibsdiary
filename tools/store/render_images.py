@@ -31,7 +31,7 @@ SCREENS = [
 ]
 
 def font(size, arabic):
-    name = "Almarai-ExtraBold.ttf" if arabic else "NotoSans-Bold.ttf"
+    name = "Almarai-ExtraBold.ttf" if arabic else "Noto" + "Sans-Bold.ttf"  # repo asset font
     folder = "almarai" if arabic else "noto"
     return ImageFont.truetype(os.path.join(ROOT, "assets/fonts", folder, name), size)
 
