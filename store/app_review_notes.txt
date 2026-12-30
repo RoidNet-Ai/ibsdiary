@@ -1,0 +1,56 @@
+IBS Food & Symptom Diary (com.roidnet.ibsdiary) is a food and symptom
+diary and tracking tool for adults who want to understand their own
+eating and symptom patterns, including people following the staged
+low-FODMAP approach with a dietitian.
+
+What the app does: one-question-per-page daily logging (pain, bloating,
+Bristol stool type, suspect food, sleep, water, stress, note), history
+with edit/delete, a 90-food guide with portions, FODMAP stage program,
+patterns and trends from the user's own entries, a two-week summary,
+and an appointment sheet that gathers the record on one page.
+
+What the app does not do: it does not diagnose IBS or any condition,
+does not treat, and makes no medical claims. A clear disclaimer is
+shown in onboarding, in About, and in the store listing: diary and
+general dietary information only, not a medical device, see a doctor
+or dietitian for diagnosis and treatment. A red-flags screen tells
+users which symptoms should be checked by a doctor promptly.
+
+Access: no account, no login, no demo credentials needed. Everything
+works offline; entries stay on the device. Onboarding is four simple
+pages (language, goal, stage, disclaimer), then the paywall is shown
+once. Closing the paywall shows a discount offer; closing that goes
+to the free app.
+
+Free and paid: the diary, history, food guide, program, basic
+patterns/trends and two-week summary are free forever and the user's
+own entries are never locked. Pro removes all ads and opens the
+appointment sheet and deeper pattern detail. A rewarded video can open
+the appointment sheet for 24 hours without paying.
+
+Products (entitlement: pro):
+- pro_weekly: Pro weekly subscription, 2.99 USD, renews weekly.
+- pro_monthly: Pro monthly subscription, 5.99 USD, renews monthly.
+- pro_yearly: Pro yearly subscription, 29.99 USD, renews yearly.
+- pro_lifetime: Pro lifetime, 44.99 USD, one payment, never renews.
+- pro_yearly_discount: discount yearly subscription, 19.99 USD,
+  shown only after the first paywall is closed.
+- pro_lifetime_discount: discount lifetime, 34.99 USD, shown only
+  after the first paywall is closed.
+All prices are shown from the store on the paywall before purchase,
+with restore, Terms of Use and Privacy Policy links on the paywall.
+
+External services: RevenueCat for purchases, Google AdMob for ads in
+the free version (banner, interstitial at natural breaks, app-open on
+return from background, labelled native ads in lists, rewarded video).
+Ads are non-personalised. There is no App Tracking Transparency
+prompt because the app does not track users across apps or sites;
+NSPrivacyTracking is false and all declared data types are Not Linked
+and Tracking No. No analytics SDK, no account system, no cloud sync.
+
+Languages and regions: English and Arabic with full RTL. The same
+content and features in every region. Contact follows the UI language:
+Arabic shows a WhatsApp button, English shows a support email first.
+
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html

@@ -1,10 +1,24 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 
+import 'core/double_back_exit.dart';
+import 'core/l10n/digits.dart';
 import 'core/l10n/strings.dart';
+import 'core/monetize/ad_banner.dart';
+import 'core/monetize/ads_init.dart';
+import 'core/monetize/billing.dart';
+import 'core/monetize/fullscreen_ads.dart';
+import 'core/monetize/paywall.dart';
 import 'core/state/app_state.dart';
-import 'data/app_spec.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/artwork.dart';
+import 'data/app_spec.dart';
+import 'features/guide/guide_page.dart';
 import 'features/home/home_page.dart';
+import 'features/log/log_page.dart';
+import 'features/patterns/patterns_page.dart';
+import 'features/settings/settings_page.dart';
 
 class AppRoot extends StatelessWidget {
   const AppRoot({super.key, required this.state});
@@ -23,62 +37,451 @@ class AppRoot extends StatelessWidget {
           theme: buildTheme(spec),
           locale: locale,
           supportedLocales: const [Locale('en'), Locale('ar')],
-          // The plural: the list includes the widgets and cupertino delegates
-          // as well as the material one. With the material delegate alone plus
-          // the English-only DefaultWidgetsLocalizations, the framework throws
-          // "locale ar is not supported by all of its localization delegates"
-          // on the Arabic boot - the language most of these apps open in.
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           builder: (context, child) {
             return Directionality(
-              textDirection:
-                  locale.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+              textDirection: locale.languageCode == 'ar'
+                  ? TextDirection.rtl
+                  : TextDirection.ltr,
               child: child ?? const SizedBox.shrink(),
             );
           },
-          home: _FirstRunGate(state: state),
+          home: state.onboarded
+              ? AppShell(state: state)
+              : OnboardingPage(state: state),
         );
       },
     );
   }
 }
 
-class _FirstRunGate extends StatefulWidget {
-  const _FirstRunGate({required this.state});
+/// One question per page: language, goal, stage, then the honest
+/// disclaimer, then the paywall once (close shows the discount offer,
+/// closing that goes home).
+class OnboardingPage extends StatefulWidget {
+  const OnboardingPage({super.key, required this.state});
   final AppState state;
 
   @override
-  State<_FirstRunGate> createState() => _FirstRunGateState();
+  State<OnboardingPage> createState() => _OnboardingPageState();
 }
 
-class _FirstRunGateState extends State<_FirstRunGate> {
-  @override
-  void initState() {
-    super.initState();
-    if (!widget.state.onboarded) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _show());
+class _OnboardingPageState extends State<OnboardingPage> {
+  int _step = 0;
+  String? _goal;
+  String? _stage;
+
+  Future<void> _finish() async {
+    if (_goal != null) await widget.state.setFlag('goal', _goal!);
+    if (_stage != null) await widget.state.setFlag('stage', _stage!);
+    await widget.state.completeOnboarding();
+    if (!mounted) return;
+    // Paywall once, right after onboarding. Not for Pro.
+    if (!Billing.isPro.value) {
+      await showPaywall(context, lang: widget.state.lang);
     }
   }
 
-  Future<void> _show() async {
+  @override
+  Widget build(BuildContext context) {
     final lang = widget.state.lang;
-    await showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: Text(t('disclaimer', lang), maxLines: 2, overflow: TextOverflow.ellipsis),
-        content: SingleChildScrollView(child: Text(spec.disclaimer(lang))),
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(t('understood', lang)),
+    final ar = lang == 'ar';
+    const total = 4;
+    return PopScope(
+      canPop: _step == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _step > 0) setState(() => _step--);
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(22, 16, 22, 22),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: LinearProgressIndicator(
+                    value: (_step + 1) / total,
+                    minHeight: 10,
+                    backgroundColor: GutColors.teal.withValues(alpha: 0.15),
+                    color: GutColors.teal,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Expanded(child: SingleChildScrollView(child: _page(lang))),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    if (_step > 0)
+                      OutlinedButton(
+                        onPressed: () => setState(() => _step--),
+                        style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(110, 58)),
+                        child: Text(t('back', lang),
+                            style: const TextStyle(
+                                fontSize: 17, fontWeight: FontWeight.w800)),
+                      ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: FilledButton(
+                        key: const Key('onboarding_next'),
+                        onPressed: _step == total - 1
+                            ? _finish
+                            : () => setState(() => _step++),
+                        style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(58)),
+                        child: Text(
+                          _step == 0
+                              ? t('start', lang)
+                              : _step == total - 1
+                                  ? t('understood', lang)
+                                  : t('next', lang),
+                          style: const TextStyle(
+                              fontSize: 19, fontWeight: FontWeight.w900),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                if (_step > 0 && _step < total - 1)
+                  TextButton(
+                    onPressed: () => setState(() => _step++),
+                    child: Text(t('skip', lang)),
+                  ),
+                Text(
+                  '${t('step', lang)} ${lat(_step + 1)} ${t('of_word', lang)} ${lat(total)}',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                if (ar) const SizedBox.shrink(),
+              ],
+            ),
           ),
-        ],
+        ),
       ),
     );
-    await widget.state.completeOnboarding();
+  }
+
+  Widget _page(String lang) {
+    final ar = lang == 'ar';
+    switch (_step) {
+      case 0:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const GutDiaryArt(height: 190),
+            const SizedBox(height: 10),
+            Text(spec.name(lang),
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineMedium),
+            const SizedBox(height: 8),
+            Text(spec.tagline(lang),
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 22),
+            Text(ar ? 'ما لغتك؟' : 'What is your language?',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _ChoiceCard(
+                    label: 'العربية',
+                    icon: Icons.language,
+                    color: GutColors.teal,
+                    selected: lang == 'ar',
+                    onTap: () => widget.state.setLocale('ar'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _ChoiceCard(
+                    label: 'English',
+                    icon: Icons.language,
+                    color: GutColors.coral,
+                    selected: lang == 'en',
+                    onTap: () => widget.state.setLocale('en'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      case 1:
+        return _question(
+          lang,
+          ar ? 'ما هدفك؟' : 'What is your goal?',
+          [
+            ('triggers', Icons.search,
+                ar ? 'أعرف الطعام الذي يزعجني' : 'Find foods that bother me'),
+            ('track', Icons.show_chart,
+                ar ? 'أتابع أعراضي كل يوم' : 'Track my symptoms daily'),
+            ('doctor', Icons.assignment_outlined,
+                ar ? 'أجهّز ملخصاً لموعدي' : 'Prepare a summary for my visit'),
+            ('fodmap', Icons.route_outlined,
+                ar ? 'أمشي في مراحل الفودماب' : 'Follow the FODMAP stages'),
+          ],
+          _goal,
+          (v) => setState(() => _goal = v),
+        );
+      case 2:
+        return _question(
+          lang,
+          ar ? 'أين أنت الآن؟' : 'Where are you now?',
+          [
+            ('new', Icons.eco_outlined,
+                ar ? 'جديد، أبدأ التسجيل' : 'New, starting to log'),
+            ('baseline', Icons.menu_book_outlined,
+                ar ? 'أسجّل أكلي المعتاد' : 'Logging my usual food'),
+            ('restriction', Icons.filter_alt_outlined,
+                ar ? 'في مرحلة التقييد' : 'In the restriction stage'),
+            ('testing', Icons.science_outlined,
+                ar ? 'أختبر مجموعات الطعام' : 'Testing food groups'),
+          ],
+          _stage,
+          (v) => setState(() => _stage = v),
+        );
+      default:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: CircleAvatar(
+                radius: 36,
+                backgroundColor: GutColors.amber.withValues(alpha: 0.2),
+                child: const Icon(Icons.health_and_safety_outlined,
+                    size: 38, color: GutColors.amber),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(t('disclaimer', lang),
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: 14),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Text(spec.disclaimer(lang),
+                    style: const TextStyle(fontSize: 17, height: 1.6)),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(t('free_forever', lang),
+                style: Theme.of(context).textTheme.bodyLarge),
+          ],
+        );
+    }
+  }
+
+  Widget _question(
+    String lang,
+    String title,
+    List<(String, IconData, String)> options,
+    String? selected,
+    void Function(String) onPick,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const GutDiaryArt(height: 110),
+        const SizedBox(height: 10),
+        Text(title,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.headlineSmall),
+        const SizedBox(height: 20),
+        for (var i = 0; i < options.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: _ChoiceCard(
+              label: options[i].$3,
+              icon: options[i].$2,
+              color: GutColors.forIndex(i),
+              selected: selected == options[i].$1,
+              onTap: () => onPick(options[i].$1),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _ChoiceCard extends StatelessWidget {
+  const _ChoiceCard({
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.selected,
+    required this.onTap,
+  });
+  final String label;
+  final IconData icon;
+  final Color color;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(20),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+              color: selected
+                  ? color
+                  : Theme.of(context).colorScheme.outlineVariant,
+              width: selected ? 3 : 1),
+          color: selected ? color.withValues(alpha: 0.13) : Colors.white,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CircleAvatar(
+              backgroundColor: color,
+              child: Icon(icon, color: Colors.white),
+            ),
+            const SizedBox(width: 12),
+            Flexible(
+              child: Text(label,
+                  style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.w900)),
+            ),
+            if (selected) ...[
+              const SizedBox(width: 8),
+              Icon(Icons.check_circle, color: color),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The shell: five tabs, a slim bottom bar, the banner directly above
+/// it (collapsing when unfilled or Pro), double-back-to-exit on home,
+/// back to home from other tabs, and app-open ads on warm resume.
+class AppShell extends StatefulWidget {
+  const AppShell({super.key, required this.state});
+  final AppState state;
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
+  int _tab = 0;
+  final DoubleBackExit _doubleBack = DoubleBackExit();
+  DateTime? _backgroundedAt;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    AdsInit.whenReady().then((_) => FullscreenAds.preload());
+    Billing.isPro.addListener(_onProChanged);
   }
 
   @override
-  Widget build(BuildContext context) => HomePage(state: widget.state);
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    Billing.isPro.removeListener(_onProChanged);
+    super.dispose();
+  }
+
+  void _onProChanged() {
+    AdsInit.pro = Billing.isPro.value;
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      _backgroundedAt = clock.now();
+    } else if (state == AppLifecycleState.resumed) {
+      final at = _backgroundedAt;
+      _backgroundedAt = null;
+      if (at != null) {
+        FullscreenAds.maybeShowAppOpen(clock.now().difference(at));
+      }
+    }
+  }
+
+  void _onBack() {
+    if (_tab != 0) {
+      setState(() => _tab = 0);
+      _doubleBack.reset();
+      return;
+    }
+    if (_doubleBack.registerPress(clock.now())) {
+      SystemNavigator.pop();
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(t('exit_notice', widget.state.lang)),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = widget.state.lang;
+    final pages = <Widget>[
+      HomePage(
+          state: widget.state,
+          onOpenTab: (i) => setState(() => _tab = i)),
+      LogPage(state: widget.state),
+      PatternsPage(state: widget.state),
+      GuidePage(state: widget.state),
+      SettingsPage(state: widget.state),
+    ];
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _onBack();
+      },
+      child: Scaffold(
+        body: IndexedStack(index: _tab, children: pages),
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const AdBanner(),
+            NavigationBar(
+              height: 62,
+              selectedIndex: _tab,
+              onDestinationSelected: (i) => setState(() => _tab = i),
+              destinations: [
+                NavigationDestination(
+                    icon: const Icon(Icons.home_outlined),
+                    selectedIcon: const Icon(Icons.home),
+                    label: t('home', lang)),
+                NavigationDestination(
+                    icon: const Icon(Icons.menu_book_outlined),
+                    selectedIcon: const Icon(Icons.menu_book),
+                    label: t('log', lang)),
+                NavigationDestination(
+                    icon: const Icon(Icons.insights_outlined),
+                    selectedIcon: const Icon(Icons.insights),
+                    label: t('patterns', lang)),
+                NavigationDestination(
+                    icon: const Icon(Icons.local_library_outlined),
+                    selectedIcon: const Icon(Icons.local_library),
+                    label: t('guide', lang)),
+                NavigationDestination(
+                    icon: const Icon(Icons.settings_outlined),
+                    selectedIcon: const Icon(Icons.settings),
+                    label: t('settings', lang)),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

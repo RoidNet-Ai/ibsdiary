@@ -1,6 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/review_prompt.dart';
+import '../../core/widgets/artwork.dart';
 import '../../core/monetize/billing.dart';
 import '../../core/monetize/paywall.dart';
 import '../../core/state/app_state.dart';
@@ -88,6 +93,87 @@ class SettingsPage extends StatelessWidget {
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => AboutPage(state: state)),
                   ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: Column(
+              children: [
+                if (lang == 'ar')
+                  ListTile(
+                    leading: const CircleAvatar(
+                      backgroundColor: GutColors.teal,
+                      child: Icon(Icons.chat_outlined, color: Colors.white),
+                    ),
+                    title: Text(t('whatsapp', lang),
+                        style: const TextStyle(fontWeight: FontWeight.w800)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => launchUrl(
+                        Uri.parse(AppConfig.getWhatsappUrl(lang)),
+                        mode: LaunchMode.externalApplication),
+                  )
+                else ...[
+                  ListTile(
+                    leading: const CircleAvatar(
+                      backgroundColor: GutColors.teal,
+                      child: Icon(Icons.mail_outline, color: Colors.white),
+                    ),
+                    title: Text(t('support_email', lang),
+                        style: const TextStyle(fontWeight: FontWeight.w800)),
+                    subtitle: Text(AppConfig.supportEmail),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => launchUrl(
+                        Uri.parse(AppConfig.getSupportEmailUrl(lang)),
+                        mode: LaunchMode.externalApplication),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.chat_outlined),
+                    title: Text(t('whatsapp', lang)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => launchUrl(
+                        Uri.parse(AppConfig.getWhatsappUrl(lang)),
+                        mode: LaunchMode.externalApplication),
+                  ),
+                ],
+                ListTile(
+                  leading: const CircleAvatar(
+                    backgroundColor: GutColors.amber,
+                    child: Icon(Icons.star_outline, color: Colors.white),
+                  ),
+                  title: Text(t('rate_app', lang),
+                      style: const TextStyle(fontWeight: FontWeight.w800)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: ReviewPrompt.openStoreListing,
+                ),
+                ListTile(
+                  leading: const Icon(Icons.restore_outlined),
+                  title: Text(t('pro_restore', lang)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () async {
+                    final ok = await Billing.restore();
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                        content: Text(ok
+                            ? t('pro_thanks', lang)
+                            : t('pro_unavailable', lang))));
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.privacy_tip_outlined),
+                  title: Text(t('privacy', lang)),
+                  trailing: const Icon(Icons.open_in_new, size: 18),
+                  onTap: () => launchUrl(
+                      Uri.parse(AppConfig.privacyPolicyUrl),
+                      mode: LaunchMode.externalApplication),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.description_outlined),
+                  title: Text(t('terms', lang)),
+                  trailing: const Icon(Icons.open_in_new, size: 18),
+                  onTap: () => launchUrl(Uri.parse(AppConfig.termsOfUseUrl),
+                      mode: LaunchMode.externalApplication),
                 ),
               ],
             ),

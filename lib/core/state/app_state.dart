@@ -127,6 +127,56 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> updateEntry(int index, LogEntry entry) async {
+    if (index < 0 || index >= _entries.length) return;
+    _entries[index] = entry;
+    _entries.sort((a, b) => b.date.compareTo(a.date));
+    await _persistEntries();
+    notifyListeners();
+  }
+
+  /// Days in a row with an entry, counting back from today (or from
+  /// yesterday when today is not logged yet, so the streak does not
+  /// look broken every morning).
+  int get streakDays {
+    if (_entries.isEmpty) return 0;
+    final days = <String>{
+      for (final e in _entries)
+        '${e.date.year}-${e.date.month}-${e.date.day}',
+    };
+    var cursor = clock.now();
+    String key(DateTime d) => '${d.year}-${d.month}-${d.day}';
+    if (!days.contains(key(cursor))) {
+      cursor = cursor.subtract(const Duration(days: 1));
+      if (!days.contains(key(cursor))) return 0;
+    }
+    var count = 0;
+    while (days.contains(key(cursor))) {
+      count++;
+      cursor = cursor.subtract(const Duration(days: 1));
+    }
+    return count;
+  }
+
+  bool get loggedToday {
+    final now = clock.now();
+    return _entries.any((e) =>
+        e.date.year == now.year && e.date.month == now.month && e.date.day == now.day);
+  }
+
+  /// Rewarded-ad unlock of the appointment sheet for 24 hours.
+  bool get sheetUnlockedByReward {
+    final raw = _flags['sheet_reward_until'];
+    if (raw == null) return false;
+    final until = DateTime.tryParse(raw);
+    return until != null && clock.now().isBefore(until);
+  }
+
+  Future<void> unlockSheetByReward() async {
+    await setFlag('sheet_reward_until',
+        clock.now().add(const Duration(hours: 24)).toIso8601String());
+  }
+
   Future<void> removeEntry(int index) async {
     if (index < 0 || index >= _entries.length) return;
     _entries.removeAt(index);
