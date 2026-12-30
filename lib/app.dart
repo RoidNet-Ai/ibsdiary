@@ -10,6 +10,7 @@ import 'core/monetize/ads_init.dart';
 import 'core/monetize/billing.dart';
 import 'core/monetize/fullscreen_ads.dart';
 import 'core/monetize/paywall.dart';
+import 'core/monetize/rewarded_ad.dart';
 import 'core/state/app_state.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/artwork.dart';
@@ -74,12 +75,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
   Future<void> _finish() async {
     if (_goal != null) await widget.state.setFlag('goal', _goal!);
     if (_stage != null) await widget.state.setFlag('stage', _stage!);
-    await widget.state.completeOnboarding();
-    if (!mounted) return;
-    // Paywall once, right after onboarding. Not for Pro.
-    if (!Billing.isPro.value) {
+    // Paywall once, right after onboarding. Not for Pro. Shown before
+    // completeOnboarding switches the root, or this context unmounts
+    // and the sheet never appears.
+    if (!Billing.isPro.value && mounted) {
       await showPaywall(context, lang: widget.state.lang);
     }
+    await widget.state.completeOnboarding();
   }
 
   @override
@@ -381,7 +383,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    AdsInit.whenReady().then((_) => FullscreenAds.preload());
+    AdsInit.whenReady().then((_) {
+      FullscreenAds.preload();
+      RewardedAds.preload();
+    });
     Billing.isPro.addListener(_onProChanged);
   }
 

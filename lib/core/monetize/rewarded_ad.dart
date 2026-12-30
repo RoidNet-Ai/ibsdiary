@@ -13,6 +13,32 @@ import 'billing.dart';
 class RewardedAds {
   RewardedAds._();
 
+  static RewardedAd? _cached;
+  static bool _loading = false;
+
+  /// Preload so the rewarded entry is ready before free exhaustion.
+  static void preload() {
+    if (kIsWeb || !AdConfig.isConfigured || AdsInit.pro || _cached != null || _loading) {
+      return;
+    }
+    _loading = true;
+    RewardedAd.load(
+      adUnitId: AdConfig.rewardedUnitId,
+      request: const AdRequest(nonPersonalizedAds: true),
+      rewardedAdLoadCallback: RewardedAdLoadCallback(
+        onAdLoaded: (ad) {
+          _loading = false;
+          _cached = ad;
+          debugPrint('${AdsInit.logTag}: rewarded loaded');
+        },
+        onAdFailedToLoad: (error) {
+          _loading = false;
+          debugPrint('${AdsInit.logTag}: rewarded load failed ${error.code}');
+        },
+      ),
+    );
+  }
+
   static Future<bool> show() async {
     if (kIsWeb || !AdConfig.isConfigured || AdsInit.pro || Billing.isPro.value) {
       return false;
@@ -27,6 +53,27 @@ class RewardedAds {
     }
     final done = Completer<bool>();
     var earned = false;
+    final cached = _cached;
+    if (cached != null) {
+      _cached = null;
+      cached.fullScreenContentCallback = FullScreenContentCallback(
+        onAdDismissedFullScreenContent: (ad) {
+          AdsInit.lastFullscreenDismissedAt = clock.now();
+          ad.dispose();
+          if (!done.isCompleted) done.complete(earned);
+          preload();
+        },
+        onAdFailedToShowFullScreenContent: (ad, error) {
+          ad.dispose();
+          if (!done.isCompleted) done.complete(false);
+        },
+      );
+      await cached.show(onUserEarnedReward: (_, _) {
+        debugPrint('${AdsInit.logTag}: rewarded earned');
+        earned = true;
+      });
+      return done.future;
+    }
     void finish(bool value) {
       if (!done.isCompleted) done.complete(value);
     }
