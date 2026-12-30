@@ -170,7 +170,7 @@ class HomePage extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 12,
             crossAxisSpacing: 12,
-            childAspectRatio: 1.35,
+            childAspectRatio: 1.02,
             children: [
               _Door(
                 icon: Icons.insights_outlined,
@@ -420,17 +420,17 @@ class _Door extends StatelessWidget {
         borderRadius: BorderRadius.circular(22),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CircleAvatar(
-                radius: 24,
+                radius: 21,
                 backgroundColor: color,
-                child: Icon(icon, color: Colors.white, size: 26),
+                child: Icon(icon, color: Colors.white, size: 23),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               Text(title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

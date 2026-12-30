@@ -19,6 +19,10 @@ const _genericKeys = {
   'sheet_prepared', 'sheet_medicines', 'sheet_record', 'sheet_ask', 'sheet_locked_title', 'sheet_locked_body',
   'ads_note', 'deleted', 'undo', 'steps_word', 'pick_date', 'pick_date_f',
   'example_clear_f', 'add_entry_f', 'read_more_f', 'share_report_f', 'open_source_f', 'items',
+  'edit', 'next', 'back', 'skip', 'start', 'log_today', 'patterns', 'trends',
+  'foods', 'more', 'rate_app', 'privacy', 'terms', 'support_email', 'whatsapp',
+  'exit_notice', 'delete_entry_q', 'rewarded_title', 'rewarded_body',
+  'rewarded_watch', 'rewarded_failed', 'free_forever',
 };
 
 void main() {
