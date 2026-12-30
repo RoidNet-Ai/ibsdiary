@@ -76,9 +76,10 @@ def main():
     if not KEY:
         log("FATAL REVENUECAT_DEV_KEY missing")
         return 2
-    st, proj = rc("GET", f"/projects/{PID}")
-    log("PROJECT", st, proj.get("id"), proj.get("name"))
-    if st >= 400 or proj.get("id") != PID:
+    projects = rc_items("/projects?limit=100")
+    proj = next((p for p in projects if p.get("id") == PID), None)
+    log("PROJECT", bool(proj), PID, (proj or {}).get("name"))
+    if not proj:
         return 2
     apps = rc_items(f"/projects/{PID}/apps?limit=100")
     store_app = {}
