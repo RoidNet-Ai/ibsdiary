@@ -49,8 +49,8 @@ adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 shot 02-onboarding-welcome; xml="$(dump_ui 02-onboarding-welcome)"
 if has "$xml" "What is your language?"; then record PASS onboarding_q1 "language question first"; else record FAIL onboarding_q1 "language question not found"; fi
 tap_text "Start" 02-onb-start || true
-shot 03-onboarding-goal; xml="$(dump_ui 03-onboarding-goal)"
-if has "$xml" "What is your goal?"; then record PASS onboarding_q2 "goal question, one per page"; else record FAIL onboarding_q2 "goal question not found"; fi
+shot 03-onboarding-goal
+if wait_text "What is your goal?" 03-onboarding-goal; then record PASS onboarding_q2 "goal question, one per page"; else record FAIL onboarding_q2 "goal question not found"; fi
 tap_text "Find foods that bother me" 03-goal-pick || true
 tap_text "Next" 03-onb-next || true
 shot 04-onboarding-stage
@@ -75,8 +75,10 @@ if has "$xml" "tummy pain" && ! has "$xml" "bloated"; then record PASS wizard_on
 for i in 1 2 3 4 5 6 7 8; do tap_text "Next" "09-wizard-next-$i" || true; done
 shot 10-wizard-review; xml="$(dump_ui 10-wizard-review)"
 if has "$xml" "Review and save"; then record PASS wizard_review "review page reached"; else record FAIL wizard_review "review not reached"; fi
-tap_text "Save" 10-wizard-save || true; sleep 3
+tap_text "Save" 10-wizard-save || true; sleep 4
 shot 11-after-save
+# Interstitial at the natural break: close it before continuing.
+adb shell input keyevent 4; sleep 2; shot 11b-after-interstitial-close
 # Diary tab: entry with Edit/Delete text buttons.
 size="$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)"; w="${size%x*}"; h="${size#*x}"
 adb shell input tap $((w*3/10)) $((h-80)); sleep 2; shot 12-diary; xml="$(dump_ui 12-diary)"
@@ -92,7 +94,9 @@ if has "$xml" "Patterns"; then record PASS patterns "patterns tab renders"; else
 # Guide tab (native ad lives here and on home).
 adb shell input tap $((w*7/10)) $((h-80)); sleep 3; shot 16-guide
 # Settings tab EN, then Arabic, then back.
-adb shell input tap $((w*9/10)) $((h-80)); sleep 2; shot 17-settings-en; xml="$(dump_ui 17-settings-en)"
+adb shell input tap $((w*9/10)) $((h-80)); sleep 2
+adb shell input swipe 500 1800 500 900 350; sleep 1
+shot 17-settings-en; xml="$(dump_ui 17-settings-en)"
 if has "$xml" "Email support"; then record PASS contact_en "English support email first"; else record FAIL contact_en "support email not found"; fi
 tap_text "Arabic" 17-arabic || tap_text "العربية" 17-arabic || true; sleep 2; shot 18-settings-ar; xml="$(dump_ui 18-settings-ar)"
 if has "$xml" "واتساب"; then record PASS contact_ar "Arabic WhatsApp button"; else record FAIL contact_ar "Arabic WhatsApp not found"; fi
