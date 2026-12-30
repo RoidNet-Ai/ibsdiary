@@ -28,8 +28,8 @@ import store_prepare as SP
 MODE = os.environ.get("PLAY_MODE", "audit")
 PKG = "com.roidnet.ibsdiary"
 assert SP.PKG == PKG
-CODE = os.environ.get("VERSION_CODE", "4")
-VNAME = os.environ.get("VERSION_NAME", "1.1.2")
+CODE = os.environ.get("VERSION_CODE", "5")
+VNAME = os.environ.get("VERSION_NAME", "1.1.3")
 APP_SRC = os.environ.get("APP_SRC", "app-src")
 FAIL = []
 

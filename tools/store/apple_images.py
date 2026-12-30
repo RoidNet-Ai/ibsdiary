@@ -14,7 +14,7 @@ BUNDLE = "com.roidnet.ibsdiary"
 APP_ID = os.environ.get("APPLE_APP_ID", "")  # resolved by bundle in main
 MODE = os.environ.get("MODE", "audit")
 ART = os.environ.get("ART_ROOT", "store/screenshots")
-TARGET_VERSION = os.environ.get("TARGET_VERSION", "1.1.2")
+TARGET_VERSION = os.environ.get("TARGET_VERSION", "1.1.3")
 EDITABLE = {"PREPARE_FOR_SUBMISSION","DEVELOPER_REJECTED","REJECTED","METADATA_REJECTED","INVALID_BINARY"}
 KEYWORDS = {
  "en-US": "low,fodmap,bloating,stool,bristol,trigger,reintroduction,elimination,digestive,pain,meal",

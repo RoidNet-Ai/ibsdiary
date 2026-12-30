@@ -9,12 +9,12 @@ on:
         options: [audit, internal, prepare, send, verify]
         default: audit
       version_name:
-        default: '1.1.2'
+        default: '1.1.3'
       version_code:
-        default: '4'
+        default: '5'
       tag:
         description: 'Release tag holding the AAB (internal mode)'
-        default: 'v1.1.2-4'
+        default: 'v1.1.3-5'
 permissions:
   contents: read
 jobs:

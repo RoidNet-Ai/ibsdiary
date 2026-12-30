@@ -47,7 +47,7 @@ const AppSpec spec = AppSpec(
       nameAr: 'بصل',
       group: 'fructans',
       noteEn: 'High in fructans. The sheet puts onion on its avoid list; the green tops of spring onion are the swap it allows.',
-      noteAr: 'في البصل فركتان كثير، وهو نوع من الألياف القابلة للتخمر، فالأفضل تبعد عنه في هذه المرحلة حسب ورقة النظام. جرّب أوراق البصل الأخضر بدلاً منه.',
+      noteAr: 'في البصل فركتان كثير، وهو نوع من الألياف القابلة للتخمر، فالأفضل أن تبتعد عنه في هذه المرحلة حسب ورقة النظام. جرّب أوراق البصل الأخضر بدلاً منه.',
     ),
     FoodEntry(
       nameEn: 'Garlic',
@@ -908,7 +908,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Stage three: personalise for the long term',
           titleAr: 'المرحلة الثالثة: رتّب أكلك على مقاسك',
           bodyEn: 'Most people end up tolerating some groups and not others. The final diet should be as wide as your gut allows, not as narrow as the restriction phase.',
-          bodyAr: 'أغلب الناس يتحمّلون بعض المجموعات ولا يتحمّلون غيرها. في النهاية، كُل بأوسع ما يسمح به بطنك، ولا تبقَ على ضيق مرحلة التقييد.',
+          bodyAr: 'أغلب الناس يتحمّلون بعض المجموعات ولا يتحمّلون غيرها. في النهاية، كُل كل ما يناسبك، ولا تبقَ على تقييد المرحلة الأولى.',
           source: Source('Monash FODMAP: phase 3', 'https://www.monashfodmap.com/'),
         ),
         Item(
@@ -1291,7 +1291,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Write the verdict in one line per food',
           titleAr: 'اكتب نتيجة كل طعام في سطر واحد',
           bodyEn: 'Tolerated, tolerated in small amounts, or not tolerated. That line is the product of eight weeks of work and the thing you keep.',
-          bodyAr: 'اكتب واحدة من ثلاث: أتحمّله، أتحمّله بكمية صغيرة، لا أتحمّله. هذا السطر هو ثمرة 8 أسابيع من التجربة، وهو ما يبقى معك.',
+          bodyAr: 'اكتب واحدة من ثلاث: أتحمّله، أتحمّله بكمية صغيرة، لا أتحمّله. هذا هو أهم ما تخرج به من 8 أسابيع من التجربة.',
           source: Source('Monash FODMAP: personalisation', 'https://www.monashfodmap.com/'),
         ),
       ],
@@ -1460,7 +1460,7 @@ const AppSpec spec = AppSpec(
           titleEn: 'Order the plain version and add your own',
           titleAr: 'اطلب الطبق بسيطاً، وزد أنت ما يناسبك',
           bodyEn: 'Grilled meat or fish, plain rice, a salad with oil and lemon. Ask for no garlic sauce and no onion in the salad: two requests, and most kitchens will do both.',
-          bodyAr: 'اطلب لحماً أو سمكاً مشوياً، وأرزاً سادة، وسلطة بزيت وليمون. وقل لهم: بلا صوص ثوم، وبلا بصل في السلطة. طلبان بسيطان، ومعظم المطابخ تقدر عليهما.',
+          bodyAr: 'اطلب لحماً أو سمكاً مشوياً، وأرزاً سادة، وسلطة بزيت وليمون. وقل لهم: بلا صوص ثوم، وبلا بصل في السلطة. طلبان بسيطان يستطيع أي مطبخ تنفيذهما.',
           source: Source('NHS: irritable bowel syndrome', 'https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/'),
         ),
         Item(
