@@ -1,7 +1,8 @@
-# Store copy: IBS Food & Symptom Diary (final, 1.1.2, 2026-12-30)
+# Store copy: IBS Food & Symptom Diary (final, 1.1.3, 2026-12-30)
 
 Source of truth for upload: tools/store/store_prepare.py TEXTS (this file mirrors it).
 Prices USD: weekly 2.99, monthly 5.99, yearly 29.99, lifetime 44.99, discount yearly 19.99, discount lifetime 34.99. Regional prices: stores' standard conversion from the USD base.
+Contains ads: yes
 
 ## English
 - Name: IBS Food & Symptom Diary
@@ -64,7 +65,7 @@ Full description (both stores):
 ✅ أنماط من سجلك أنت: الأطعمة التي تكررت في أيامك الصعبة
 ✅ ملخص أسبوعين جاهز للنسخ، تأخذه معك إلى موعدك
 
-كيف تمشي المراحل: تخفف أطعمة معينة فترة قصيرة من 2 إلى 6 أسابيع، ثم ترجع كل مجموعة وحدها، وفي النهاية تأكل ما يناسبك وتبتعد فقط عما يتعبك. أغلب الناس يتعبهم صنفان أو ثلاثة، لا كل الأطعمة.
+كيف تسير المراحل: تخفف أطعمة معينة فترة قصيرة من 2 إلى 6 أسابيع، ثم تعيد كل مجموعة وحدها، وفي النهاية تأكل ما يناسبك وتبتعد فقط عما يتعبك. أغلب الناس يتعبهم صنفان أو ثلاثة، لا كل الأطعمة.
 
 تسجيلاتك تبقى على هاتفك، ولا تحتاج إلى حساب. النسخة المجانية فيها إعلانات غير مخصصة، والإعلانات والمشتريات تحتاج إلى إنترنت. برو يزيل كل الإعلانات ويفتح ورقة الطبيب وقراءة أعمق لسجلك. التطبيق بالعربية والإنجليزية مع اتجاه كامل من اليمين إلى اليسار وأرقام لاتينية.
 
