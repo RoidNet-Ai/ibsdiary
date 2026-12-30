@@ -121,9 +121,11 @@ adb shell input tap $((w*1/10)) $((h-80)); sleep 2
 tap_text "English" 20-english || tap_text "الإنجليزية" 20-english || true; sleep 2
 adb shell input tap $((w*1/10)) $((h-80)); sleep 2; shot 21-home-en-again
 # Rewarded entry visible on home before any exhaustion.
-adb shell input swipe 500 1600 500 900 350; sleep 2; shot 22-home-rewarded; xml="$(dump_ui 22-home-rewarded)"
+adb shell input swipe 500 1600 500 700 350; sleep 1
+adb shell input swipe 500 1600 500 700 350; sleep 2; shot 22-home-rewarded; xml="$(dump_ui 22-home-rewarded)"
 if has "$xml" "Watch video"; then record PASS rewarded_entry "rewarded entry visible on home"; else record FAIL rewarded_entry "rewarded entry not found"; fi
-adb shell input swipe 500 900 500 1600 350; sleep 1
+adb shell input swipe 500 700 500 1700 350; sleep 1
+adb shell input swipe 500 700 500 1700 350; sleep 1
 # Warm resume: background 20s, return (app-open attempt; log line decides).
 adb shell input keyevent 3; sleep 20
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 5
@@ -140,7 +142,11 @@ adb shell input tap $((w*7/10)) $((h-80)); sleep 2
 adb shell input keyevent 4; sleep 2; shot 25-tab-back-home; xml="$(dump_ui 25-tab-back-home)"
 if has "$xml" "Log today" || has "$xml" "Log again today"; then record PASS tab_back_home "back from Guide returned home"; else record FAIL tab_back_home "home not shown after tab back"; fi
 # First home back: notice + stay. Second within 2s: exit.
-adb shell input keyevent 4; xml="$(dump_ui 26-double-back-first)"; shot 26-double-back-first
+adb shell input keyevent 4; shot 26-double-back-first
+adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+adb exec-out cat /sdcard/ui.xml > "$OUT/ui/26-double-back-first.xml" 2>/dev/null
+xml="$OUT/ui/26-double-back-first.xml"
 if has "$xml" "Press back again to exit"; then record PASS double_back_first "notice visible, still home"; else record FAIL double_back_first "notice not verified"; fi
 sleep 1; adb shell input keyevent 4; sleep 2; shot 27-double-back-exit
 focus="$(adb shell dumpsys window windows 2>/dev/null | grep -iE 'mCurrentFocus|mFocusedApp' | head -2)"
