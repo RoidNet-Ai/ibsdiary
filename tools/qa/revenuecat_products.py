@@ -72,6 +72,13 @@ def rc_items(path):
         url = data.get("next_page")
     return out
 
+def unwrap(items):
+    out = []
+    for it in items:
+        inner = it.get("product") if isinstance(it, dict) else None
+        out.append(inner if isinstance(inner, dict) and inner.get("id") else it)
+    return out
+
 def main():
     if not KEY:
         log("FATAL REVENUECAT_DEV_KEY missing")
@@ -145,7 +152,7 @@ def main():
         else:
             ent = data
     if APPLY and ent and created:
-        attached = rc_items(f"/projects/{PID}/entitlements/{ent['id']}/products?limit=100")
+        attached = unwrap(rc_items(f"/projects/{PID}/entitlements/{ent['id']}/products?limit=100"))
         have = {p["id"] for p in attached}
         todo = [p for p in created.values() if p["id"] not in have]
         if todo:
@@ -203,7 +210,7 @@ def main():
                 continue
             if not APPLY:
                 continue
-            attached = rc_items(f"/projects/{PID}/packages/{pkg['id']}/products?limit=100")
+            attached = unwrap(rc_items(f"/projects/{PID}/packages/{pkg['id']}/products?limit=100"))
             have = {p["id"] for p in attached}
             todo = [created[(s, identifier)] for s in ("play_store", "app_store")
                     if (s, identifier) in created
@@ -233,7 +240,7 @@ def main():
             log("LEGACY_BARE_DETACH_ENTITLEMENT", st)
             for off in off_by_key.values():
                 for pkg in rc_items(f"/projects/{PID}/offerings/{off['id']}/packages?limit=100"):
-                    attached = rc_items(f"/projects/{PID}/packages/{pkg['id']}/products?limit=100")
+                    attached = unwrap(rc_items(f"/projects/{PID}/packages/{pkg['id']}/products?limit=100"))
                     if any(p["id"] == bare["id"] for p in attached):
                         st, _ = rc("POST", f"/projects/{PID}/packages/{pkg['id']}"
                                    "/actions/detach_products",
@@ -248,13 +255,13 @@ def main():
          p.get("type"), p.get("state")] for p in products)))
     ents = rc_items(f"/projects/{PID}/entitlements?limit=100")
     for e in ents:
-        attached = rc_items(f"/projects/{PID}/entitlements/{e['id']}/products?limit=100")
+        attached = unwrap(rc_items(f"/projects/{PID}/entitlements/{e['id']}/products?limit=100"))
         log("READBACK_ENTITLEMENT", e.get("lookup_key"), sorted(
             [store_of.get(p.get("app_id")), p.get("store_identifier")]
             for p in attached))
     for o in rc_items(f"/projects/{PID}/offerings?limit=100"):
         for pk in rc_items(f"/projects/{PID}/offerings/{o['id']}/packages?limit=100"):
-            attached = rc_items(f"/projects/{PID}/packages/{pk['id']}/products?limit=100")
+            attached = unwrap(rc_items(f"/projects/{PID}/packages/{pk['id']}/products?limit=100"))
             log("READBACK_PACKAGE", o.get("lookup_key"), pk.get("lookup_key"),
                 sorted([store_of.get(p.get("app_id")), p.get("store_identifier")]
                        for p in attached))
