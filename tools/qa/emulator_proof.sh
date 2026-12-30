@@ -51,6 +51,7 @@ shot 01-launcher; xml="$(dump_ui 01-launcher)"
 if ! has "$xml" "IBS Food"; then
   size0="$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)"; w0="${size0%x*}"; h0="${size0#*x}"
   adb shell input swipe $((w0/2)) $((h0*3/4)) $((w0/2)) $((h0/4)) 350; sleep 2
+  adb shell input swipe $((w0/2)) $((h0*3/4)) $((w0/2)) $((h0/2)) 350; sleep 2
   shot 01b-launcher-drawer; xml="$(dump_ui 01b-launcher-drawer)"
 fi
 if has "$xml" "IBS Food"; then record PASS launcher_icon "launcher label found, icon in screenshot"; else record FAIL launcher_icon "label not in launcher dump"; fi
@@ -87,8 +88,9 @@ shot 10-wizard-review; xml="$(dump_ui 10-wizard-review)"
 if has "$xml" "Review and save"; then record PASS wizard_review "review page reached"; else record FAIL wizard_review "review not reached"; fi
 tap_text "Save" 10-wizard-save || true; sleep 4
 shot 11-after-save
-# Interstitial at the natural break: close it before continuing.
-adb shell input keyevent 4; sleep 2; shot 11b-after-interstitial-close
+# Interstitial at the natural break: tap its X (back does not close it).
+size="$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)"; w="${size%x*}"
+adb shell input tap $((w-64)) 200; sleep 2; shot 11b-after-interstitial-close
 # Diary tab: entry with Edit/Delete text buttons.
 size="$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)"; w="${size%x*}"; h="${size#*x}"
 adb shell input tap $((w*3/10)) $((h-80)); sleep 2; shot 12-diary; xml="$(dump_ui 12-diary)"
