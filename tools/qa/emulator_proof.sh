@@ -96,9 +96,17 @@ shot 10-wizard-review; xml="$(dump_ui 10-wizard-review)"
 if has "$xml" "Review and save"; then record PASS wizard_review "review page reached"; else record FAIL wizard_review "review not reached"; fi
 tap_text "Save" 10-wizard-save || true; sleep 4
 shot 11-after-save
-# Interstitial at the natural break: tap its X (back does not close it).
+# Interstitial at the natural break: close via its Skip/Close control,
+# retrying until the app is visible again (shopping interstitials enable
+# Skip after a delay; a single blind tap missed it on 2026-12-30).
 size="$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)"; w="${size%x*}"
-adb shell input tap $((w-64)) 200; sleep 2; shot 11b-after-interstitial-close
+for i in 1 2 3 4 5 6; do
+  xml="$(dump_ui 11-close-$i)"
+  if has "$xml" "Log again today" || has "$xml" "Log today"; then break; fi
+  tap_text "Skip" "11-skip-$i" || tap_text "Close" "11-closebtn-$i" || adb shell input tap $((w-64)) 200
+  sleep 3
+done
+shot 11b-after-interstitial-close
 # Diary tab: entry with Edit/Delete text buttons.
 size="$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)"; w="${size%x*}"; h="${size#*x}"
 adb shell input tap $((w*3/10)) $((h-80)); sleep 2; shot 12-diary; xml="$(dump_ui 12-diary)"
