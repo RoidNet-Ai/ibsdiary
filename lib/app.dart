@@ -182,7 +182,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 22),
-            Text(ar ? 'ما لغتك؟' : 'What is your language?',
+            Text(ar ? 'اختر لغتك' : 'What is your language?',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 12),
@@ -191,6 +191,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 Expanded(
                   child: _ChoiceCard(
                     label: 'العربية',
+                    oneLine: true,
                     icon: Icons.language,
                     color: GutColors.teal,
                     selected: lang == 'ar',
@@ -201,6 +202,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 Expanded(
                   child: _ChoiceCard(
                     label: 'English',
+                    oneLine: true,
                     icon: Icons.language,
                     color: GutColors.coral,
                     selected: lang == 'en',
@@ -214,16 +216,16 @@ class _OnboardingPageState extends State<OnboardingPage> {
       case 1:
         return _question(
           lang,
-          ar ? 'ما هدفك؟' : 'What is your goal?',
+          ar ? 'ما الذي تريده؟' : 'What is your goal?',
           [
             ('triggers', Icons.search,
-                ar ? 'أعرف الطعام الذي يزعجني' : 'Find foods that bother me'),
+                ar ? 'أعرف ما يزعجني من الطعام' : 'Find foods that bother me'),
             ('track', Icons.show_chart,
-                ar ? 'أتابع أعراضي كل يوم' : 'Track my symptoms daily'),
+                ar ? 'أتابع أعراضي يوماً بيوم' : 'Track my symptoms daily'),
             ('doctor', Icons.assignment_outlined,
-                ar ? 'أجهّز ملخصاً لموعدي' : 'Prepare a summary for my visit'),
+                ar ? 'أجهّز ملخصاً لزيارة الطبيب' : 'Prepare a summary for my visit'),
             ('fodmap', Icons.route_outlined,
-                ar ? 'أمشي في مراحل الفودماب' : 'Follow the FODMAP stages'),
+                ar ? 'أمشي على مراحل الفودماب' : 'Follow the FODMAP stages'),
           ],
           _goal,
           (v) => setState(() => _goal = v),
@@ -231,16 +233,16 @@ class _OnboardingPageState extends State<OnboardingPage> {
       case 2:
         return _question(
           lang,
-          ar ? 'أين أنت الآن؟' : 'Where are you now?',
+          ar ? 'في أي مرحلة أنت؟' : 'Where are you now?',
           [
             ('new', Icons.eco_outlined,
-                ar ? 'جديد، أبدأ التسجيل' : 'New, starting to log'),
+                ar ? 'أبدأ من الصفر' : 'New, starting to log'),
             ('baseline', Icons.menu_book_outlined,
-                ar ? 'أسجّل أكلي المعتاد' : 'Logging my usual food'),
+                ar ? 'أسجّل أكلي كالعادة' : 'Logging my usual food'),
             ('restriction', Icons.filter_alt_outlined,
-                ar ? 'في مرحلة التقييد' : 'In the restriction stage'),
+                ar ? 'أخفف أطعمة معينة' : 'In the restriction stage'),
             ('testing', Icons.science_outlined,
-                ar ? 'أختبر مجموعات الطعام' : 'Testing food groups'),
+                ar ? 'أجرّب الأطعمة واحداً واحداً' : 'Testing food groups'),
           ],
           _stage,
           (v) => setState(() => _stage = v),
@@ -316,6 +318,7 @@ class _ChoiceCard extends StatelessWidget {
     required this.color,
     required this.selected,
     required this.onTap,
+    this.oneLine = false,
   });
   final String label;
   final IconData icon;
@@ -323,41 +326,58 @@ class _ChoiceCard extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  /// Language names must never break across lines (العرب/ية, Engl/ish):
+  /// the check is an overlay badge, never a Row sibling squeezing the
+  /// label, and a one-line label scales down instead of wrapping.
+  /// Long option labels keep wrapping naturally to two lines.
+  final bool oneLine;
+
   @override
   Widget build(BuildContext context) {
+    const labelStyle = TextStyle(fontSize: 18, fontWeight: FontWeight.w900);
+    final labelText = oneLine
+        ? FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(label,
+                softWrap: false, maxLines: 1, style: labelStyle),
+          )
+        : Text(label, softWrap: true, style: labelStyle);
     return InkWell(
       borderRadius: BorderRadius.circular(20),
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-              color: selected
-                  ? color
-                  : Theme.of(context).colorScheme.outlineVariant,
-              width: selected ? 3 : 1),
-          color: selected ? color.withValues(alpha: 0.13) : Colors.white,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            CircleAvatar(
-              backgroundColor: color,
-              child: Icon(icon, color: Colors.white),
+      child: Stack(
+        children: [
+          Container(
+            padding: EdgeInsets.symmetric(
+                horizontal: oneLine ? 12 : 16, vertical: 18),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                  color: selected
+                      ? color
+                      : Theme.of(context).colorScheme.outlineVariant,
+                  width: selected ? 3 : 1),
+              color: selected ? color.withValues(alpha: 0.13) : Colors.white,
             ),
-            const SizedBox(width: 12),
-            Flexible(
-              child: Text(label,
-                  style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.w900)),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CircleAvatar(
+                  backgroundColor: color,
+                  child: Icon(icon, color: Colors.white),
+                ),
+                const SizedBox(width: 10),
+                Flexible(child: labelText),
+              ],
             ),
-            if (selected) ...[
-              const SizedBox(width: 8),
-              Icon(Icons.check_circle, color: color),
-            ],
-          ],
-        ),
+          ),
+          if (selected)
+            PositionedDirectional(
+              top: 6,
+              end: 6,
+              child: Icon(Icons.check_circle, color: color, size: 22),
+            ),
+        ],
       ),
     );
   }

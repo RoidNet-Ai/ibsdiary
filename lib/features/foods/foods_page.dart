@@ -29,10 +29,10 @@ class _FoodsPageState extends State<FoodsPage> {
     'fructans': ['Fructans', 'فركتان'],
     'gos': ['GOS', 'غالاكتو'],
     'lactose': ['Lactose', 'لاكتوز'],
-    'fructose': ['Excess fructose', 'فركتوز زائد'],
+    'fructose': ['Excess fructose', 'فركتوز كثير'],
     'sorbitol': ['Sorbitol', 'سوربيتول'],
     'mannitol': ['Mannitol', 'مانيتول'],
-    'free': ['Low FODMAP', 'منخفض'],
+    'free': ['Low FODMAP', 'أخف على القولون'],
   };
 
   /// A letter per group, so the badge reads without relying on colour.
@@ -88,7 +88,7 @@ class _FoodsPageState extends State<FoodsPage> {
               onChanged: (value) => setState(() => _query = value),
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search),
-                hintText: lang == 'ar' ? 'ابحث عن طعام' : 'Search a food',
+                hintText: lang == 'ar' ? 'ابحث عن صنف' : 'Search a food',
                 border: const OutlineInputBorder(),
                 isDense: true,
               ),
@@ -129,7 +129,7 @@ class _FoodsPageState extends State<FoodsPage> {
               children: [
                 Text(
                   lang == 'ar'
-                      ? '${lat(spec.foods.length)} طعاماً: ست مجموعات فودماب وقائمة منخفضة'
+                      ? '${lat(spec.foods.length)} صنفاً في ست مجموعات، مع قائمة أخف على القولون'
                       : '${lat(spec.foods.length)} foods: six FODMAP groups and the low-FODMAP list',
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
@@ -149,7 +149,7 @@ class _FoodsPageState extends State<FoodsPage> {
                               ),
                       child: Text(
                         lang == 'ar'
-                            ? 'القائمة من: ${portionSourceLabel(spec.foods.first.sourceName, lang)}'
+                            ? 'أخذنا هذه القائمة من: ${portionSourceLabel(spec.foods.first.sourceName, lang)}'
                             : 'The list is from: ${portionSourceLabel(spec.foods.first.sourceName, lang)}',
                         style: TextStyle(
                           fontSize: 12,
@@ -189,7 +189,7 @@ class _FoodsPageState extends State<FoodsPage> {
                 ? Center(
                     child: Text(
                       lang == 'ar'
-                          ? 'لا نتيجة. جرّب كلمة أخرى.'
+                          ? 'لم نجد نتيجة. جرّب كلمة أخرى.'
                           : 'Nothing found. Try another word.',
                       style: TextStyle(color: scheme.onSurfaceVariant),
                     ),
@@ -210,7 +210,7 @@ class _FoodsPageState extends State<FoodsPage> {
                           padding: const EdgeInsets.only(bottom: 8),
                           child: Text(
                             lang == 'ar'
-                                ? 'حيث لا يذكر المصدر مقداراً لا يعرض التطبيق رقماً من عنده: المقدار المعروض يأتي من ورقة هيئة الصحة البريطانية المذكورة تحت كل طعام.'
+                                ? 'إذا لم تذكر الورقة كمية معينة، لا نكتب رقماً من عندنا. كل كمية تراها هنا مأخوذة من ورقة هيئة الصحة البريطانية المكتوبة تحت كل صنف.'
                                 : 'Where the source gives no amount the row shows none: the app does not invent a number. Every amount comes from an NHS sheet named under that food.',
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(color: scheme.onSurfaceVariant),
@@ -285,7 +285,7 @@ class _FoodsPageState extends State<FoodsPage> {
                                         ),
                                   child: Text(
                                     lang == 'ar'
-                                        ? 'المقدار من: ${portionSourceLabel(food.sourceName, lang)}'
+                                        ? 'الكمية من: ${portionSourceLabel(food.sourceName, lang)}'
                                         : 'Amount from: ${portionSourceLabel(food.sourceName, lang)}',
                                     style: Theme.of(context).textTheme.bodySmall
                                         ?.copyWith(

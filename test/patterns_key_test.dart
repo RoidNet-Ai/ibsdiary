@@ -44,7 +44,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final key = lang == 'ar'
-          ? ['يوم أهدأ', 'يوم وسط', 'من أسوأ أيامك', 'بلا تسجيل']
+          ? ['يوم أهدأ', 'يوم عادي', 'من أسوأ أيامك', 'بلا تسجيل']
           : ['quieter day', 'middling day', 'one of your worse days', 'no entry'];
       for (final label in key) {
         expect(find.textContaining(label), findsWidgets, reason: label);

@@ -51,7 +51,7 @@ class ReportPage extends StatelessWidget {
                 padding: const EdgeInsets.all(18),
                 child: Text(
                   lang == 'ar'
-                      ? 'لا تسجيلات بعد. سجّل يوماً من شاشة السجل، وسيتكوّن هذا الملخص من نفسه.'
+                      ? 'لا يوجد تسجيل بعد. سجّل أول يوم من صفحة السجل، وسيظهر الملخص هنا تلقائياً.'
                       : 'Nothing recorded yet. Log a day from the log screen and this summary builds itself.',
                   style: const TextStyle(height: 1.6),
                 ),

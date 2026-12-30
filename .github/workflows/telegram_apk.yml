@@ -11,11 +11,11 @@ on:
       version_name:
         description: 'Version name (e.g. 1.1.0)'
         required: true
-        default: '1.1.0'
+        default: '1.1.1'
       version_code:
         description: 'Version code (e.g. 2)'
         required: true
-        default: '2'
+        default: '3'
 
 permissions:
   contents: read
@@ -64,7 +64,7 @@ jobs:
           python3 -m pip install --quiet telethon
           python3 .github/scripts/send_to_telegram.py \
             dist/ibsdiary-${{ inputs.version_name }}+${{ inputs.version_code }}-arm64-release.apk \
-            "🚀 ibsdiary v${{ inputs.version_name }}+${{ inputs.version_code }} — one-question logging wizard, colourful home with programmatic art, 5 ad formats wired to real AdMob units, paywall + discount, double-back exit. For Muhammad test; not submitted to stores."
+            "🚀 ibsdiary v${{ inputs.version_name }}+${{ inputs.version_code }} — language names on one line, Arabic copy rewritten natural (not literal translation), home cards not clipped/truncated. For Muhammad test; not submitted to stores."
       - name: Upload APK artifact
         if: always()
         uses: actions/upload-artifact@v4

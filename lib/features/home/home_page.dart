@@ -53,8 +53,7 @@ class HomePage extends StatelessWidget {
     final total = spec.stepCount;
     return Scaffold(
       appBar: AppBar(
-        title: Text(spec.name(lang),
-            maxLines: 2, overflow: TextOverflow.ellipsis),
+        title: Text(spec.name(lang), maxLines: 2, softWrap: true),
         actions: [
           IconButton(
             onPressed: () => onOpenTab != null
@@ -66,7 +65,7 @@ class HomePage extends StatelessWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
           Container(
             decoration: BoxDecoration(
@@ -94,7 +93,7 @@ class HomePage extends StatelessWidget {
                   icon: const Icon(Icons.edit_note, size: 26),
                   label: Text(
                     state.loggedToday
-                        ? (ar ? 'سجّل مرة أخرى اليوم' : 'Log again today')
+                        ? (ar ? 'سجّل أيضاً اليوم' : 'Log again today')
                         : t('log_today', lang),
                     style: const TextStyle(
                         fontSize: 19, fontWeight: FontWeight.w900),
@@ -110,7 +109,7 @@ class HomePage extends StatelessWidget {
                         icon: Icons.local_fire_department_outlined,
                         color: GutColors.coral,
                         value: lat(state.streakDays),
-                        label: ar ? 'أيام متتالية' : 'day streak',
+                        label: ar ? 'أيام متتابعة' : 'day streak',
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -119,7 +118,7 @@ class HomePage extends StatelessWidget {
                         icon: Icons.menu_book_outlined,
                         color: GutColors.teal,
                         value: lat(state.entries.length),
-                        label: ar ? 'تسجيلة' : 'entries',
+                        label: ar ? 'تسجيلات' : 'entries',
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -130,7 +129,7 @@ class HomePage extends StatelessWidget {
                         value: total == 0
                             ? lat(0)
                             : '${lat(done)}/${lat(total)}',
-                        label: ar ? 'خطوات' : 'steps',
+                        label: ar ? 'خطوات منجزة' : 'steps',
                       ),
                     ),
                   ],
@@ -170,15 +169,14 @@ class HomePage extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 12,
             crossAxisSpacing: 12,
-            childAspectRatio: 1.02,
+            childAspectRatio: 0.74,
             children: [
               _Door(
                 icon: Icons.insights_outlined,
                 color: GutColors.coral,
                 title: t('patterns', lang),
-                subtitle: ar
-                    ? 'أطعمة أيامك الأسوأ'
-                    : 'Foods on your worse days',
+                subtitle:
+                    ar ? 'ما الذي يزعجك؟' : 'Foods on your worse days',
                 onTap: () => onOpenTab != null
                     ? onOpenTab!(2)
                     : _push(context, PatternsPage(state: state)),
@@ -188,7 +186,7 @@ class HomePage extends StatelessWidget {
                 color: GutColors.sky,
                 title: t('trends', lang),
                 subtitle:
-                    ar ? 'آخر أسبوعين بلمحة' : 'The last fortnight at a glance',
+                    ar ? 'أعراضك في آخر أسبوعين' : 'The last fortnight at a glance',
                 onTap: () => _push(context, TrendsPage(state: state)),
               ),
               _Door(
@@ -196,7 +194,7 @@ class HomePage extends StatelessWidget {
                 color: GutColors.teal,
                 title: t('foods', lang),
                 subtitle: ar
-                    ? '${lat(spec.foods.length)} طعاماً وكمياته'
+                    ? '${lat(spec.foods.length)} صنفاً والكمية المناسبة'
                     : '${lat(spec.foods.length)} foods and portions',
                 onTap: () => _push(context, FoodsPage(state: state)),
               ),
@@ -205,7 +203,7 @@ class HomePage extends StatelessWidget {
                 color: GutColors.violet,
                 title: t('programme', lang),
                 subtitle: ar
-                    ? 'مراحل الفودماب خطوة خطوة'
+                    ? 'مراحل الفودماب بالترتيب'
                     : 'FODMAP stages, step by step',
                 onTap: () => _push(context, ProgramPage(state: state)),
               ),
@@ -213,18 +211,16 @@ class HomePage extends StatelessWidget {
                 icon: Icons.summarize_outlined,
                 color: GutColors.amber,
                 title: spec.reportTitle(lang),
-                subtitle: ar
-                    ? 'ملخص جاهز للنسخ'
-                    : 'A summary ready to copy',
+                subtitle:
+                    ar ? 'ملخص جاهز للإرسال' : 'A summary ready to copy',
                 onTap: () => _push(context, ReportPage(state: state)),
               ),
               _Door(
                 icon: Icons.menu_book_outlined,
                 color: GutColors.rose,
                 title: t('guide', lang),
-                subtitle: ar
-                    ? 'شرح بسيط بلا تعقيد'
-                    : 'Simple explanations, no jargon',
+                subtitle:
+                    ar ? 'شرح بسيط وسهل' : 'Simple explanations, no jargon',
                 onTap: () => onOpenTab != null
                     ? onOpenTab!(3)
                     : _push(context, GuidePage(state: state)),
@@ -313,7 +309,7 @@ class HomePage extends StatelessWidget {
                     style: const TextStyle(
                         fontWeight: FontWeight.w900, fontSize: 18)),
                 subtitle: Text(ar
-                    ? 'علامات لا تنتظر: راجع طبيباً'
+                    ? 'لا تنتظر إذا ظهرت عندك'
                     : 'Signs that should not wait: see a doctor'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _push(context, _RedFlagPage(lang: lang)),
@@ -335,7 +331,7 @@ class HomePage extends StatelessWidget {
                   ),
                   title: Text(spec.sections[i].title(lang),
                       maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: const TextStyle(fontWeight: FontWeight.w800)),
                   subtitle: Text(
                     spec.sections[i].subtitle(lang).isEmpty
@@ -391,6 +387,8 @@ class _MiniStat extends StatelessWidget {
                   const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
           Text(label,
               textAlign: TextAlign.center,
+              maxLines: 2,
+              softWrap: true,
               style: Theme.of(context).textTheme.bodySmall),
         ],
       ),
@@ -420,26 +418,28 @@ class _Door extends StatelessWidget {
         borderRadius: BorderRadius.circular(22),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CircleAvatar(
-                radius: 21,
+                radius: 19,
                 backgroundColor: color,
-                child: Icon(icon, color: Colors.white, size: 23),
+                child: Icon(icon, color: Colors.white, size: 21),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
+              // Titles and subtitles wrap in full: no ellipsis ever
+              // cuts a door label on a narrow phone or large text.
               Text(title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      fontSize: 19, fontWeight: FontWeight.w900)),
-              Text(subtitle,
                   maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyMedium),
+                  softWrap: true,
+                  style: const TextStyle(
+                      fontSize: 17, fontWeight: FontWeight.w900)),
+              Text(subtitle,
+                  maxLines: 3,
+                  softWrap: true,
+                  style: const TextStyle(fontSize: 13.5, height: 1.35)),
             ],
           ),
         ),
@@ -456,8 +456,8 @@ class _RedFlagPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          title: Text(t('red_flags', lang),
-              maxLines: 2, overflow: TextOverflow.ellipsis)),
+          title:
+              Text(t('red_flags', lang), maxLines: 2, softWrap: true)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -493,7 +493,7 @@ class _RedFlagPage extends StatelessWidget {
             ),
           Text(
             lang == 'ar'
-                ? 'هذا التطبيق سجل وتتبع فقط، وليس تشخيصاً أو علاجاً. التشخيص والعلاج عند الطبيب.'
+                ? 'هذا التطبيق للمتابعة والتسجيل فقط، ولا يشخّص ولا يعالج. التشخيص والعلاج من الطبيب.'
                 : 'This app is a diary and tracking tool only, not diagnosis or treatment. Diagnosis and treatment belong to your doctor.',
             style: Theme.of(context).textTheme.bodyMedium,
           ),
@@ -522,13 +522,13 @@ class _WeekCard extends StatelessWidget {
             children: [
               Text(
                   lang == 'ar'
-                      ? 'أي أسبوع أنت فيه؟'
+                      ? 'في أي أسبوع أنت الآن؟'
                       : 'Which week are you in?',
                   style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 4),
               Text(
                 lang == 'ar'
-                    ? 'حدد تاريخ البداية ليعرض التطبيق خطوة اليوم بدل أن تعد الأسابيع بنفسك.'
+                    ? 'اختر تاريخ البداية، وسيعرض لك التطبيق خطوة اليوم دون أن تحسب الأسابيع بنفسك.'
                     : "Set the start date and the app shows today's step instead of asking you to count weeks.",
               ),
               const SizedBox(height: 8),
@@ -588,7 +588,7 @@ class _WeekCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(lang == 'ar'
-                    ? 'أنجزت خطوات هذا الأسبوع. الأسبوع القادم يبدأ وحده.'
+                    ? 'أنهيت خطوات هذا الأسبوع، والأسبوع القادم يبدأ تلقائياً.'
                     : "This week's steps are done. The next week starts on its own."),
               )
             else
@@ -599,7 +599,7 @@ class _WeekCard extends StatelessWidget {
                 onChanged: (_) =>
                     state.toggleStep('w${weekIndex}s$nextIndex'),
                 title: Text(week.steps[nextIndex].title(lang),
-                    maxLines: 2, overflow: TextOverflow.ellipsis),
+                    maxLines: 3, softWrap: true),
                 subtitle: Text(lang == 'ar' ? 'خطوة اليوم' : "Today's step"),
               ),
           ],

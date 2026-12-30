@@ -37,7 +37,7 @@ class PatternsPage extends StatelessWidget {
         children: [
           Text(
             ar
-                ? 'هذا سجلك أنت، لا تشخيص. يجمع درجاتك اليومية ويرتّب الأطعمة التي سجّلتها في أيامك الأسوأ، لتأخذها إلى طبيبك أو أخصائي التغذية.'
+                ? 'هذه قراءة من سجلك أنت، وليست تشخيصاً. نجمع أرقام كل يوم ونرتب الأطعمة التي أكلتها في أيامك الصعبة، حتى تراجعها بنفسك أو تعرضها على الطبيب.'
                 : 'This is your own record, not a diagnosis. It adds up your daily scores and ranks the foods you logged on your worse days, so you can take it to your doctor or dietitian.',
             style: Theme.of(context).textTheme.bodySmall,
           ),
@@ -55,7 +55,7 @@ class PatternsPage extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     ar
-                        ? 'كل عمود يوم في الأسبوعين، وطوله متوسط الألم والانتفاخ فيه، والعمود الفارغ يوم بلا تسجيل'
+                        ? 'كل عمود يمثل يوماً، وطوله يبين متوسط الألم والانتفاخ في ذلك اليوم. العمود الفارغ يعني أنك لم تسجل شيئاً.'
                         : 'One column per day in the fortnight, as tall as the day\'s mean pain and bloating. An empty column is a day with no entry.',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
@@ -63,8 +63,8 @@ class PatternsPage extends StatelessWidget {
                   if (days.isEmpty)
                     Text(
                       ar
-                          ? 'لا توجد أيام مسجلة في الأسبوعين الماضيين. سجّل يومك لعدة أيام '
-                            'وسيظهر النمط هنا: أسبوعان من التسجيلات هما ما يجعله يقول شيئاً.'
+                          ? 'لا يوجد تسجيل في آخر أسبوعين. سجّل يومك عدة أيام '
+                            'وستظهر الصورة هنا، لأن أسبوعين من التسجيل يعطيان نتيجة أوضح.'
                           : 'No days logged in the past two weeks. Log how the day went for '
                             'a few days and the pattern appears here - a fortnight of '
                             'entries is what makes it say something.',
@@ -146,7 +146,7 @@ class PatternsPage extends StatelessWidget {
               children: [
                 for (final key in [
                   (scheme.primary, ar ? 'يوم أهدأ' : 'quieter day'),
-                  (scheme.tertiary, ar ? 'يوم وسط' : 'middling day'),
+                  (scheme.tertiary, ar ? 'يوم عادي' : 'middling day'),
                   (scheme.error, ar ? 'من أسوأ أيامك' : 'one of your worse days'),
                   (scheme.outlineVariant, ar ? 'بلا تسجيل' : 'no entry'),
                 ]) ...[
@@ -170,7 +170,7 @@ class PatternsPage extends StatelessWidget {
           const SizedBox(height: 14),
           if (stats.isNotEmpty) ...[
             Text(
-              ar ? 'أطعمة ظهرت في أيامك الأسوأ' : 'Foods logged on your worse days',
+              ar ? 'أطعمة تكررت في أيامك الصعبة' : 'Foods logged on your worse days',
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 6),
@@ -191,7 +191,7 @@ class PatternsPage extends StatelessWidget {
                             ),
                             Text(
                               ar
-                                  ? 'سُجّل في ${arabicInDays(stat.days)}'
+                                  ? 'ظهر في ${arabicInDays(stat.days)}'
                                   : 'logged on ${stat.days} ${stat.days == 1 ? 'day' : 'days'}',
                               style: Theme.of(context).textTheme.bodySmall,
                             ),
@@ -203,7 +203,7 @@ class PatternsPage extends StatelessWidget {
                         children: [
                           Text(
                             ar
-                                ? 'مع الطعام ${lat(stat.meanWith.toStringAsFixed(1))}'
+                                ? 'معه ${lat(stat.meanWith.toStringAsFixed(1))}'
                                 : 'with ${stat.meanWith.toStringAsFixed(1)}',
                             style: const TextStyle(fontWeight: FontWeight.w700),
                           ),
@@ -222,7 +222,7 @@ class PatternsPage extends StatelessWidget {
           ] else if (days.isNotEmpty)
             Text(
               ar
-                  ? 'لم تسجّل طعاماً مشبوهاً في هذه الأيام، فليس هناك ما يُرتَّب. اكتب الطعام في حقل الطعام المشبوه عند التسجيل.'
+                  ? 'لم تكتب أي طعام تشك فيه خلال هذه الأيام، فلا يوجد شيء نرتبه. اكتب الطعام الذي تشك فيه عند تسجيل يومك.'
                   : 'No suspect food was logged on these days, so there is nothing to rank. Write the food in the suspect-food field when you log.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
@@ -252,7 +252,7 @@ class PatternsPage extends StatelessWidget {
                   Expanded(
                     child: Text(
                       day.foods.isEmpty
-                          ? (ar ? 'بلا طعام مذكور' : 'no food noted')
+                          ? (ar ? 'بدون طعام مكتوب' : 'no food noted')
                           : day.foods.join(' · '),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),

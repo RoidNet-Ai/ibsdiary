@@ -38,14 +38,14 @@ class LogPage extends StatelessWidget {
                   children: [
                     Text(
                       lang == 'ar'
-                          ? 'كيف يعمل السجل؟'
+                          ? 'كيف تسجّل يومك؟'
                           : 'How the diary works',
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 6),
                     Text(
                       lang == 'ar'
-                          ? 'سؤال واحد في كل صفحة، ودقيقة واحدة في اليوم. مثال: اليوم ألمك 4 وانتفاخك 6، وبعد أسبوعين يريك التطبيق أي طعام ظهر في أيامك الأسوأ. يمكنك تعديل أو حذف أي تسجيلة في أي وقت.'
+                          ? 'كل صفحة فيها سؤال واحد، والتسجيل يأخذ دقيقة في اليوم. مثال: اليوم الألم 4 والانتفاخ 6، وبعد أسبوعين يبين لك التطبيق أي طعام تكرر في أيامك الصعبة. ويمكنك تعديل أي تسجيل أو تحذفه في أي وقت.'
                           : 'One question per page, one minute a day. Example: today your pain is 4 and bloating is 6; after two weeks the app shows which foods appeared on your worse days. You can edit or delete any entry at any time.',
                       style: const TextStyle(height: 1.5),
                     ),
@@ -137,7 +137,7 @@ class LogPage extends StatelessWidget {
       builder: (context) => AlertDialog(
         title: Text(t('delete_entry_q', lang)),
         content: Text(lang == 'ar'
-            ? 'ستُحذف تسجيلة $date نهائياً من هذا الهاتف.'
+            ? 'سيُحذف تسجيل $date من هذا الهاتف نهائياً.'
             : 'The entry for $date will be deleted from this phone.'),
         actions: [
           TextButton(
@@ -273,21 +273,21 @@ class _LogWizardPageState extends State<LogWizardPage> {
     final ar = lang == 'ar';
     switch (field.key) {
       case 'pain':
-        return ar ? 'كم ألم بطنك اليوم؟' : 'How is your tummy pain today?';
+        return ar ? 'كم وجع بطنك اليوم؟' : 'How is your tummy pain today?';
       case 'bloating':
-        return ar ? 'كم الانتفاخ اليوم؟' : 'How bloated do you feel today?';
+        return ar ? 'كم تشعر بالانتفاخ اليوم؟' : 'How bloated do you feel today?';
       case 'stool':
-        return ar ? 'كيف كان شكل البراز؟' : 'What was your stool like?';
+        return ar ? 'كيف كان البراز اليوم؟' : 'What was your stool like?';
       case 'trigger':
         return ar
-            ? 'هل تشتبه في طعام اليوم؟'
+            ? 'هل هناك طعام تشك أنه أتعبك اليوم؟'
             : 'Do you suspect a food today?';
       case 'sleep':
-        return ar ? 'كيف نمت الليلة الماضية؟' : 'How did you sleep last night?';
+        return ar ? 'كيف كان نومك البارحة؟' : 'How did you sleep last night?';
       case 'water':
-        return ar ? 'كم كوب ماء شربت؟' : 'How many glasses of water?';
+        return ar ? 'كم كوب ماء شربت اليوم؟' : 'How many glasses of water?';
       case 'stress':
-        return ar ? 'كم التوتر اليوم؟' : 'How stressed are you today?';
+        return ar ? 'كم كنت متوتراً اليوم؟' : 'How stressed are you today?';
       default:
         return field.label(lang);
     }
@@ -307,7 +307,7 @@ class _LogWizardPageState extends State<LogWizardPage> {
         appBar: AppBar(
           title: Text(
               _isReview
-                  ? (ar ? 'مراجعة وحفظ' : 'Review and save')
+                  ? (ar ? 'راجع ثم احفظ' : 'Review and save')
                   : '${t('step', lang)} ${lat(_step + 1)} ${t('of_word', lang)} ${lat(total)}',
               maxLines: 2,
               overflow: TextOverflow.ellipsis),
@@ -648,7 +648,7 @@ class _LogWizardPageState extends State<LogWizardPage> {
         ),
         const SizedBox(height: 16),
         Text(
-          ar ? 'أي ملاحظة عن اليوم؟' : 'Any note about today?',
+          ar ? 'هل تريد كتابة ملاحظة عن اليوم؟' : 'Any note about today?',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineSmall,
         ),

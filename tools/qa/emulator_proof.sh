@@ -59,6 +59,14 @@ if has "$xml" "IBS Food"; then record PASS launcher_icon "launcher label found, 
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 6
 shot 02-onboarding-welcome
 if wait_text "What is your language?" 02-onboarding-welcome; then record PASS onboarding_q1 "language question first"; else record FAIL onboarding_q1 "language question not found"; fi
+# Language names must stay on one line in both selected states
+# (Muhammad 2026-12-30: العربية / English wrapped when selected).
+tap_text "العربية" 02-lang-ar || true; sleep 2; shot 02b-language-ar-selected
+xml="$(dump_ui 02b-language-ar-selected)"
+if has "$xml" "العربية" && has "$xml" "English"; then record PASS language_ar_oneline "Arabic selected, both names present (screenshot 02b)"; else record FAIL language_ar_oneline "language names missing in AR state"; fi
+tap_text "English" 02-lang-en || true; sleep 2; shot 02c-language-en-selected
+xml="$(dump_ui 02c-language-en-selected)"
+if has "$xml" "العربية" && has "$xml" "English"; then record PASS language_en_oneline "English selected, both names present (screenshot 02c)"; else record FAIL language_en_oneline "language names missing in EN state"; fi
 tap_text "Start" 02-onb-start || true
 shot 03-onboarding-goal
 if wait_text "What is your goal?" 03-onboarding-goal; then record PASS onboarding_q2 "goal question, one per page"; else record FAIL onboarding_q2 "goal question not found"; fi
