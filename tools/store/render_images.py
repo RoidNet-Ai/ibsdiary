@@ -119,10 +119,15 @@ def main():
         sub = "اعرف أي طعام يتعب قولونك" if arabic else "Find the food that sets your gut off"
         d = ImageDraw.Draw(img)
         tx = 3840 * 0.74 if arabic else 3840 * 0.26
-        d.text((tx, 430), title, font=font(150, arabic), fill=(255,255,255), anchor="ma",
-               direction="rtl" if arabic else "ltr", language="ar" if arabic else "en")
-        d.text((tx, 760), sub, font=font(120, arabic), fill=CREAM, anchor="ma",
-               direction="rtl" if arabic else "ltr", language="ar" if arabic else "en")
+        y = 380
+        for line in wrap(d, title, font(170, arabic), 1750, arabic):
+            d.text((tx, y), line, font=font(170, arabic), fill=(255,255,255), anchor="ma",
+                   direction="rtl" if arabic else "ltr", language="ar" if arabic else "en")
+            y += 225
+        for line in wrap(d, sub, font(115, arabic), 1750, arabic):
+            d.text((tx, y + 30), line, font=font(115, arabic), fill=CREAM, anchor="ma",
+                   direction="rtl" if arabic else "ltr", language="ar" if arabic else "en")
+            y += 155
         for j, name in enumerate(("home", "patterns")):
             x = int(3840 * (0.60 + j * 0.17)) if not arabic else int(3840 * (0.06 + j * 0.17))
             framed(img, f"{CAP}/{name}{suf}.png", (x, 300, 560, 1216), radius=56, border=12)
