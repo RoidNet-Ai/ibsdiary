@@ -7,7 +7,7 @@ Privacy: https://roidnet.com/links/app-privacy.html
 Terms: https://roidnet.com/links/app-terms.html
 Contact email: info@roidnet.com
 Website: https://roidnet.com
-Store contact phone (listing fields only): +905510185488
+Store contact phone (listing/review fields only): the Syrian WhatsApp number in AppConfig (Muhammad 2026-12-30, supersedes Turkish number)
 
 ## Google Play (manual console answers)
 - Type: App. Category: Health & Fitness.
