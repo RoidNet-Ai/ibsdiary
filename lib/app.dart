@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
@@ -400,12 +401,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
-      _backgroundedAt = DateTime.now();
+      _backgroundedAt = clock.now();
     } else if (state == AppLifecycleState.resumed) {
       final at = _backgroundedAt;
       _backgroundedAt = null;
       if (at != null) {
-        FullscreenAds.maybeShowAppOpen(DateTime.now().difference(at));
+        FullscreenAds.maybeShowAppOpen(clock.now().difference(at));
       }
     }
   }
@@ -416,7 +417,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       _doubleBack.reset();
       return;
     }
-    if (_doubleBack.registerPress(DateTime.now())) {
+    if (_doubleBack.registerPress(clock.now())) {
       SystemNavigator.pop();
       return;
     }

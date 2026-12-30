@@ -339,7 +339,7 @@ class HomePage extends StatelessWidget {
                       style: const TextStyle(fontWeight: FontWeight.w800)),
                   subtitle: Text(
                     spec.sections[i].subtitle(lang).isEmpty
-                        ? itemsCount(spec.sections[i].items.length, lang)
+                        ? spec.sections[i].items.first.title(lang)
                         : spec.sections[i].subtitle(lang),
                   ),
                   trailing: const Icon(Icons.chevron_right),

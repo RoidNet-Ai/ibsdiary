@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,14 +26,14 @@ class ReviewPrompt {
       final last = prefs.getString(_lastKey);
       if (last != null) {
         final at = DateTime.tryParse(last);
-        if (at != null && DateTime.now().difference(at).inDays < 90) return;
+        if (at != null && clock.now().difference(at).inDays < 90) return;
       }
       final review = InAppReview.instance;
       final available =
           await review.isAvailable().timeout(const Duration(seconds: 3),
               onTimeout: () => false);
       if (!available) return;
-      await prefs.setString(_lastKey, DateTime.now().toIso8601String());
+      await prefs.setString(_lastKey, clock.now().toIso8601String());
       await prefs.setInt(_countKey, count + 1);
       await review.requestReview().timeout(const Duration(seconds: 5),
           onTimeout: () {});
