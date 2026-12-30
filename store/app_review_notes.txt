@@ -16,8 +16,8 @@ general dietary information only, not a medical device, see a doctor
 or dietitian for diagnosis and treatment. A red-flags screen tells
 users which symptoms should be checked by a doctor promptly.
 
-Access: no account, no login, no demo credentials needed. Everything
-works offline; entries stay on the device. Onboarding is four simple
+Access: no account, no login, no demo credentials needed. Entries
+stay on the device; ads and purchases use the internet. Onboarding is four simple
 pages (language, goal, stage, disclaimer), then the paywall is shown
 once. Closing the paywall shows a discount offer; closing that goes
 to the free app.

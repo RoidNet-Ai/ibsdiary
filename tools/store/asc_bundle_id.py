@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Register bundle id com.roidnet.ibsdiary in ASC if missing, read back.
+Manual signing only; never creates/revokes certificates."""
+import base64, os, sys, time
+import jwt, requests
+BUNDLE = "com.roidnet.ibsdiary"
+key = os.environ["ASC_KEY_P8"].strip()
+if "BEGIN PRIVATE KEY" not in key:
+    try: key = base64.b64decode(key).decode()
+    except Exception: key = key.replace("\\n", "\n")
+now = int(time.time())
+tok = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 900,
+                  "aud": "appstoreconnect-v1"}, key, algorithm="ES256",
+                 headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"})
+H = {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}
+API = "https://api.appstoreconnect.apple.com"
+r = requests.get(API + "/v1/bundleIds", headers=H,
+                 params={"filter[identifier]": BUNDLE, "limit": 10}, timeout=60)
+print("GET bundleIds", r.status_code)
+assert r.status_code == 200, r.text[:400]
+data = r.json()["data"]
+if not data:
+    body = {"data": {"type": "bundleIds", "attributes": {
+        "name": "ibsdiary", "identifier": BUNDLE, "platform": "IOS"}}}
+    r = requests.post(API + "/v1/bundleIds", headers=H, json=body, timeout=60)
+    print("POST bundleIds", r.status_code)
+    assert r.status_code in (200, 201), r.text[:600]
+    data = [r.json()["data"]]
+print("BUNDLE_ID_RECORD", data[0]["id"], data[0]["attributes"].get("identifier"),
+      data[0]["attributes"].get("platform"))
+r = requests.get(API + "/v1/bundleIds", headers=H,
+                 params={"filter[identifier]": BUNDLE, "limit": 10}, timeout=60)
+print("READBACK count", len(r.json()["data"]))
+assert len(r.json()["data"]) == 1
