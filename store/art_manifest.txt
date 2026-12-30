@@ -41,3 +41,4 @@ store/screenshots/ipad/en/02.png	e9f263d55fe873f84cd9f74f5b0c21614f9f0f63d01b027
 store/screenshots/ipad/en/03.png	3bc6e2ed07bc81e91e191659d9bac34f665e903dab0090f1be0942b56449863d
 store/screenshots/search-ads/ar/search.png	b94c2e43a15fc4b97c4893926e649e64bee698e8232bb1537ecd86c5257f3c2e
 store/screenshots/search-ads/en/search.png	cb4a956ea68bdaa170dd9c00b414b7d80265dc69549bb332f0845b8124a3bec7
+store/icon-1024.png	98c991f453d6e9613efc38c4add789d0d812df34876295e086cee44e4ac87d66
