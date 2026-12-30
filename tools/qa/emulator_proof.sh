@@ -11,7 +11,17 @@ mkdir -p "$OUT/screenshots" "$OUT/ui" "$OUT/logs"
 SUMMARY="$OUT/summary.txt"; : > "$SUMMARY"
 PASS=0; FAIL=0
 record(){ echo "[$1] $2 -- $3" | tee -a "$SUMMARY"; if [ "$1" = PASS ]; then PASS=$((PASS+1)); else FAIL=$((FAIL+1)); fi; }
-dump_ui(){ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb exec-out cat /sdcard/ui.xml > "$OUT/ui/$1.xml" 2>/dev/null; echo "$OUT/ui/$1.xml"; }
+dump_ui(){
+  local i
+  for i in 1 2 3 4 5; do
+    adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    adb exec-out cat /sdcard/ui.xml > "$OUT/ui/$1.xml" 2>/dev/null
+    if [ -s "$OUT/ui/$1.xml" ] && grep -q '<hierarchy' "$OUT/ui/$1.xml"; then break; fi
+    sleep 2
+  done
+  echo "$OUT/ui/$1.xml"
+}
 shot(){ adb exec-out screencap -p > "$OUT/screenshots/$1.png" 2>/dev/null || true; }
 node_center(){ python3 - "$1" "$2" <<'PY'
 import re,sys,xml.etree.ElementTree as ET
@@ -46,8 +56,8 @@ fi
 if has "$xml" "IBS Food"; then record PASS launcher_icon "launcher label found, icon in screenshot"; else record FAIL launcher_icon "label not in launcher dump"; fi
 
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 6
-shot 02-onboarding-welcome; xml="$(dump_ui 02-onboarding-welcome)"
-if has "$xml" "What is your language?"; then record PASS onboarding_q1 "language question first"; else record FAIL onboarding_q1 "language question not found"; fi
+shot 02-onboarding-welcome
+if wait_text "What is your language?" 02-onboarding-welcome; then record PASS onboarding_q1 "language question first"; else record FAIL onboarding_q1 "language question not found"; fi
 tap_text "Start" 02-onb-start || true
 shot 03-onboarding-goal
 if wait_text "What is your goal?" 03-onboarding-goal; then record PASS onboarding_q2 "goal question, one per page"; else record FAIL onboarding_q2 "goal question not found"; fi
