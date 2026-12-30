@@ -148,13 +148,13 @@ class TrendsPage extends StatelessWidget {
                         children: [
                           Text(
                             ar
-                                ? 'متوسط الأعراض معها ${lat(_trim(stat.meanWith))}'
+                                ? 'معها ${lat(_trim(stat.meanWith))}'
                                 : 'with ${_trim(stat.meanWith)}',
                             style: const TextStyle(fontWeight: FontWeight.w700),
                           ),
                           Text(
                             ar
-                                ? 'وفي غيرها ${lat(_trim(stat.meanWithout))}'
+                                ? 'بدونها ${lat(_trim(stat.meanWithout))}'
                                 : 'without ${_trim(stat.meanWithout)}',
                             style: Theme.of(context).textTheme.bodySmall,
                           ),

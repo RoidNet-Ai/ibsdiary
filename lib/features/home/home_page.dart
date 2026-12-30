@@ -169,7 +169,7 @@ class HomePage extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 12,
             crossAxisSpacing: 12,
-            childAspectRatio: 0.82,
+            childAspectRatio: 0.74,
             children: [
               _Door(
                 icon: Icons.insights_outlined,

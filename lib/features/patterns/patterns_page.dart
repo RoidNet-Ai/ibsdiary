@@ -203,13 +203,13 @@ class PatternsPage extends StatelessWidget {
                         children: [
                           Text(
                             ar
-                                ? 'متوسط الأعراض معه ${lat(stat.meanWith.toStringAsFixed(1))}'
+                                ? 'معه ${lat(stat.meanWith.toStringAsFixed(1))}'
                                 : 'with ${stat.meanWith.toStringAsFixed(1)}',
                             style: const TextStyle(fontWeight: FontWeight.w700),
                           ),
                           Text(
                             ar
-                                ? 'وبدونه ${lat(stat.meanWithout.toStringAsFixed(1))}'
+                                ? 'بدونه ${lat(stat.meanWithout.toStringAsFixed(1))}'
                                 : 'without ${stat.meanWithout.toStringAsFixed(1)}',
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
