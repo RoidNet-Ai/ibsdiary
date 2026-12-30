@@ -109,9 +109,9 @@ def main():
             text = ar if arabic else en
             save(phone_shot(f"{CAP}/{name}{suf}.png", text, arabic, (1320, 2868)),
                  f"{OUT}/app-store/{lang}/{i:02d}.png")
-            save(phone_shot(f"{CAP}/{name}{suf}.png", text, arabic, (2064, 2752), width_frac=0.60),
+            save(phone_shot(f"{CAP}/{name}{suf}.png", text, arabic, (2064, 2752)),
                  f"{OUT}/ipad/{lang}/{i:02d}.png")
-            save(phone_shot(f"{CAP}/{name}{suf}_play.png", text, arabic, (1080, 1920)),
+            save(phone_shot(f"{CAP}/{name}{suf}.png", text, arabic, (1080, 1920)),
                  f"{OUT}/google-play/{lang}/{i:02d}.png")
         # header 3840x1646: headline left/right + two phones
         img = gradient(3840, 1646)
