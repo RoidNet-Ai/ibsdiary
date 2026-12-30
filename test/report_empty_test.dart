@@ -34,7 +34,7 @@ void main() {
         home: ReportPage(state: state),
       ));
       await tester.pump(const Duration(milliseconds: 200));
-      expect(find.textContaining(lang == 'ar' ? 'لا تسجيلات بعد' : 'Nothing recorded yet'),
+      expect(find.textContaining(lang == 'ar' ? 'لا يوجد تسجيل بعد' : 'Nothing recorded yet'),
           findsOneWidget,
           reason: 'the empty report does not explain itself in $lang');
       // Nothing to share yet, so no share button offering to share nothing.

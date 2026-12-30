@@ -79,8 +79,8 @@ class SettingsPage extends StatelessWidget {
                     child: SegmentedButton<String>(
                       showSelectedIcon: false,
                       segments: [
-                        ButtonSegment(value: 'en', label: Text(t('english', lang))),
-                        ButtonSegment(value: 'ar', label: Text(t('arabic', lang))),
+                        ButtonSegment(value: 'en', label: Text(t('english', lang), softWrap: false, maxLines: 1)),
+                        ButtonSegment(value: 'ar', label: Text(t('arabic', lang), softWrap: false, maxLines: 1)),
                       ],
                       selected: {lang},
                       onSelectionChanged: (values) => state.setLocale(values.first),

@@ -14,7 +14,7 @@ Use these, and only these, for the thing named. A second name for the same
 thing teaches the reader the app does not know what it is talking about.
 
 - record = السجل
-- entry = تسجيلة (plural تسجيلات)
+- entry = تسجيل (plural تسجيلات) — changed 2026-12-30, تسجيلة sounded translated
 - log (verb) = سجّل
 - the sheet / the source = المصدر (ورقة هيئة الصحة البريطانية on first mention)
 - stage = المرحلة
@@ -131,3 +131,10 @@ the tally.
 Still not done, and unchanged from the notes above: the screens have not been
 rendered and looked at, and store copy, the README and the docs have not been
 read for meaning.
+
+## Fourth pass, 30 December 2026: natural Arabic rewrite (1.1.1)
+
+Muhammad's APK test: the Arabic read as literal translation. Every Arabic
+string was rewritten as original natural Arabic (see
+`docs/arabic-copy-review.md` for counts and examples). Language names in the
+picker must never wrap («العربية» / "English" one line, check as overlay).

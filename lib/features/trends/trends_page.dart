@@ -46,7 +46,7 @@ class TrendsPage extends StatelessWidget {
         children: [
           Text(
             ar
-                ? 'هذا سجلك أنت، لا تشخيص ولا سبب. يعرض ما سجّلته على مدى أسبوعين، لتأخذه إلى طبيبتك أو ممرضتك إن أردت.'
+                ? 'هذه أرقامك أنت، وليست تشخيصاً ولا تثبت سبباً. ترى فيها آخر أسبوعين، ويمكنك عرضها على الطبيب إذا أردت.'
                 : 'This is your own record, not a diagnosis and not a cause. It shows what you logged over a fortnight, so you can take it to your doctor or nurse if you want to.',
             style: Theme.of(context).textTheme.bodySmall,
           ),
@@ -64,7 +64,7 @@ class TrendsPage extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     ar
-                        ? 'كل عمود يوم، وطوله متوسط $countLabel فيه، والعمود الفارغ يوم بلا تسجيل'
+                        ? 'كل عمود يمثل يوماً، وطوله يبين متوسط $countLabel في ذلك اليوم. العمود الفارغ يعني يوماً بلا تسجيل.'
                         : 'One column per day, as tall as the day\'s mean $countLabel. An empty column is a day with no entry.',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
@@ -99,12 +99,12 @@ class TrendsPage extends StatelessWidget {
             runSpacing: 4,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              _KeyDot(colour: scheme.primary, label: ar ? 'أخفّ' : 'lighter'),
-              _KeyDot(colour: scheme.tertiary, label: ar ? 'أوسط' : 'middle'),
-              _KeyDot(colour: scheme.error, label: ar ? 'أثقل' : 'heavier'),
+              _KeyDot(colour: scheme.primary, label: ar ? 'أخف' : 'lighter'),
+              _KeyDot(colour: scheme.tertiary, label: ar ? 'متوسط' : 'middle'),
+              _KeyDot(colour: scheme.error, label: ar ? 'أصعب' : 'heavier'),
               Text(
                 ar
-                    ? 'مقارنةً بأثقل يوم لك في هذه الأسبوعين'
+                    ? 'مقارنة بأصعب يوم عندك في الأسبوعين'
                     : 'against your own heaviest day in this fortnight',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
@@ -114,7 +114,7 @@ class TrendsPage extends StatelessWidget {
           if (stats.isNotEmpty) ...[
             Text(
               ar
-                  ? 'ما كتبته في أيامك الأسوأ'
+                  ? 'ما كتبته في أيامك الصعبة'
                   : 'What you noted on your worse days',
               style: Theme.of(context).textTheme.titleMedium,
             ),
@@ -136,7 +136,7 @@ class TrendsPage extends StatelessWidget {
                             ),
                             Text(
                               ar
-                                  ? 'مذكور في ${arabicDayCount(stat.days)}'
+                                  ? 'ظهر في ${arabicDayCount(stat.days)}'
                                   : 'noted on ${stat.days} ${stat.days == 1 ? 'day' : 'days'}',
                               style: Theme.of(context).textTheme.bodySmall,
                             ),
@@ -148,13 +148,13 @@ class TrendsPage extends StatelessWidget {
                         children: [
                           Text(
                             ar
-                                ? 'معها ${lat(_trim(stat.meanWith))}'
+                                ? 'متوسط الأعراض معها ${lat(_trim(stat.meanWith))}'
                                 : 'with ${_trim(stat.meanWith)}',
                             style: const TextStyle(fontWeight: FontWeight.w700),
                           ),
                           Text(
                             ar
-                                ? 'في غيرها ${lat(_trim(stat.meanWithout))}'
+                                ? 'وفي غيرها ${lat(_trim(stat.meanWithout))}'
                                 : 'without ${_trim(stat.meanWithout)}',
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
@@ -167,7 +167,7 @@ class TrendsPage extends StatelessWidget {
           ] else if (days.isNotEmpty)
             Text(
               ar
-                  ? 'لم تكتب ملاحظة في هذه الأيام، فلا شيء يُرتَّب. اكتب ما تعتقد أنه أثّر في حقل الملاحظة عند التسجيل.'
+                  ? 'لم تكتب ملاحظات في هذه الأيام، فلا يوجد شيء نرتبه. اكتب ما تشك أنه أثّر عليك عند تسجيل يومك.'
                   : 'No note was written on these days, so there is nothing to rank. Write what you think played a part in the note field when you log.',
               style: Theme.of(context).textTheme.bodySmall,
             ),

@@ -91,21 +91,21 @@ class _PaywallSheetState extends State<PaywallSheet> {
     final id = p.storeProduct.identifier;
     if (id.contains('lifetime')) {
       return lang == 'ar'
-          ? 'دفعة واحدة. لا تجديد أبداً.'
+          ? 'تدفع مرة واحدة فقط، ولا يتجدد شيء.'
           : 'One payment. Never renews.';
     }
     if (id.contains('yearly')) {
       return lang == 'ar'
-          ? 'يتجدد كل سنة. ألغِ في أي وقت.'
+          ? 'يتجدد كل سنة، ويمكنك الإلغاء متى شئت.'
           : 'Renews every year. Cancel any time.';
     }
     if (id.contains('weekly')) {
       return lang == 'ar'
-          ? 'يتجدد كل أسبوع. ألغِ في أي وقت.'
+          ? 'يتجدد كل أسبوع، ويمكنك الإلغاء متى شئت.'
           : 'Renews every week. Cancel any time.';
     }
     return lang == 'ar'
-        ? 'يتجدد كل شهر. ألغِ في أي وقت.'
+        ? 'يتجدد كل شهر، ويمكنك الإلغاء متى شئت.'
         : 'Renews every month. Cancel any time.';
   }
 
@@ -121,14 +121,14 @@ class _PaywallSheetState extends State<PaywallSheet> {
         Icons.insights_outlined,
         GutColors.coral,
         ar
-            ? 'أنماط أعمق: أي طعام يظهر في أيامك الأسوأ'
+            ? 'تعرف أي طعام يتكرر في أيامك الصعبة'
             : 'Deeper patterns: which foods show up on your worse days'
       ),
       (
         Icons.show_chart,
         GutColors.sky,
         ar
-            ? 'اتجاهات كاملة بلا حد زمني'
+            ? 'ترى كيف تتغير أعراضك على مدى أطول'
             : 'Full trends with no time limit'
       ),
     ];
@@ -160,7 +160,7 @@ class _PaywallSheetState extends State<PaywallSheet> {
               const SizedBox(height: 8),
               Text(
                 widget.discount
-                    ? (ar ? 'عرض خاص لك' : 'A special offer for you')
+                    ? (ar ? 'عرض خاص لك اليوم' : 'A special offer for you')
                     : t('pro_title', lang),
                 style: theme.textTheme.headlineMedium,
               ),
@@ -168,7 +168,7 @@ class _PaywallSheetState extends State<PaywallSheet> {
               Text(
                 widget.discount
                     ? (ar
-                        ? 'نفس برو كاملة، بسعر أقل. بلا عدّاد وبلا ضغط.'
+                        ? 'برو كاملة بسعر أقل، وبدون استعجال.'
                         : 'The same full Pro, for less. No countdown, no pressure.')
                     : spec.proHeadline(lang),
                 style: theme.textTheme.titleMedium,

@@ -177,7 +177,7 @@ class _SessionPlayerState extends State<SessionPlayer> {
                         : (hasNext
                             ? (_ar ? 'التالي: ${widget.steps[nextIndex].name(true)}'
                                 : 'Next: ${widget.steps[nextIndex].name(false)}')
-                            : (_ar ? 'الأخير في الجلسة' : 'Last in the session')),
+                            : (_ar ? 'آخر تمرين' : 'Last in the session')),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
@@ -189,7 +189,7 @@ class _SessionPlayerState extends State<SessionPlayer> {
                 const SizedBox(height: 6),
                 Text(
                   _ar
-                      ? 'قف، تنفّس، ولا تجلس في وضع واحد.'
+                      ? 'خذ نفساً وحرّك جسمك قليلاً.'
                       : 'Stand up, breathe, do not sit still.',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
@@ -230,8 +230,8 @@ class _SessionPlayerState extends State<SessionPlayer> {
                 ),
                 Text(
                   _running
-                      ? (_ar ? 'الوقت الجاري' : 'time on this exercise')
-                      : (_ar ? 'الوقت يبدأ عند الضغط على ابدأ' : 'the clock starts when you press Start'),
+                      ? (_ar ? 'الوقت الآن' : 'time on this exercise')
+                      : (_ar ? 'يبدأ الوقت عندما تضغط ابدأ' : 'the clock starts when you press Start'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 10),
@@ -288,7 +288,7 @@ class _SessionPlayerState extends State<SessionPlayer> {
                     Expanded(
                       child: OutlinedButton(
                         onPressed: _advance,
-                        child: Text(_ar ? 'تم، التالي' : 'Done, next'),
+                        child: Text(_ar ? 'انتهيت، التالي' : 'Done, next'),
                       ),
                     ),
                   ],

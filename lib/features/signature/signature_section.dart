@@ -17,12 +17,12 @@ class SignatureSection extends StatelessWidget {
         'عدس، حمص، فاصولياء'],
     ['lactose', 'Lactose', 'لاكتوز', 'milk, soft cheese, yoghurt',
         'حليب، جبن طري، زبادي'],
-    ['fructose', 'Excess fructose', 'فركتوز زائد', 'apple, pear, mango, honey',
+    ['fructose', 'Excess fructose', 'فركتوز كثير', 'apple, pear, mango, honey',
         'تفاح، كمثرى، مانجو، عسل'],
     ['sorbitol', 'Sorbitol', 'سوربيتول', 'stone fruit, avocado, mint',
         'فواكه ذات نوى، أفوكادو، نعناع'],
     ['mannitol', 'Mannitol', 'مانيتول', 'mushrooms, cauliflower, celery',
-        'مشروم، قرنبيط، كرفس'],
+        'فطر، قرنبيط، كرفس'],
   ];
 
   static const _states = ['untested', 'testing', 'tolerated', 'avoid'];
@@ -30,13 +30,13 @@ class SignatureSection extends StatelessWidget {
   String _label(String code, String lang) {
     switch (code) {
       case 'testing':
-        return lang == 'ar' ? 'تحت الاختبار' : 'Testing';
+        return lang == 'ar' ? 'قيد التجربة' : 'Testing';
       case 'tolerated':
-        return lang == 'ar' ? 'يُحتمل' : 'Tolerated';
+        return lang == 'ar' ? 'مقبول عندي' : 'Tolerated';
       case 'avoid':
-        return lang == 'ar' ? 'يُتجنب' : 'Avoid';
+        return lang == 'ar' ? 'أبتعد عنه' : 'Avoid';
       default:
-        return lang == 'ar' ? 'لم يُختبر' : 'Untested';
+        return lang == 'ar' ? 'لم أجرّبه بعد' : 'Untested';
     }
   }
 
@@ -62,7 +62,7 @@ class SignatureSection extends StatelessWidget {
       children: [
         Text(
           lang == 'ar'
-              ? 'اضغط المجموعة لتغيير حالتها. اختبر واحدة في كل مرة، ثلاثة أيام لكل طعام.'
+              ? 'اضغط أي مجموعة لتغيير حالتها. جرّب مجموعة واحدة كل مرة، واجعل كل تجربة ثلاثة أيام.'
               : 'Tap a group to change its state. Test one at a time, three days per food.',
           style: Theme.of(context).textTheme.bodySmall,
         ),

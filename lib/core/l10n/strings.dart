@@ -24,36 +24,36 @@ const Map<String, Map<String, String>> uiStrings = {
   'disclaimer': {'en': 'Important', 'ar': 'تنبيه مهم'},
   'start_here': {'en': 'Start here', 'ar': 'ابدأ من هنا'},
   'your_progress': {'en': 'Your progress', 'ar': 'تقدمك'},
-  'example_title': {'en': 'This is an example', 'ar': 'هذا مثال'},
+  'example_title': {'en': 'This is an example', 'ar': 'هذا مجرد مثال'},
   'example_body': {
     'en': 'The screen is showing sample entries so you can see how it works. They are not your records and nothing was saved.',
-    'ar': 'الشاشة تعرض مدخلات تجريبية لترى كيف تعمل. ليست سجلاتك ولم يُحفظ منها شيء.',
+    'ar': 'هذه تسجيلات تجريبية لترى كيف يعمل التطبيق. ليست تسجيلاتك، ولم يُحفظ منها شيء.',
   },
-  'example_clear': {'en': 'Clear the example', 'ar': 'امسح المثال'},
+  'example_clear': {'en': 'Clear the example', 'ar': 'احذف المثال'},
   'week_n': {'en': 'Week', 'ar': 'الأسبوع'},
   'day_n': {'en': 'Day', 'ar': 'اليوم'},
   'mark_done': {'en': 'Mark done', 'ar': 'تم'},
-  'done': {'en': 'Done', 'ar': 'منجز'},
-  'not_started': {'en': 'Not started', 'ar': 'لم يبدأ'},
-  'add_entry': {'en': 'Add entry', 'ar': 'أضف تسجيلاً'},
+  'done': {'en': 'Done', 'ar': 'اكتمل'},
+  'not_started': {'en': 'Not started', 'ar': 'لم تبدأ بعد'},
+  'add_entry': {'en': 'Add entry', 'ar': 'تسجيل جديد'},
   'save': {'en': 'Save', 'ar': 'حفظ'},
   'cancel': {'en': 'Cancel', 'ar': 'إلغاء'},
   'delete': {'en': 'Delete', 'ar': 'حذف'},
   'history': {'en': 'History', 'ar': 'السجل'},
-  'no_entries': {'en': 'Nothing recorded yet.', 'ar': 'لا توجد تسجيلات بعد.'},
+  'no_entries': {'en': 'Nothing recorded yet.', 'ar': 'لا تسجيلات بعد.'},
   'stats': {'en': 'Summary', 'ar': 'الملخص'},
-  'share_report': {'en': 'Share summary', 'ar': 'شارك الملخص'},
+  'share_report': {'en': 'Share summary', 'ar': 'مشاركة الملخص'},
   'reset': {'en': 'Reset all data', 'ar': 'حذف كل البيانات'},
   'reset_confirm': {
     'en': 'Delete every entry and all progress on this device?',
-    'ar': 'حذف كل التسجيلات والتقدم على هذا الجهاز؟'
+    'ar': 'هل تريد حذف كل تسجيلاتك وتقدمك من هذا الجهاز؟'
   },
   'reset_done': {'en': 'All data deleted.', 'ar': 'تم حذف كل البيانات.'},
   'offline_note': {
     'en': 'Works offline. No account and no cloud: your entries stay on this phone.',
-    'ar': 'يعمل دون إنترنت. بلا حساب وبلا سحابة: تسجيلاتك تبقى على هذا الهاتف.'
+    'ar': 'يعمل بدون إنترنت وبدون حساب. تسجيلاتك تبقى على هاتفك فقط.'
   },
-  'open_source': {'en': 'Open source', 'ar': 'افتح المصدر'},
+  'open_source': {'en': 'Open source', 'ar': 'عرض المصدر'},
   'entries': {'en': 'entries', 'ar': 'تسجيلات'},
   // A section's rows are list items, not logged records. The two are different
   // words in Arabic - تسجيلات for what the diary holds, عناصر for what a list
@@ -61,52 +61,52 @@ const Map<String, Map<String, String>> uiStrings = {
   'items': {'en': 'items', 'ar': 'عناصر'},
   'completed': {'en': 'completed', 'ar': 'مكتمل'},
   'read_more': {'en': 'Read more', 'ar': 'اقرأ المزيد'},
-  'read_less': {'en': 'Read less', 'ar': 'أقل'},
+  'read_less': {'en': 'Read less', 'ar': 'إخفاء'},
   'search': {'en': 'Search', 'ar': 'بحث'},
-  'nothing_found': {'en': 'Nothing matches that search.', 'ar': 'لا نتائج مطابقة.'},
+  'nothing_found': {'en': 'Nothing matches that search.', 'ar': 'لا توجد نتائج مطابقة لبحثك.'},
   'step': {'en': 'Step', 'ar': 'الخطوة'},
   'notes': {'en': 'Notes', 'ar': 'ملاحظات'},
   'optional': {'en': 'optional', 'ar': 'اختياري'},
   'required': {'en': 'required', 'ar': 'مطلوب'},
   'saved': {'en': 'Saved.', 'ar': 'تم الحفظ.'},
-  'red_flags': {'en': 'When to get help now', 'ar': 'متى تطلب المساعدة فوراً'},
-  'quick_actions': {'en': 'Quick actions', 'ar': 'إجراءات سريعة'},
+  'red_flags': {'en': 'When to get help now', 'ar': 'متى تذهب إلى الطبيب فوراً'},
+  'quick_actions': {'en': 'Quick actions', 'ar': 'كل الأقسام'},
   'week_of': {'en': 'Week of', 'ar': 'أسبوع'},
-  'streak': {'en': 'Days recorded', 'ar': 'أيام مسجلة'},
-  'contact': {'en': 'Contact the developer', 'ar': 'تواصل مع المطور'},
-  'understood': {'en': 'I understand', 'ar': 'فهمت'},
-  'average': {'en': 'average', 'ar': 'المتوسط'},
+  'streak': {'en': 'Days recorded', 'ar': 'أيام سجّلت فيها'},
+  'contact': {'en': 'Contact the developer', 'ar': 'تواصل معنا'},
+  'understood': {'en': 'I understand', 'ar': 'حسناً، فهمت'},
+  'average': {'en': 'average', 'ar': 'المعدل'},
   'steps_word': {'en': 'steps', 'ar': 'خطوة'},
-  'pick_date': {'en': 'Set the start date', 'ar': 'حدد تاريخ البداية'},
+  'pick_date': {'en': 'Set the start date', 'ar': 'اختر تاريخ البداية'},
   'of_word': {'en': 'of', 'ar': 'من'},
   'pro_title': {'en': 'Pro', 'ar': 'برو'},
   'pro_body': {
     'en': 'No ads, deeper patterns, and the appointment sheet.',
-    'ar': 'دفعة واحدة تبقى معك. بلا إعلانات، ومعها ورقة الموعد.'
+    'ar': 'بدون إعلانات، وتحليل أعمق لأنماطك، وورقة جاهزة للطبيب.'
   },
-  'pro_no_ads': {'en': 'No ads anywhere in the app', 'ar': 'بلا إعلانات في التطبيق'},
+  'pro_no_ads': {'en': 'No ads anywhere in the app', 'ar': 'بدون إعلانات في كل التطبيق'},
   'pro_sheet': {
     'en': 'The appointment sheet: your record on one page',
-    'ar': 'ورقة الموعد: سجلك في صفحة واحدة'
+    'ar': 'ورقة الطبيب: كل سجلك في صفحة واحدة'
   },
-  'pro_open': {'en': 'See what Pro adds', 'ar': 'اعرف ما تضيفه برو'},
-  'pro_active': {'en': 'Pro is on', 'ar': 'برو مفعّلة'},
-  'pro_restore': {'en': 'Restore a purchase', 'ar': 'استعادة عملية شراء'},
+  'pro_open': {'en': 'See what Pro adds', 'ar': 'شاهد مزايا برو'},
+  'pro_active': {'en': 'Pro is on', 'ar': 'اشتراك برو مفعّل'},
+  'pro_restore': {'en': 'Restore a purchase', 'ar': 'استعادة الشراء'},
   'pro_unavailable': {
     'en': 'Buying is not available in this build yet. Everything you have logged still works, and nothing is charged.',
-    'ar': 'الشراء غير متاح في هذه النسخة بعد. كل ما سجلته يعمل، ولا يُخصم شيء.'
+    'ar': 'الشراء غير متاح في هذه النسخة حالياً. تسجيلاتك تعمل كالمعتاد، ولن يُخصم منك شيء.'
   },
-  'pro_thanks': {'en': 'Pro is on. Thank you.', 'ar': 'تم تشغيل برو. شكراً لك.'},
-  'not_now': {'en': 'Not now', 'ar': 'ليس الآن'},
-  'sheet_title': {'en': 'Appointment sheet', 'ar': 'ورقة الموعد'},
+  'pro_thanks': {'en': 'Pro is on. Thank you.', 'ar': 'تم تفعيل برو، شكراً لك.'},
+  'not_now': {'en': 'Not now', 'ar': 'لاحقاً'},
+  'sheet_title': {'en': 'Appointment sheet', 'ar': 'ورقة الطبيب'},
   'sheet_tile_body': {
     'en': 'Your record gathered into one page to read out or hand over',
-    'ar': 'سجلك مجموعة في صفحة واحدة لتقرأها أو تسلّمها'
+    'ar': 'كل تسجيلاتك في صفحة واحدة تعرضها على الطبيب'
   },
-  'sheet_prepared': {'en': 'Prepared', 'ar': 'أُعدّت في'},
-  'sheet_medicines': {'en': 'Medicines and their rules', 'ar': 'الأدوية وقواعدها'},
+  'sheet_prepared': {'en': 'Prepared', 'ar': 'تاريخ الإعداد'},
+  'sheet_medicines': {'en': 'Medicines and their rules', 'ar': 'أدويتي وطريقة أخذها'},
   'sheet_record': {'en': 'Record', 'ar': 'السجل'},
-  'sheet_ask': {'en': 'Worth raising in the appointment', 'ar': 'جدير بالذكر في الموعد'},
+  'sheet_ask': {'en': 'Worth raising in the appointment', 'ar': 'أسئلة أريد طرحها على الطبيب'},
   // The Arabic said the sheet's name again under the app bar that already
   // carries it: "ورقة الموعد" over "ورقة الموعد جزء من برو". The English reads
   // as a sentence because it has an article to lean on; Arabic does not, so
@@ -119,13 +119,13 @@ const Map<String, Map<String, String>> uiStrings = {
   },
   'sheet_locked_body': {
     'en': 'Everything you have logged stays free and stays on this phone. The sheet takes that record and lays it out for a consultation: dates, values, medicines and the questions worth asking.',
-    'ar': 'كل ما سجلته يبقى مجاناً ويبقى على هذا الهاتف. الورقة تأخذ هذا السجل وترتبه لموعد طبي: التواريخ والقيم والأدوية والأسئلة الجديرة بالطرح.'
+    'ar': 'تسجيلاتك تبقى مجانية وعلى هاتفك. هذه الورقة تجمعها في صفحة مرتبة للطبيب: التواريخ والأدوية والأسئلة التي تريد طرحها.'
   },
   'ads_note': {
     'en': 'The free version shows one banner ad. It is non-personalised: no profile, no tracking, and nothing you log is sent with it.',
-    'ar': 'النسخة المجانية تعرض إعلاناً واحداً أسفل الشاشة. وهو غير مخصص: بلا ملف تعريفي وبلا تتبع، ولا يُرسل معه أي شيء تسجله.'
+    'ar': 'في النسخة المجانية يظهر إعلان واحد أسفل الشاشة. الإعلان غير مخصص لك، ولا نرسل معه أي شيء من تسجيلاتك.'
   },
-  'deleted': {'en': 'Entry deleted.', 'ar': 'حُذفت التسجيلة.'},
+  'deleted': {'en': 'Entry deleted.', 'ar': 'تم حذف التسجيل.'},
   'undo': {'en': 'Undo', 'ar': 'تراجع'},
 
   'edit': {'en': 'Edit', 'ar': 'تعديل'},
@@ -133,31 +133,31 @@ const Map<String, Map<String, String>> uiStrings = {
   'back': {'en': 'Back', 'ar': 'رجوع'},
   'skip': {'en': 'Skip', 'ar': 'تخطي'},
   'start': {'en': 'Start', 'ar': 'ابدأ'},
-  'log_today': {'en': 'Log today', 'ar': 'سجّل اليوم'},
+  'log_today': {'en': 'Log today', 'ar': 'سجّل يومك'},
   'patterns': {'en': 'Patterns', 'ar': 'الأنماط'},
-  'trends': {'en': 'Trends', 'ar': 'الاتجاهات'},
+  'trends': {'en': 'Trends', 'ar': 'تطور الأعراض'},
   'foods': {'en': 'Foods', 'ar': 'الأطعمة'},
   'more': {'en': 'More', 'ar': 'المزيد'},
   'rate_app': {'en': 'Rate the app', 'ar': 'قيّم التطبيق'},
   'privacy': {'en': 'Privacy Policy', 'ar': 'سياسة الخصوصية'},
   'terms': {'en': 'Terms of Use', 'ar': 'شروط الاستخدام'},
-  'support_email': {'en': 'Email support', 'ar': 'راسل الدعم'},
+  'support_email': {'en': 'Email support', 'ar': 'راسلنا بالبريد'},
   'whatsapp': {'en': 'WhatsApp', 'ar': 'واتساب'},
   'exit_notice': {'en': 'Press back again to exit', 'ar': 'اضغط مرة ثانية للخروج'},
-  'delete_entry_q': {'en': 'Delete this entry?', 'ar': 'حذف هذه التسجيلة؟'},
-  'rewarded_title': {'en': 'Open the appointment sheet once', 'ar': 'افتح ورقة الموعد مرة واحدة'},
+  'delete_entry_q': {'en': 'Delete this entry?', 'ar': 'هل تريد حذف هذا التسجيل؟'},
+  'rewarded_title': {'en': 'Open the appointment sheet once', 'ar': 'جرّب ورقة الطبيب مرة'},
   'rewarded_body': {
     'en': 'Watch a short video and the appointment sheet opens for a day. Your diary stays free either way.',
-    'ar': 'شاهد فيديو قصيراً وتفتح ورقة الموعد ليوم كامل. سجلك يبقى مجانياً في كل حال.'
+    'ar': 'شاهد فيديو قصيراً وستفتح لك ورقة الطبيب ليوم كامل. ويبقى سجلك مجانياً دائماً.'
   },
-  'rewarded_watch': {'en': 'Watch video', 'ar': 'شاهد الفيديو'},
+  'rewarded_watch': {'en': 'Watch video', 'ar': 'مشاهدة الفيديو'},
   'rewarded_failed': {
     'en': 'The video is not ready yet. Try again in a little while.',
-    'ar': 'الفيديو غير جاهز بعد. حاول بعد قليل.'
+    'ar': 'الفيديو غير جاهز الآن، حاول مرة أخرى بعد قليل.'
   },
   'free_forever': {
     'en': 'Free forever: unlimited diary, history, food guide, program and basic patterns. Your entries are never locked.',
-    'ar': 'مجاني دائماً: سجل بلا حدود، وسجلّك السابق، ودليل الأطعمة، والبرنامج، والأنماط الأساسية. تسجيلاتك لا تُقفل أبداً.'
+    'ar': 'يبقى مجانياً دائماً: تسجيل بلا حدود، وسجلّك كامل، ودليل الأطعمة والبرنامج والأنماط الأساسية. تسجيلاتك لن تُقفل أبداً.'
   },
 };
 
