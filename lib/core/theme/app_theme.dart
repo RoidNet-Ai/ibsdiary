@@ -27,27 +27,37 @@ ThemeData buildTheme(AppSpec spec) {
   );
   final text = base.textTheme
       .copyWith(
+        headlineMedium: base.textTheme.headlineMedium?.copyWith(
+          fontSize: 30,
+          fontWeight: FontWeight.w900,
+          height: 1.25,
+        ),
         headlineSmall: base.textTheme.headlineSmall?.copyWith(
-          fontWeight: FontWeight.w700,
+          fontSize: 24,
+          fontWeight: FontWeight.w800,
+          height: 1.3,
         ),
         titleLarge: base.textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w700,
         ),
         titleMedium: base.textTheme.titleMedium?.copyWith(
-          fontWeight: FontWeight.w600,
+          fontSize: 18,
+          fontWeight: FontWeight.w800,
         ),
+        bodyLarge: base.textTheme.bodyLarge?.copyWith(fontSize: 17, height: 1.45),
+        bodyMedium: base.textTheme.bodyMedium?.copyWith(fontSize: 15.5, height: 1.45),
       )
       .apply(fontFamilyFallback: const ['Almarai', 'Noto Sans Arabic', 'Noto Naskh Arabic']);
 
   return base.copyWith(
-    scaffoldBackgroundColor: const Color(0xFFF7F8FA),
+    scaffoldBackgroundColor: const Color(0xFFFFF7EC),
     textTheme: text,
     cardTheme: CardThemeData(
       elevation: 0,
       margin: EdgeInsets.zero,
       color: Colors.white,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(22),
         side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.5)),
       ),
     ),

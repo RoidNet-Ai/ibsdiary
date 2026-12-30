@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/state/app_state.dart';
+import '../../core/widgets/artwork.dart';
 
 /// The reintroduction board: the six FODMAP groups, each with its own verdict,
 /// in the order you will test them. Only this app has it.
@@ -66,8 +67,10 @@ class SignatureSection extends StatelessWidget {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 10),
-        for (final group in _groups)
+        for (var gi = 0; gi < _groups.length; gi++)
           Builder(builder: (context) {
+            final group = _groups[gi];
+            return Builder(builder: (context) {
             const sample = {'Fructans': 'testing', 'GOS': 'avoid', 'Lactose': 'tolerated'};
             final current = state.showExample
                 ? (sample[group[0]] ?? 'untested')
@@ -76,7 +79,7 @@ class SignatureSection extends StatelessWidget {
             return Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: InkWell(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(16),
                 onTap: () {
                   final next = _states[(_states.indexOf(current) + 1) % _states.length];
                   state.setFlag('fodmap_${group[0]}', next);
@@ -84,12 +87,24 @@ class SignatureSection extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: tone.withValues(alpha: 0.5)),
-                    color: tone.withValues(alpha: 0.07),
+                    color: GutColors.forIndex(gi).withValues(alpha: 0.10),
                   ),
                   child: Row(
                     children: [
+                      CircleAvatar(
+                        radius: 18,
+                        backgroundColor: GutColors.forIndex(gi),
+                        child: Text(
+                          (lang == 'ar' ? group[2] : group[1])
+                              .substring(0, 1),
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w900),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,6 +127,7 @@ class SignatureSection extends StatelessWidget {
                 ),
               ),
             );
+            });
           }),
       ],
     );

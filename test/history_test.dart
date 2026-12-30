@@ -54,7 +54,7 @@ void main() {
     });
   }
 
-  testWidgets('delete sits behind the row menu, and Undo puts the entry back',
+  testWidgets('edit and delete are clear text buttons, delete confirms',
       (tester) async {
     final state = await _state('en');
     tester.view.physicalSize = const Size(390, 844);
@@ -64,16 +64,16 @@ void main() {
     await tester.pumpWidget(_host(state, 'en'));
     await tester.pumpAndSettle();
 
-    // A diary is kept for months: the destructive action was a word on every
-    // row, in the same place, one mis-tap from losing a day.
-    expect(find.widgetWithText(TextButton, 'Delete'), findsNothing);
-    expect(find.text('Delete'), findsNothing);
+    expect(find.widgetWithText(TextButton, 'Edit'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Delete'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.tap(find.widgetWithText(TextButton, 'Delete'));
     await tester.pumpAndSettle();
-    expect(find.text('Delete'), findsOneWidget);
+    // Confirmation names the entry date before anything is deleted.
+    expect(find.text('Delete this entry?'), findsOneWidget);
+    expect(state.entries, hasLength(1));
 
-    await tester.tap(find.text('Delete'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
     await tester.pumpAndSettle();
     expect(state.entries, isEmpty);
 

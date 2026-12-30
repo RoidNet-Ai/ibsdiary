@@ -46,16 +46,41 @@ class AboutPage extends StatelessWidget {
           Text('${spec.name(lang)} · ${spec.packageId}',
               style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 20),
+          // Contact by market: Arabic WhatsApp first, English support
+          // email first. RoidNet lives here in About, nowhere else.
+          if (lang == 'ar')
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.chat_outlined),
+              title: Text(t('whatsapp', lang),
+                  maxLines: 2, overflow: TextOverflow.ellipsis),
+              subtitle: Text(AppConfig.developerName,
+                  maxLines: 2, overflow: TextOverflow.ellipsis),
+              onTap: () => launchUrl(
+                  Uri.parse(AppConfig.getWhatsappUrl(lang)),
+                  mode: LaunchMode.externalApplication),
+            )
+          else
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.mail_outline),
+              title: Text(t('support_email', lang),
+                  maxLines: 2, overflow: TextOverflow.ellipsis),
+              subtitle: Text(AppConfig.supportEmail,
+                  maxLines: 2, overflow: TextOverflow.ellipsis),
+              onTap: () => launchUrl(
+                  Uri.parse(AppConfig.getSupportEmailUrl(lang)),
+                  mode: LaunchMode.externalApplication),
+            ),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.chat_outlined),
-            title: Text(t('contact', lang), maxLines: 2, overflow: TextOverflow.ellipsis),
-            subtitle: Text(AppConfig.developerName, maxLines: 2, overflow: TextOverflow.ellipsis),
-            onTap: () async {
-              final uri = Uri.tryParse(AppConfig.getWhatsappUrl(lang));
-              if (uri == null) return;
-              await launchUrl(uri, mode: LaunchMode.externalApplication);
-            },
+            leading: const Icon(Icons.language_outlined),
+            title: Text(AppConfig.developerName,
+                maxLines: 2, overflow: TextOverflow.ellipsis),
+            subtitle: const Text('roidnet.com',
+                maxLines: 2, overflow: TextOverflow.ellipsis),
+            onTap: () => launchUrl(Uri.parse(AppConfig.website),
+                mode: LaunchMode.externalApplication),
           ),
           const SizedBox(height: 8),
           Text(t('sources', lang), style: Theme.of(context).textTheme.titleMedium),

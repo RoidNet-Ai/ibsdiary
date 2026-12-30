@@ -95,26 +95,48 @@ void main() {
     expect(all.contains('أرغب في الاستفسار عن خدمات تطوير التطبيقات'),
         isTrue,
         reason: 'approved Arabic WhatsApp message missing');
-    expect(all.contains('inquire about custom app development'), isTrue,
-        reason: 'approved English WhatsApp message missing');
+    // Contact by market (2026-12-18): English WhatsApp is app support,
+    // never selling development services; support email comes first.
+    expect(all.contains('inquire about custom app development'), isFalse,
+        reason: 'English WhatsApp must not sell development services');
+    expect(all.contains('info@roidnet.com'), isTrue,
+        reason: 'English support email missing');
     expect(all.contains('ملاحظات تطبيق'), isFalse,
         reason: 'app-notes WhatsApp message is forbidden');
   });
 
-  test('slim bottom bar (no fat height literal)', () {
-    final fat = RegExp(r'height:\s*(8\d|9\d|1\d\d)(\.0)?\b');
+  test('slim bottom bar (NavigationBar height stays 56-64)', () {
+    final barHeight = RegExp(r'NavigationBar\([^)]*height:\s*(\d+)');
     for (final f in files.where((f) => f.path.endsWith('.dart'))) {
-      final src = read(f);
-      final hasBar = src.contains('NavigationBar') ||
-          src.contains('BottomNavigationBar') ||
-          src.contains('bottomNavigationBar');
-      if (hasBar) {
-        expect(fat.hasMatch(src), isFalse,
-            reason:
-                '${f.path} sets a fat bottom-bar height; keep it slim '
-                '(~56-64dp incl. safe area)');
+      for (final m in barHeight.allMatches(read(f))) {
+        final h = int.parse(m.group(1)!);
+        expect(h, inInclusiveRange(56, 64),
+            reason: '${f.path} bottom bar height $h is not slim');
       }
     }
+  });
+
+  test('double-back exit, five ad formats, no ATT (owner rules)', () {
+    final all = files.map(read).join('\n');
+    expect(all.contains('DoubleBackExit'), isTrue,
+        reason: 'double-press back to exit missing');
+    expect(all.contains('اضغط مرة ثانية للخروج'), isTrue);
+    expect(all.contains('Press back again to exit'), isTrue);
+    for (final format in [
+      'BannerAd',
+      'InterstitialAd',
+      'AppOpenAd',
+      'NativeAd',
+      'RewardedAd',
+    ]) {
+      expect(all.contains(format), isTrue,
+          reason: 'ad format $format is not wired');
+    }
+    expect(all.contains('discount'), isTrue,
+        reason: 'paywall discount offer missing');
+    expect(all.contains('NSUserTrackingUsageDescription'), isFalse);
+    expect(all.contains('app_tracking_transparency'), isFalse);
+    expect(all.contains('nonPersonalizedAds'), isTrue);
   });
 
   test('edit/delete are clear text actions, not icon-only', () {

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/strings.dart';
+import '../../core/monetize/native_ad_card.dart';
 import '../../core/state/app_state.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
@@ -39,6 +40,8 @@ class _GuidePageState extends State<GuidePage> {
             ),
             onChanged: (value) => setState(() => _query = value.trim()),
           ),
+          const SizedBox(height: 12),
+          NativeAdCard(lang: lang),
           if (sections.isEmpty) EmptyNote(t('nothing_found', lang)),
           for (final section in sections) ...[
             SectionLabel(section.title(lang)),

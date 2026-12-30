@@ -5,6 +5,8 @@ import '../../core/l10n/digits.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/monetize/billing.dart';
 import '../../core/monetize/paywall.dart';
+import '../../core/monetize/rewarded_ad.dart';
+import '../../core/widgets/artwork.dart';
 import '../../core/state/app_state.dart';
 import '../../data/app_spec.dart';
 import '../../spec.dart';
@@ -105,7 +107,7 @@ class _ClinicSheetPageState extends State<ClinicSheetPage> {
       body: AnimatedBuilder(
         animation: Billing.isPro,
         builder: (context, _) {
-          if (!Billing.isPro.value) {
+          if (!Billing.isPro.value && !widget.state.sheetUnlockedByReward) {
             return ListView(
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
               children: [
@@ -124,10 +126,33 @@ class _ClinicSheetPageState extends State<ClinicSheetPage> {
                         Text(spec.proHeadline(lang),
                             style: theme.textTheme.bodySmall),
                         const SizedBox(height: 14),
+                        const GutDiaryArt(height: 120),
+                        const SizedBox(height: 10),
                         FilledButton(
                           onPressed: () => showPaywall(context, lang: lang),
                           child: Text(t('pro_open', lang)),
                         ),
+                        const SizedBox(height: 10),
+                        OutlinedButton.icon(
+                          key: const Key('clinic_rewarded_entry'),
+                          onPressed: () async {
+                            final earned = await RewardedAds.show();
+                            if (!context.mounted) return;
+                            if (earned) {
+                              await widget.state.unlockSheetByReward();
+                              if (mounted) setState(() {});
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                      content:
+                                          Text(t('rewarded_failed', lang))));
+                            }
+                          },
+                          icon: const Icon(Icons.play_circle_outline),
+                          label: Text(t('rewarded_watch', lang)),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(t('rewarded_body', lang)),
                       ],
                     ),
                   ),

@@ -1,13 +1,16 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:clock/clock.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/digits.dart';
-import '../../core/monetize/ad_banner.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/monetize/billing.dart';
+import '../../core/monetize/native_ad_card.dart';
+import '../../core/monetize/rewarded_ad.dart';
 import '../../core/state/app_state.dart';
+import '../../core/widgets/artwork.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/app_spec.dart';
-import '../about/about_page.dart';
+import '../clinic/clinic_sheet_page.dart';
 import '../foods/foods_page.dart';
 import '../guide/guide_page.dart';
 import '../log/log_page.dart';
@@ -18,99 +21,136 @@ import '../settings/settings_page.dart';
 import '../signature/signature_section.dart';
 import '../trends/trends_page.dart';
 
+/// Colourful home: hero art, today's one action, streak and week,
+/// big coloured doors to every part of the app, the FODMAP board, a
+/// labelled native ad in the list, and the red-flag card.
 class HomePage extends StatelessWidget {
   const HomePage({
     super.key,
     required this.state,
+    this.onOpenTab,
     this.openMedicines,
     this.openSound,
   });
 
   final AppState state;
 
-  /// The screens this app has, opened by the app rather than imported here.
-  ///
-  /// A tile is layout; the page behind it is the app's. The kit's home page cannot
-  /// import a screen the app does not have - Dart imports are not conditional, and
-  /// the sound screen alone drags an audio dependency into every app that takes the
-  /// home page, whether or not it plays anything. So the app opens its own screens,
-  /// and a tile renders only when both its flag and its opener are there.
+  /// Switch the shell tab (0 home, 1 diary, 2 patterns, 3 guide,
+  /// 4 settings). Null when the page stands alone in a test.
+  final void Function(int)? onOpenTab;
   final Future<void> Function(BuildContext)? openMedicines;
   final void Function(BuildContext)? openSound;
+
+  void _push(BuildContext context, Widget page) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+  }
 
   @override
   Widget build(BuildContext context) {
     final lang = state.lang;
+    final ar = lang == 'ar';
     final done = state.displayDoneSteps;
     final total = spec.stepCount;
     return Scaffold(
       appBar: AppBar(
-        title: Text(spec.name(lang), maxLines: 2, overflow: TextOverflow.ellipsis),
+        title: Text(spec.name(lang),
+            maxLines: 2, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => SettingsPage(state: state)),
-            ),
+            onPressed: () => onOpenTab != null
+                ? onOpenTab!(4)
+                : _push(context, SettingsPage(state: state)),
             icon: const Icon(Icons.settings_outlined),
             tooltip: t('settings', lang),
           ),
         ],
       ),
-      // The one banner in the app: pinned under the content, outside the
-      // scroll, and zero height until an ad actually loads, so it never
-      // reserves a grey box or shifts the screen.
-      bottomNavigationBar: const AdBanner(),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
-            child: Text(spec.tagline(lang),
-                style: Theme.of(context).textTheme.titleMedium),
-          ),
-          if (spec.hasSignature) ...[
-            SectionLabel(spec.signatureTitleAr.isNotEmpty && lang == 'ar'
-                ? spec.signatureTitleAr
-                : spec.signatureTitleEn),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: SignatureSection(state: state),
+          Container(
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFFE3F4EE), Color(0xFFFFF1E2)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
+              borderRadius: BorderRadius.circular(26),
             ),
-          ],
-          if (spec.hasTrends) ...[
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const GutDiaryArt(height: 150),
+                Text(
+                  spec.tagline(lang),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 14),
+                FilledButton.icon(
+                  key: const Key('home_log_today'),
+                  onPressed: () => openLogWizard(context, state),
+                  icon: const Icon(Icons.edit_note, size: 26),
+                  label: Text(
+                    state.loggedToday
+                        ? (ar ? 'سجّل مرة أخرى اليوم' : 'Log again today')
+                        : t('log_today', lang),
+                    style: const TextStyle(
+                        fontSize: 19, fontWeight: FontWeight.w900),
+                  ),
+                  style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(62)),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _MiniStat(
+                        icon: Icons.local_fire_department_outlined,
+                        color: GutColors.coral,
+                        value: lat(state.streakDays),
+                        label: ar ? 'أيام متتالية' : 'day streak',
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _MiniStat(
+                        icon: Icons.menu_book_outlined,
+                        color: GutColors.teal,
+                        value: lat(state.entries.length),
+                        label: ar ? 'تسجيلة' : 'entries',
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _MiniStat(
+                        icon: Icons.flag_outlined,
+                        color: GutColors.violet,
+                        value: total == 0
+                            ? lat(0)
+                            : '${lat(done)}/${lat(total)}',
+                        label: ar ? 'خطوات' : 'steps',
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          if (state.showExample) ...[
             const SizedBox(height: 12),
             Card(
-              child: ListTile(
-                leading: const Icon(Icons.show_chart),
-                title: Text(spec.trendTitleEn.isEmpty
-                    ? (lang == 'ar' ? 'الاتجاهات' : 'Trends')
-                    : (lang == 'ar' ? spec.trendTitleAr : spec.trendTitleEn)),
-                subtitle: Text(lang == 'ar'
-                    ? 'آخر أسبوعين، وما كتبته في أيامك الأسوأ'
-                    : 'The last fortnight, and what you noted on the worse days'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => TrendsPage(state: state)),
-                ),
-              ),
-            ),
-          ],
-          if (state.showExample) ...[
-            const SizedBox(height: 8),
-            Card(
-              color: Theme.of(context).colorScheme.surfaceContainerHighest,
+              color: GutColors.amber.withValues(alpha: 0.16),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(t('example_title', lang),
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                        style: const TextStyle(fontWeight: FontWeight.w800)),
                     const SizedBox(height: 4),
-                    Text(t('example_body', lang),
-                        style: Theme.of(context).textTheme.bodySmall),
+                    Text(t('example_body', lang)),
                     Align(
                       alignment: AlignmentDirectional.centerEnd,
                       child: TextButton(
@@ -123,179 +163,286 @@ class HomePage extends StatelessWidget {
               ),
             ),
           ],
-          if (spec.redFlags.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Card(
-              color: const Color(0xFFFFF4F2),
-              child: ListTile(
-                leading: const Icon(Icons.health_and_safety_outlined,
-                    color: Color(0xFFB3261E)),
-                title: Text(t('red_flags', lang),
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => _RedFlagPage(lang: lang),
+          SectionLabel(t('quick_actions', lang)),
+          GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            childAspectRatio: 1.35,
+            children: [
+              _Door(
+                icon: Icons.insights_outlined,
+                color: GutColors.coral,
+                title: t('patterns', lang),
+                subtitle: ar
+                    ? 'أطعمة أيامك الأسوأ'
+                    : 'Foods on your worse days',
+                onTap: () => onOpenTab != null
+                    ? onOpenTab!(2)
+                    : _push(context, PatternsPage(state: state)),
+              ),
+              _Door(
+                icon: Icons.show_chart,
+                color: GutColors.sky,
+                title: t('trends', lang),
+                subtitle:
+                    ar ? 'آخر أسبوعين بلمحة' : 'The last fortnight at a glance',
+                onTap: () => _push(context, TrendsPage(state: state)),
+              ),
+              _Door(
+                icon: Icons.restaurant_outlined,
+                color: GutColors.teal,
+                title: t('foods', lang),
+                subtitle: ar
+                    ? '${lat(spec.foods.length)} طعاماً وكمياته'
+                    : '${lat(spec.foods.length)} foods and portions',
+                onTap: () => _push(context, FoodsPage(state: state)),
+              ),
+              _Door(
+                icon: Icons.route_outlined,
+                color: GutColors.violet,
+                title: t('programme', lang),
+                subtitle: ar
+                    ? 'مراحل الفودماب خطوة خطوة'
+                    : 'FODMAP stages, step by step',
+                onTap: () => _push(context, ProgramPage(state: state)),
+              ),
+              _Door(
+                icon: Icons.summarize_outlined,
+                color: GutColors.amber,
+                title: spec.reportTitle(lang),
+                subtitle: ar
+                    ? 'ملخص جاهز للنسخ'
+                    : 'A summary ready to copy',
+                onTap: () => _push(context, ReportPage(state: state)),
+              ),
+              _Door(
+                icon: Icons.menu_book_outlined,
+                color: GutColors.rose,
+                title: t('guide', lang),
+                subtitle: ar
+                    ? 'شرح بسيط بلا تعقيد'
+                    : 'Simple explanations, no jargon',
+                onTap: () => onOpenTab != null
+                    ? onOpenTab!(3)
+                    : _push(context, GuidePage(state: state)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          ValueListenableBuilder<bool>(
+            valueListenable: Billing.isPro,
+            builder: (context, pro, _) {
+              if (pro || state.sheetUnlockedByReward) {
+                return const SizedBox.shrink();
+              }
+              return Card(
+                color: GutColors.violet.withValues(alpha: 0.12),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          const CircleAvatar(
+                            backgroundColor: GutColors.violet,
+                            child: Icon(Icons.play_circle_outline,
+                                color: Colors.white),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(t('rewarded_title', lang),
+                                style:
+                                    Theme.of(context).textTheme.titleMedium),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(t('rewarded_body', lang)),
+                      const SizedBox(height: 10),
+                      FilledButton.tonal(
+                        key: const Key('rewarded_entry'),
+                        onPressed: () async {
+                          final earned = await RewardedAds.show();
+                          if (!context.mounted) return;
+                          if (earned) {
+                            await state.unlockSheetByReward();
+                            if (!context.mounted) return;
+                            _push(context, ClinicSheetPage(state: state));
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                    content:
+                                        Text(t('rewarded_failed', lang))));
+                          }
+                        },
+                        child: Text(t('rewarded_watch', lang)),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-            ),
-          ],
+              );
+            },
+          ),
           if (spec.weeks.isNotEmpty) ...[
-            const SizedBox(height: 4),
+            const SizedBox(height: 12),
             _WeekCard(state: state),
           ],
-          if (total > 0) ...[
-            const SectionLabel(''),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(t('your_progress', lang),
-                              style: Theme.of(context).textTheme.titleMedium),
-                        ),
-                        // "6 / 27" reorders to "27 / 6" in a right-to-left
-                        // line, so Arabic gets a word instead of a slash.
-                        // The count names its unit: "9 / 36" alone leaves the
-                        // reader to work out what is being counted.
-                        Flexible(
-                          child: Pill(lang == 'ar'
-                              ? '${lat(done)} من ${lat(total)} ${t('steps_word', lang)}'
-                              : '${lat(done)} / ${lat(total)} ${t('steps_word', lang)}'),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    ProgressLine(value: total == 0 ? 0 : done / total),
-                    const SizedBox(height: 12),
-                    FilledButton.tonal(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => ProgramPage(state: state),
-                        ),
-                      ),
-                      child: Text(t('programme', lang)),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-          SectionLabel(t('quick_actions', lang)),
+          SectionLabel(
+              spec.signatureTitleAr.isNotEmpty && lang == 'ar'
+                  ? spec.signatureTitleAr
+                  : spec.signatureTitleEn),
           Card(
-            child: Column(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.menu_book_outlined),
-                  title: Text(t('guide', lang), maxLines: 2, overflow: TextOverflow.ellipsis),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => GuidePage(state: state)),
-                  ),
-                ),
-                if (spec.hasMedicines && openMedicines != null)
-                  ListTile(
-                    leading: const Icon(Icons.medication_outlined),
-                    title: Text(lang == 'ar'
-                        ? 'أدويتي وقواعدها'
-                        : 'My medicines and their rules'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => openMedicines!(context),
-                  ),
-                if (spec.hasSound && openSound != null)
-                  ListTile(
-                    leading: const Icon(Icons.graphic_eq),
-                    title: Text(lang == 'ar' ? 'أصوات' : 'Sounds', maxLines: 2, overflow: TextOverflow.ellipsis),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => openSound!(context),
-                  ),
-                if (spec.hasPatterns)
-                  ListTile(
-                    leading: const Icon(Icons.insights_outlined),
-                    title: Text(lang == 'ar' ? 'الأنماط' : 'Patterns', maxLines: 2, overflow: TextOverflow.ellipsis),
-                    subtitle: Text(
-                      lang == 'ar'
-                          ? 'أطعمة أيامك الأسوأ، من سجلك'
-                          : 'Foods on your worse days, from your log',
-                    ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => PatternsPage(state: state),
-                      ),
-                    ),
-                  ),
-                if (spec.foods.isNotEmpty)
-                  ListTile(
-                    leading: const Icon(Icons.local_dining_outlined),
-                    title: Text(spec.foodTitle(lang), maxLines: 2, overflow: TextOverflow.ellipsis),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => FoodsPage(state: state)),
-                    ),
-                  ),
-                if (spec.logFields.isNotEmpty)
-                  ListTile(
-                    leading: const Icon(Icons.edit_note_outlined),
-                    title: Text(t('log', lang), maxLines: 2, overflow: TextOverflow.ellipsis),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => LogPage(state: state)),
-                    ),
-                  ),
-                if (spec.logFields.isNotEmpty)
-                  ListTile(
-                    leading: const Icon(Icons.summarize_outlined),
-                    title: Text(spec.reportTitle(lang), maxLines: 2, overflow: TextOverflow.ellipsis),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => ReportPage(state: state)),
-                    ),
-                  ),
-                ListTile(
-                  leading: const Icon(Icons.info_outline),
-                  title: Text(t('about', lang), maxLines: 2, overflow: TextOverflow.ellipsis),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => AboutPage(state: state)),
-                  ),
-                ),
-              ],
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: SignatureSection(state: state),
             ),
           ),
+          const SizedBox(height: 14),
+          NativeAdCard(lang: lang),
+          if (spec.redFlags.isNotEmpty)
+            Card(
+              color: const Color(0xFFFFF0EC),
+              child: ListTile(
+                leading: const Icon(Icons.health_and_safety_outlined,
+                    color: Color(0xFFB3261E), size: 30),
+                title: Text(t('red_flags', lang),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w900, fontSize: 18)),
+                subtitle: Text(ar
+                    ? 'علامات لا تنتظر: راجع طبيباً'
+                    : 'Signs that should not wait: see a doctor'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _push(context, _RedFlagPage(lang: lang)),
+              ),
+            ),
           SectionLabel(t('start_here', lang)),
-          for (final section in spec.sections)
+          for (var i = 0; i < spec.sections.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Card(
                 child: ListTile(
-                  title: Text(section.title(lang), maxLines: 2, overflow: TextOverflow.ellipsis),
+                  leading: CircleAvatar(
+                    backgroundColor:
+                        GutColors.forIndex(i).withValues(alpha: 0.16),
+                    child: Text(lat(i + 1),
+                        style: TextStyle(
+                            color: GutColors.forIndex(i),
+                            fontWeight: FontWeight.w900)),
+                  ),
+                  title: Text(spec.sections[i].title(lang),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.w800)),
                   subtitle: Text(
-                    section.subtitle(lang).isEmpty
-                        ? '${lat(section.items.length)} ${t('items', lang)}'
-                        : section.subtitle(lang),
+                    spec.sections[i].subtitle(lang).isEmpty
+                        ? itemsCount(spec.sections[i].items.length, lang)
+                        : spec.sections[i].subtitle(lang),
                   ),
                   trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => SectionPage(section: section, state: state),
-                    ),
-                  ),
+                  onTap: () => _push(
+                      context,
+                      SectionPage(
+                          section: spec.sections[i], state: state)),
                 ),
               ),
             ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
           Text(
             t('offline_note', lang),
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _MiniStat extends StatelessWidget {
+  const _MiniStat({
+    required this.icon,
+    required this.color,
+    required this.value,
+    required this.label,
+  });
+  final IconData icon;
+  final Color color;
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.75),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        children: [
+          Icon(icon, color: color, size: 24),
+          const SizedBox(height: 2),
+          Text(value,
+              style:
+                  const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+          Text(label,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall),
+        ],
+      ),
+    );
+  }
+}
+
+class _Door extends StatelessWidget {
+  const _Door({
+    required this.icon,
+    required this.color,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+  final IconData icon;
+  final Color color;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: color.withValues(alpha: 0.13),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(22),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CircleAvatar(
+                radius: 24,
+                backgroundColor: color,
+                child: Icon(icon, color: Colors.white, size: 26),
+              ),
+              const SizedBox(height: 10),
+              Text(title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      fontSize: 19, fontWeight: FontWeight.w900)),
+              Text(subtitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodyMedium),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -308,63 +455,81 @@ class _RedFlagPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(t('red_flags', lang), maxLines: 2, overflow: TextOverflow.ellipsis)),
+      appBar: AppBar(
+          title: Text(t('red_flags', lang),
+              maxLines: 2, overflow: TextOverflow.ellipsis)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          for (final item in spec.redFlags)
+          for (var i = 0; i < spec.redFlags.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Card(
+                color: const Color(0xFFFFF0EC),
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(item.title(lang),
-                          style: Theme.of(context).textTheme.titleMedium),
+                      Row(
+                        children: [
+                          const Icon(Icons.warning_amber_outlined,
+                              color: Color(0xFFB3261E)),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(spec.redFlags[i].title(lang),
+                                style:
+                                    Theme.of(context).textTheme.titleMedium),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: 6),
-                      Text(item.body(lang), style: const TextStyle(height: 1.5)),
+                      Text(spec.redFlags[i].body(lang),
+                          style: const TextStyle(height: 1.5)),
                     ],
                   ),
                 ),
               ),
             ),
+          Text(
+            lang == 'ar'
+                ? 'هذا التطبيق سجل وتتبع فقط، وليس تشخيصاً أو علاجاً. التشخيص والعلاج عند الطبيب.'
+                : 'This app is a diary and tracking tool only, not diagnosis or treatment. Diagnosis and treatment belong to your doctor.',
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
         ],
       ),
     );
   }
 }
 
-
-/// Which week of the programme the person is in, worked out from a start date,
-/// and the next step of that week. The programme page is the reference; this
-/// card is the only thing most days need.
+/// Which week of the programme the person is in, and today's next step.
 class _WeekCard extends StatelessWidget {
   const _WeekCard({required this.state});
-
   final AppState state;
 
   @override
   Widget build(BuildContext context) {
     final lang = state.lang;
     final start = state.dateFlag('programme_start');
-    final scheme = Theme.of(context).colorScheme;
     if (start == null) {
       return Card(
+        color: GutColors.sky.withValues(alpha: 0.12),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(lang == 'ar' ? 'أي أسبوع أنت فيه؟' : 'Which week are you in?',
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
+              Text(
+                  lang == 'ar'
+                      ? 'أي أسبوع أنت فيه؟'
+                      : 'Which week are you in?',
+                  style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 4),
               Text(
                 lang == 'ar'
-                    ? 'حددي تاريخ البداية ليعرض التطبيق خطوة اليوم بدل أن تعد الأسابيع بنفسك.'
+                    ? 'حدد تاريخ البداية ليعرض التطبيق خطوة اليوم بدل أن تعد الأسابيع بنفسك.'
                     : "Set the start date and the app shows today's step instead of asking you to count weeks.",
-                style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 8),
               Align(
@@ -374,7 +539,8 @@ class _WeekCard extends StatelessWidget {
                     final picked = await showDatePicker(
                       context: context,
                       initialDate: clock.now(),
-                      firstDate: clock.now().subtract(const Duration(days: 400)),
+                      firstDate:
+                          clock.now().subtract(const Duration(days: 400)),
                       lastDate: clock.now(),
                     );
                     if (picked != null) {
@@ -392,19 +558,15 @@ class _WeekCard extends StatelessWidget {
     final days = clock.now().difference(start).inDays;
     final weekIndex = (days ~/ 7).clamp(0, spec.weeks.length - 1);
     final week = spec.weeks[weekIndex];
-    var nextIndex = 0;
+    var nextIndex = -1;
     for (var i = 0; i < week.steps.length; i++) {
       if (!state.isStepDone('w${weekIndex}s$i')) {
         nextIndex = i;
         break;
       }
     }
-    var allDone = true;
-    for (var i = 0; i < week.steps.length; i++) {
-      if (!state.isStepDone('w${weekIndex}s$i')) allDone = false;
-    }
     return Card(
-      color: scheme.secondaryContainer.withValues(alpha: 0.4),
+      color: GutColors.teal.withValues(alpha: 0.12),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 12, 8),
         child: Column(
@@ -414,49 +576,35 @@ class _WeekCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    _weekHeading(lang, weekIndex, week.title(lang)),
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+                    '${lang == 'ar' ? 'الأسبوع' : 'Week'} ${lat(weekIndex + 1)} · ${week.title(lang)}',
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
-                Flexible(
-                  child: Pill('${lat(days + 1)} ${lang == 'ar' ? 'يوم' : 'days'}'),
-                ),
+                Pill('${lat(days + 1)} ${lang == 'ar' ? 'يوم' : 'days'}'),
               ],
             ),
             const SizedBox(height: 6),
-            if (allDone)
+            if (nextIndex < 0)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Text(
-                  lang == 'ar'
-                      ? 'أنجزت خطوات هذا الأسبوع. الأسبوع القادم يبدأ وحده.'
-                      : "This week's steps are done. The next week starts on its own.",
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+                child: Text(lang == 'ar'
+                    ? 'أنجزت خطوات هذا الأسبوع. الأسبوع القادم يبدأ وحده.'
+                    : "This week's steps are done. The next week starts on its own."),
               )
             else
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
                 controlAffinity: ListTileControlAffinity.leading,
                 value: false,
-                onChanged: (_) => state.toggleStep('w${weekIndex}s$nextIndex'),
-                title: Text(week.steps[nextIndex].title(lang), maxLines: 2, overflow: TextOverflow.ellipsis),
-                subtitle: Text(lang == 'ar' ? 'خطوة اليوم' : "Today's step", maxLines: 2, overflow: TextOverflow.ellipsis),
+                onChanged: (_) =>
+                    state.toggleStep('w${weekIndex}s$nextIndex'),
+                title: Text(week.steps[nextIndex].title(lang),
+                    maxLines: 2, overflow: TextOverflow.ellipsis),
+                subtitle: Text(lang == 'ar' ? 'خطوة اليوم' : "Today's step"),
               ),
           ],
         ),
       ),
     );
   }
-}
-
-/// The week card's heading. A spec that already titles its week "Week 2:
-/// feeding rhythm" gets no second "Week 2 \u00b7" in front of it: the card read
-/// "Week 2 \u00b7 Week 2: feeding rhythm", which nobody sees in the code and
-/// everybody sees in a store frame.
-String _weekHeading(String lang, int index, String title) {
-  final label = lang == 'ar' ? '\u0627\u0644\u0623\u0633\u0628\u0648\u0639' : 'Week';
-  final numbered = '$label ${lat(index + 1)}';
-  if (title.startsWith(numbered)) return title;
-  return '$numbered \u00b7 $title';
 }

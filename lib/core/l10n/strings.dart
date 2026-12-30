@@ -81,7 +81,7 @@ const Map<String, Map<String, String>> uiStrings = {
   'of_word': {'en': 'of', 'ar': 'من'},
   'pro_title': {'en': 'Pro', 'ar': 'برو'},
   'pro_body': {
-    'en': 'One payment, kept. No ads, and the appointment sheet.',
+    'en': 'No ads, deeper patterns, and the appointment sheet.',
     'ar': 'دفعة واحدة تبقى معك. بلا إعلانات، ومعها ورقة الموعد.'
   },
   'pro_no_ads': {'en': 'No ads anywhere in the app', 'ar': 'بلا إعلانات في التطبيق'},
@@ -127,6 +127,38 @@ const Map<String, Map<String, String>> uiStrings = {
   },
   'deleted': {'en': 'Entry deleted.', 'ar': 'حُذفت التسجيلة.'},
   'undo': {'en': 'Undo', 'ar': 'تراجع'},
+
+  'edit': {'en': 'Edit', 'ar': 'تعديل'},
+  'next': {'en': 'Next', 'ar': 'التالي'},
+  'back': {'en': 'Back', 'ar': 'رجوع'},
+  'skip': {'en': 'Skip', 'ar': 'تخطي'},
+  'start': {'en': 'Start', 'ar': 'ابدأ'},
+  'log_today': {'en': 'Log today', 'ar': 'سجّل اليوم'},
+  'patterns': {'en': 'Patterns', 'ar': 'الأنماط'},
+  'trends': {'en': 'Trends', 'ar': 'الاتجاهات'},
+  'foods': {'en': 'Foods', 'ar': 'الأطعمة'},
+  'more': {'en': 'More', 'ar': 'المزيد'},
+  'rate_app': {'en': 'Rate the app', 'ar': 'قيّم التطبيق'},
+  'privacy': {'en': 'Privacy Policy', 'ar': 'سياسة الخصوصية'},
+  'terms': {'en': 'Terms of Use', 'ar': 'شروط الاستخدام'},
+  'support_email': {'en': 'Email support', 'ar': 'راسل الدعم'},
+  'whatsapp': {'en': 'WhatsApp', 'ar': 'واتساب'},
+  'exit_notice': {'en': 'Press back again to exit', 'ar': 'اضغط مرة ثانية للخروج'},
+  'delete_entry_q': {'en': 'Delete this entry?', 'ar': 'حذف هذه التسجيلة؟'},
+  'rewarded_title': {'en': 'Open the appointment sheet once', 'ar': 'افتح ورقة الموعد مرة واحدة'},
+  'rewarded_body': {
+    'en': 'Watch a short video and the appointment sheet opens for a day. Your diary stays free either way.',
+    'ar': 'شاهد فيديو قصيراً وتفتح ورقة الموعد ليوم كامل. سجلك يبقى مجانياً في كل حال.'
+  },
+  'rewarded_watch': {'en': 'Watch video', 'ar': 'شاهد الفيديو'},
+  'rewarded_failed': {
+    'en': 'The video is not ready yet. Try again in a little while.',
+    'ar': 'الفيديو غير جاهز بعد. حاول بعد قليل.'
+  },
+  'free_forever': {
+    'en': 'Free forever: unlimited diary, history, food guide, program and basic patterns. Your entries are never locked.',
+    'ar': 'مجاني دائماً: سجل بلا حدود، وسجلّك السابق، ودليل الأطعمة، والبرنامج، والأنماط الأساسية. تسجيلاتك لا تُقفل أبداً.'
+  },
 };
 
 /// The voice of the app comes from the spec, not from a startup call, so a
