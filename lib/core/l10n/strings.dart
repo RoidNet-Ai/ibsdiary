@@ -50,8 +50,8 @@ const Map<String, Map<String, String>> uiStrings = {
   },
   'reset_done': {'en': 'All data deleted.', 'ar': 'تم حذف كل البيانات.'},
   'offline_note': {
-    'en': 'Works offline. No account and no cloud: your entries stay on this phone.',
-    'ar': 'يعمل بدون إنترنت وبدون حساب. تسجيلاتك تبقى على هاتفك فقط.'
+    'en': 'Your entries stay on this phone and no account is needed. Ads and purchases use the internet.',
+    'ar': 'تسجيلاتك تبقى على هاتفك، ولا تحتاج إلى حساب. الإعلانات والمشتريات تحتاج إلى إنترنت.'
   },
   'open_source': {'en': 'Open source', 'ar': 'عرض المصدر'},
   'entries': {'en': 'entries', 'ar': 'تسجيلات'},

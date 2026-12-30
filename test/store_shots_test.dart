@@ -1,32 +1,34 @@
-// Store-art captures, not regression goldens.
-//
-// These frames feed store/screenshots/tools/render.py. Every frame is the app's
-// own widget tree drawn at phone size and written straight to PNG: no painted
-// screens, nothing compared by the suite.
-//
-//   flutter test test/store_shots_test.dart
-//
-// The home screen draws a labelled example while nothing is logged, so the
-// first set shows the screen working rather than an empty box.
+// Store-art captures: real widget tree, seeded diary, 10 screens x 2
+// languages x 3 surfaces (Apple phone, iPad, Play phone).
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:ibsdiary/app.dart';
 import 'package:ibsdiary/core/state/app_state.dart';
+import 'package:ibsdiary/core/theme/app_theme.dart';
+import 'package:ibsdiary/data/app_spec.dart';
+import 'package:ibsdiary/features/foods/foods_page.dart';
+import 'package:ibsdiary/features/guide/guide_page.dart';
+import 'package:ibsdiary/features/home/home_page.dart';
+import 'package:ibsdiary/features/log/log_page.dart';
+import 'package:ibsdiary/features/patterns/patterns_page.dart';
+import 'package:ibsdiary/features/program/program_page.dart';
+import 'package:ibsdiary/features/report/report_page.dart';
+import 'package:ibsdiary/features/trends/trends_page.dart';
 
-/// Where the frames go, found from wherever the test runner starts: the first
-/// ancestor that holds a store/ directory. Keeps the captures out of test/.
 String captureDir() {
   var d = Directory.current;
   for (var i = 0; i < 4; i++) {
-    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/captures';
+    if (Directory('${d.path}/store').existsSync()) {
+      return '${d.path}/store/captures';
+    }
     d = d.parent;
   }
   return 'store/captures';
@@ -49,98 +51,118 @@ Future<void> _loadFonts() async {
 
 Future<void> _shoot(WidgetTester tester, GlobalKey key, String name,
     {double ratio = 3.0}) async {
-  final path = '${captureDir()}/$name.png';
-  // Always write. This used to return early when the file existed, which meant a
-  // capture run re-shot nothing: the set could not go stale because it could not
-  // be refreshed, and a green run said the app still looked like last month.
-  final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  final boundary =
+      key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: ratio);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
+    File('${captureDir()}/$name.png')
+        .writeAsBytesSync(bytes!.buffer.asUint8List());
     image.dispose();
   });
 }
 
-void main() {
-  // The test renderer draws shadows as solid shapes by default, which turns a
-  // soft button shadow into a black ring. Draw the real shadow.
-  debugDisableShadows = false;
+Future<AppState> _seeded(bool arabic) async {
+  SharedPreferences.setMockInitialValues({
+    'onboarded': true,
+    'example_cleared': true,
+    if (arabic) 'locale': 'ar',
+  });
+  final state = AppState();
+  await state.load();
+  const pain = [7, 4, 6, 8, 3, 5, 7, 4, 6, 3, 8, 5, 4, 6];
+  const foodsEn = [
+    'Onion', 'Rice', 'Milk', 'Onion', 'Oats', 'Eggs', 'Milk',
+    'Rice', 'Onion', 'Oats', 'Garlic', 'Rice', 'Eggs', 'Milk',
+  ];
+  const foodsAr = [
+    'بصل', 'رز', 'حليب', 'بصل', 'شوفان', 'بيض', 'حليب',
+    'رز', 'بصل', 'شوفان', 'ثوم', 'رز', 'بيض', 'حليب',
+  ];
+  final today = DateTime(2026, 12, 30);
+  for (var i = 0; i < 14; i++) {
+    await state.addEntry(LogEntry(
+      date: today.subtract(Duration(days: i)),
+      values: {
+        'pain': pain[i],
+        'bloating': pain[i] > 5 ? pain[i] + 1 : pain[i] + 2,
+        'stool': '${3 + (i % 4)}',
+        'trigger': arabic ? foodsAr[i] : foodsEn[i],
+        'sleep': 4 + (i % 5),
+        'water': 5 + (i % 4),
+        'stress': 3 + (i % 6),
+      },
+    ));
+  }
+  await state.setFlag('log_explained', '1');
+  await state.setFlag('fodmap_Fructans', 'testing');
+  await state.setFlag('fodmap_Lactose', 'tolerated');
+  await state.setDateFlag(
+      'programme_start', today.subtract(const Duration(days: 21)));
+  return state;
+}
 
+void main() {
+  debugDisableShadows = false;
   setUpAll(() async {
     Directory(captureDir()).createSync(recursive: true);
     await _loadFonts();
   });
-
-  // Two canvases. The iPad frame needs a capture laid out at tablet width: a phone
-  /// The instant every frame is drawn at - a literal, not today at 07:00.
-  ///
-  /// The patterns screen renders a last-N-days axis from the clock, so its
-  /// capture asserts the day it was shot: a run on 23 December moved the day
-  /// column from 22 to 23 and changed four captures with no commit to blame.
-  /// Pinned to the day the committed set was shot on, and refreshed at each
-  /// deliberate re-shoot so the art does not accumulate age.
-  final DateTime kShotAt = DateTime(2026, 12, 22, 7, 0);
-
-  // capture scaled up is a different composition, not a bigger one.
-  // Three surfaces, because a store frame shows the app as that store's phone
-  // lays it out. The Play frames were composed from the Apple captures, which is
-  // a 6.7-inch layout squeezed into 9:16 - a screen a Play buyer never sees. The
-  // Play surface is 360x640 logical at 3x, which is 1080x1920.
+  final shotAt = DateTime(2026, 12, 30, 7);
   const layouts = [
-    (suffix: '', size: Size(1170, 2900), ratio: 3.0),
+    (suffix: '', size: Size(1170, 2532), ratio: 3.0),
     (suffix: '_tablet', size: Size(2064, 2752), ratio: 2.0),
     (suffix: '_play', size: Size(1080, 1920), ratio: 3.0),
   ];
   for (final layout in layouts) {
-  for (final arabic in [false, true]) {
-    final suffix = (arabic ? '_ar' : '') + layout.suffix;
-
-    testWidgets('capture ${arabic ? 'ar' : 'en'} home',
-        (tester) => withClock(Clock.fixed(kShotAt), () async {
-      debugDisableShadows = false;
-      addTearDown(() => debugDisableShadows = true);
-      SharedPreferences.setMockInitialValues({
-        'onboarded': true,
-        if (arabic) 'locale': 'ar',
-      });
-      final state = AppState();
-      await state.load();
-      // Taller than a phone: the lists have room to end above the floating
-      // button, and the card bleeds off the bottom of the frame anyway.
-      tester.view.physicalSize = layout.size;
-      tester.view.devicePixelRatio = layout.ratio;
-      addTearDown(tester.view.reset);
-
-      final key = GlobalKey();
-      await tester.pumpWidget(RepaintBoundary(key: key, child: AppRoot(state: state)));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.pump(const Duration(milliseconds: 300));
-      await _shoot(tester, key, 'home$suffix', ratio: layout.ratio);
-
-      // A second frame of home, scrolled to the tiles that sit below the fold: no
-      // navigation, so nothing depends on a back button or a translated label.
-      await tester.drag(find.byType(Scrollable).first, const Offset(0, -620));
-      await tester.pump(const Duration(milliseconds: 400));
-      await tester.pump(const Duration(milliseconds: 400));
-      await _shoot(tester, key, 'tiles$suffix', ratio: layout.ratio);
-
-      // The patterns screen carries the app's promise without repeating its name.
-      final patterns = arabic ? 'الأنماط' : 'Patterns';
-      final tile = find.text(patterns);
-      if (tile.evaluate().isEmpty) {
-        await tester.scrollUntilVisible(tile, 240,
-            scrollable: find.byType(Scrollable).first, maxScrolls: 20);
-      }
-      if (tile.evaluate().isEmpty) {
-        fail('capture target not found: $patterns');
-      }
-      await tester.tap(tile.first);
-      await tester.pump(const Duration(milliseconds: 400));
-      await tester.pump(const Duration(milliseconds: 400));
-      await _shoot(tester, key, 'patterns$suffix', ratio: layout.ratio);
-        }));
-  }
+    for (final arabic in [false, true]) {
+      final suffix = (arabic ? '_ar' : '') + layout.suffix;
+      testWidgets('capture set $suffix',
+          (tester) => withClock(Clock.fixed(shotAt), () async {
+                debugDisableShadows = false;
+                addTearDown(() => debugDisableShadows = true);
+                final state = await _seeded(arabic);
+                tester.view.physicalSize = layout.size;
+                tester.view.devicePixelRatio = layout.ratio;
+                addTearDown(tester.view.reset);
+                final screens = <String, Widget>{
+                  'home': HomePage(state: state, onOpenTab: (_) {}),
+                  'wizard': LogWizardPage(state: state),
+                  'log': LogPage(state: state),
+                  'patterns': PatternsPage(state: state),
+                  'trends': TrendsPage(state: state),
+                  'foods': FoodsPage(state: state),
+                  'program': ProgramPage(state: state),
+                  'guide': GuidePage(state: state),
+                  'report': ReportPage(state: state),
+                  'section': SectionPage(
+                      section: spec.sections.first, state: state),
+                };
+                for (final entry in screens.entries) {
+                  final key = GlobalKey();
+                  await tester.pumpWidget(RepaintBoundary(
+                    key: key,
+                    child: MaterialApp(
+                      debugShowCheckedModeBanner: false,
+                      theme: buildTheme(spec),
+                      locale: Locale(arabic ? 'ar' : 'en'),
+                      supportedLocales: const [Locale('en'), Locale('ar')],
+                      localizationsDelegates:
+                          GlobalMaterialLocalizations.delegates,
+                      builder: (context, child) => Directionality(
+                        textDirection:
+                            arabic ? TextDirection.rtl : TextDirection.ltr,
+                        child: child ?? const SizedBox.shrink(),
+                      ),
+                      home: entry.value,
+                    ),
+                  ));
+                  await tester.pump(const Duration(milliseconds: 350));
+                  await tester.pump(const Duration(milliseconds: 350));
+                  await _shoot(tester, key, '${entry.key}$suffix',
+                      ratio: layout.ratio);
+                }
+              }));
+    }
   }
 }

@@ -82,8 +82,7 @@ class _ClinicSheetPageState extends State<ClinicSheetPage> {
     }
     lines
       ..add('')
-      ..add(spec.disclaimer(lang))
-      ..add('RoidNet · roidnet.com');
+      ..add(spec.disclaimer(lang));
     return lines;
   }
 

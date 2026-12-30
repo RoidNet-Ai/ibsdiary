@@ -250,8 +250,7 @@ class AppSpec {
   final String sheetIntroEn;
   final String sheetIntroAr;
 
-  /// The app addresses a woman: postpartum recovery and the menopause tracker.
-  /// Every Arabic imperative in the shared chrome follows it.
+  /// Whether Arabic imperatives address a woman. This app does not.
   final bool feminine;
 
   /// Column headings shorter than the log form's labels, keyed by field key:
