@@ -430,6 +430,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       SnackBar(
         content: Text(t('exit_notice', widget.state.lang)),
         duration: const Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 150),
       ),
     );
   }
