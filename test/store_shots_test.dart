@@ -55,8 +55,12 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name,
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: ratio);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    File('${captureDir()}/$name.png')
-        .writeAsBytesSync(bytes!.buffer.asUint8List());
+    // Only the screenshots workflow may overwrite committed captures;
+    // a plain flutter test must never rewrite shipping art.
+    if (const bool.fromEnvironment('CAPTURE_MODE')) {
+      File('${captureDir()}/$name.png')
+          .writeAsBytesSync(bytes!.buffer.asUint8List());
+    }
     image.dispose();
   });
 }
