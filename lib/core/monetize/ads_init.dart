@@ -73,7 +73,7 @@ class AdsInit {
     try {
       await MobileAds.instance.updateRequestConfiguration(
         RequestConfiguration(
-          ageRestrictedTreatment: AgeRestrictedTreatment.no,
+          ageRestrictedTreatment: AgeRestrictedTreatment.unspecified,
           maxAdContentRating: MaxAdContentRating.t,
         ),
       );
