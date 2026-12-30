@@ -10,7 +10,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:ibsdiary/app.dart';
 import 'package:ibsdiary/core/state/app_state.dart';
 import 'package:ibsdiary/core/theme/app_theme.dart';
 import 'package:ibsdiary/data/app_spec.dart';
