@@ -24,26 +24,26 @@ class AdConfig {
   static const String testPublisher = 'ca-app-pub-3940256099942544';
 
   static const String _androidBanner =
-      String.fromEnvironment('ADMOB_BANNER_ANDROID');
-  static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS');
+      String.fromEnvironment('ADMOB_BANNER_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/3399959303');
+  static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS', defaultValue: 'ca-app-pub-1953373847953177/3496162224');
   static const String _androidInterstitial =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID');
+      String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/8748488907');
   static const String _iosInterstitial =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_IOS');
+      String.fromEnvironment('ADMOB_INTERSTITIAL_IOS', defaultValue: 'ca-app-pub-1953373847953177/1306569426');
   static const String _androidRewarded =
-      String.fromEnvironment('ADMOB_REWARDED_ANDROID');
+      String.fromEnvironment('ADMOB_REWARDED_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/4786649434');
   static const String _iosRewarded =
-      String.fromEnvironment('ADMOB_REWARDED_IOS');
+      String.fromEnvironment('ADMOB_REWARDED_IOS', defaultValue: 'ca-app-pub-1953373847953177/4120435020');
   static const String _androidNative =
-      String.fromEnvironment('ADMOB_NATIVE_ANDROID');
-  static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS');
+      String.fromEnvironment('ADMOB_NATIVE_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/2086877630');
+  static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS', defaultValue: 'ca-app-pub-1953373847953177/7147632622');
   static const String _androidAppOpen =
-      String.fromEnvironment('ADMOB_APPOPEN_ANDROID');
+      String.fromEnvironment('ADMOB_APPOPEN_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/6122325564');
   static const String _androidAppOpenAlt =
-      String.fromEnvironment('ADMOB_APP_OPEN_ANDROID');
-  static const String _iosAppOpen = String.fromEnvironment('ADMOB_APPOPEN_IOS');
+      String.fromEnvironment('ADMOB_APP_OPEN_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/6122325564');
+  static const String _iosAppOpen = String.fromEnvironment('ADMOB_APPOPEN_IOS', defaultValue: 'ca-app-pub-1953373847953177/9320790810');
   static const String _iosAppOpenAlt =
-      String.fromEnvironment('ADMOB_APP_OPEN_IOS');
+      String.fromEnvironment('ADMOB_APP_OPEN_IOS', defaultValue: 'ca-app-pub-1953373847953177/9320790810');
 
   // Google's public test units, proof builds only.
   static const String _testBannerAndroid =
