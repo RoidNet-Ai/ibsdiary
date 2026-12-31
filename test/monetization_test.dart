@@ -13,10 +13,15 @@ void main() {
     Billing.debugPackages = null;
   });
 
-  test('no ids in the build means no ad is requested', () {
-    expect(AdConfig.isConfigured, isFalse,
-        reason: 'a build without a real banner unit id must request nothing');
-    expect(AdConfig.bannerUnitId, isEmpty);
+  test('pinned real ids in the build configure all five formats', () {
+    // Real AdMob ids are pinned as defaults in ad_config.dart (admob_pin),
+    // so a plain build is configured; a test id must never appear here.
+    expect(AdConfig.isConfigured, isTrue,
+        reason: 'pinned real unit ids must configure every format');
+    expect(AdConfig.missingFormats, isEmpty);
+    expect(AdConfig.bannerUnitId,
+        startsWith('ca-app-pub-1953373847953177/'));
+    expect(AdConfig.bannerUnitId, isNot(contains(AdConfig.testPublisher)));
   });
 
   test('the ad request is non-personalised by construction', () {
