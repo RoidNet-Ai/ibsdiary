@@ -18,10 +18,12 @@ name: ibsdiary iOS publish host (build + upload, no submission)
 #
 # Adapted from the proven nusuk_ios_publish_host.yml. RevenueCat iOS
 # public key is fetched in CI from RevenueCat (projd9ae98cb) and passed
-# as --dart-define=RC_IOS_KEY; AdMob iOS app/unit ids (public ids,
-# ca-app-pub-1953373847953177) are dart-defines + ADMOB_APP_ID_IOS
-# xcconfig. Fails closed if no appl_ key is in the binary, the AdMob id
-# is Google's test id, or the iOS AppIcon is not Omar's approved icon.
+# as --dart-define=RC_IOS_KEY; AdMob iOS app/unit ids are the real ids
+# already pinned in code (app ca-app-pub-1953373847953177~8560786640,
+# matching ios/Flutter/Release.xcconfig), passed as dart-defines +
+# ADMOB_APP_ID_IOS xcconfig. Fails closed if no appl_ key is in the
+# binary, the AdMob id is not the pinned real id, or the iOS AppIcon
+# is not Omar's approved icon.
 
 on:
   workflow_dispatch:
@@ -247,51 +249,29 @@ jobs:
           PY
           echo "::add-mask::$RC_IOS_KEY" || true
 
-      - name: Fetch AdMob iOS unit ids (fail closed, all 5 formats)
-        env:
-          ADMOB_CLIENT_ID: ${{ secrets.ADMOB_CLIENT_ID }}
-          ADMOB_CLIENT_SECRET: ${{ secrets.ADMOB_CLIENT_SECRET }}
-          ADMOB_REFRESH_TOKEN: ${{ secrets.ADMOB_REFRESH_TOKEN }}
+      - name: Pin AdMob iOS ids already in code (fail closed, all 5 formats)
         run: |
           python3 - <<'PY'
-          import json, os, requests, sys
-          r = requests.post("https://oauth2.googleapis.com/token", data={
-              "client_id": os.environ["ADMOB_CLIENT_ID"],
-              "client_secret": os.environ["ADMOB_CLIENT_SECRET"],
-              "refresh_token": os.environ["ADMOB_REFRESH_TOKEN"],
-              "grant_type": "refresh_token"}, timeout=60)
-          assert r.status_code == 200, r.status_code
-          tok = r.json()["access_token"]
-          def get(path):
-              rr = requests.get("https://admob.googleapis.com" + path,
-                                headers={"Authorization": "Bearer " + tok}, timeout=90)
-              if rr.status_code == 429:
-                  print("429 HARD STOP admob"); sys.exit(3)
-              assert rr.status_code == 200, (path, rr.status_code)
-              return rr.json()
-          acc = get("/v1/accounts")["account"][0]["name"]
-          def listall(kind, key):
-              out, page = [], ""
-              while True:
-                  q = "?pageSize=1000" + (("&pageToken=" + page) if page else "")
-                  d = get(f"/v1/{acc}/{kind}{q}")
-                  out += d.get(key, []); page = d.get("nextPageToken", "")
-                  if not page: return out
-          apps = listall("apps", "apps"); units = listall("adUnits", "adUnits")
-          ios = [a for a in apps if a.get("platform") == "IOS" and
-                 a.get("appId") == "ca-app-pub-1953373847953177~3335853463"]
-          assert len(ios) == 1, [a.get("appId") for a in apps if a.get("platform") == "IOS"][:5]
-          own = {u.get("adFormat"): u.get("adUnitId") for u in units
-                 if u.get("appId") == ios[0].get("appId")}
-          need = {"BANNER": "ADMOB_BANNER_IOS", "INTERSTITIAL": "ADMOB_INTERSTITIAL_IOS",
-                  "REWARDED": "ADMOB_REWARDED_IOS", "NATIVE": "ADMOB_NATIVE_IOS",
-                  "APP_OPEN": "ADMOB_APPOPEN_IOS"}
-          assert set(own) == set(need), sorted(own)
+          import os, sys
+          pinned = {
+              "ADMOB_APP_ID_IOS": "ca-app-pub-1953373847953177~8560786640",
+              "ADMOB_BANNER_IOS": "ca-app-pub-1953373847953177/3496162224",
+              "ADMOB_INTERSTITIAL_IOS": "ca-app-pub-1953373847953177/1306569426",
+              "ADMOB_REWARDED_IOS": "ca-app-pub-1953373847953177/4120435020",
+              "ADMOB_NATIVE_IOS": "ca-app-pub-1953373847953177/7147632622",
+              "ADMOB_APPOPEN_IOS": "ca-app-pub-1953373847953177/9320790810",
+              "ADMOB_APP_OPEN_IOS": "ca-app-pub-1953373847953177/9320790810",
+          }
+          code = open("app/lib/core/monetize/ad_config.dart").read()
+          xc = open("app/ios/Flutter/Release.xcconfig").read()
+          for name, value in pinned.items():
+              if value not in code and value not in xc:
+                  print("::error::pinned AdMob id missing from code/xcconfig:", name)
+                  sys.exit(1)
           with open(os.environ["GITHUB_ENV"], "a") as f:
-              for fmt, name in need.items():
-                  assert own[fmt].startswith("ca-app-pub-1953373847953177/"), fmt
-                  f.write(f"{name}={own[fmt]}\n")
-          print("AdMob iOS 5 units fetched", sorted(own))
+              for name, value in pinned.items():
+                  f.write(f"{name}={value}\n")
+          print("AdMob iOS app + 5 units pinned from code")
           PY
 
       - name: Build iOS app (unsigned; Xcode archives and signs next)
@@ -310,7 +290,7 @@ jobs:
           # pre-release version against it. Pin the exact string.
           sed -i '' "s|^FLUTTER_BUILD_NAME=.*|FLUTTER_BUILD_NAME=$BUILD_NAME|" ios/Flutter/Generated.xcconfig
           sed -i '' "s|^FLUTTER_BUILD_NUMBER=.*|FLUTTER_BUILD_NUMBER=$BUILD_NUMBER|" ios/Flutter/Generated.xcconfig
-          grep -q '^ADMOB_APP_ID_IOS=' ios/Flutter/Generated.xcconfig || echo 'ADMOB_APP_ID_IOS=ca-app-pub-1953373847953177~3335853463' >> ios/Flutter/Generated.xcconfig
+          grep -q '^ADMOB_APP_ID_IOS=' ios/Flutter/Generated.xcconfig || echo 'ADMOB_APP_ID_IOS=ca-app-pub-1953373847953177~8560786640' >> ios/Flutter/Generated.xcconfig
           grep -E '^FLUTTER_BUILD_(NAME|NUMBER)=' ios/Flutter/Generated.xcconfig
 
       - name: Archive with pinned manual signing (no provisioning updates)
@@ -349,7 +329,7 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "$BUILD_NUMBER"
           GAD_ID=$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$APP/Info.plist")
           echo "GADApplicationIdentifier: $GAD_ID"
-          test -n "$GAD_ID" && test "$GAD_ID" != "ca-app-pub-3940256099942544~1458002511" || { echo "::error::AdMob app id missing or Google test id"; exit 1; }
+          test "$GAD_ID" = "ca-app-pub-1953373847953177~8560786640" || { echo "::error::AdMob app id missing or Google test id"; exit 1; }
           codesign -dv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier|Identifier' || true
           # No-tracking proof on the exact IPA (build 8 defect: a leftover
           # NSUserTrackingUsageDescription made ASC demand tracking types).
