@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs><linearGradient id="ib" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F7E6C6"/><stop offset="1" stop-color="#E5C99A"/>
+</linearGradient></defs>
+<rect width="1024" height="1024" fill="url(#ib)"/>
+<g>
+  <path d="M 512 330 C 420 282 268 282 168 330 L 168 812 C 268 766 420 766 512 812 Z" fill="#11454B"/>
+  <path d="M 512 330 C 604 282 756 282 856 330 L 856 812 C 756 766 604 766 512 812 Z" fill="#11454B"/>
+  <path d="M 512 356 C 432 318 300 318 204 356 L 204 786 C 300 750 432 750 512 786 Z" fill="#FFFDF7"/>
+  <path d="M 512 356 C 592 318 724 318 820 356 L 820 786 C 724 750 592 750 512 786 Z" fill="#FFFDF7"/>
+  <rect x="500" y="352" width="24" height="436" rx="12" fill="#11454B"/>
+</g>
+<g transform="rotate(-18 300 408)">
+  <path d="M 300 352 C 344 366 366 396 366 430 C 366 448 348 456 320 456
+           C 288 456 250 448 250 428 C 250 396 268 366 300 352 Z" fill="#2E9E5B"/>
+  <path d="M 300 360 C 300 392 302 424 306 452" stroke="#1C7A43" stroke-width="12"
+        stroke-linecap="round" fill="none"/>
+</g>
+<g fill="#DCC9A6">
+  <rect x="252" y="520" width="176" height="26" rx="13"/>
+  <rect x="252" y="596" width="140" height="26" rx="13"/>
+  <rect x="252" y="672" width="176" height="26" rx="13"/>
+</g>
+<path d="M 606 704 C 588 664 620 634 606 596 C 592 556 604 522 618 500
+         C 638 462 700 448 738 470 C 768 488 774 522 766 558
+         C 756 602 782 642 768 692 C 762 712 756 718 754 722"
+      fill="none" stroke="#FF6B5B" stroke-width="58" stroke-linecap="round"/>
+</svg>
