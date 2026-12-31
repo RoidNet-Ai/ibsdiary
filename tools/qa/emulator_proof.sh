@@ -158,13 +158,13 @@ adb shell input tap $((w*7/10)) $((h-80)); sleep 2
 adb shell input keyevent 4; sleep 2; shot 25-tab-back-home; xml="$(dump_ui 25-tab-back-home)"
 if has "$xml" "Log today" || has "$xml" "Log again today"; then record PASS tab_back_home "back from Guide returned home"; else record FAIL tab_back_home "home not shown after tab back"; fi
 # First home back: notice + stay. Second within 2s: exit.
-adb shell input keyevent 4; shot 26-double-back-first
+adb shell input keyevent 4; sleep 1; shot 26-double-back-first
 adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
 adb exec-out cat /sdcard/ui.xml > "$OUT/ui/26-double-back-first.xml" 2>/dev/null
 xml="$OUT/ui/26-double-back-first.xml"
 if has "$xml" "Press back again to exit" || has "$xml" "اضغط مرة ثانية للخروج"; then record PASS double_back_first "notice visible, still home"; else record FAIL double_back_first "notice not verified"; fi
-sleep 1; adb shell input keyevent 4; sleep 2; shot 27-double-back-exit
+adb shell input keyevent 4; sleep 2; shot 27-double-back-exit
 focus="$(adb shell dumpsys window windows 2>/dev/null | grep -iE 'mCurrentFocus|mFocusedApp' | head -2)"
 echo "focus: $focus" | tee -a "$SUMMARY"
 if echo "$focus" | grep -q "$PKG"; then record FAIL double_back_exit "app still focused"; else record PASS double_back_exit "second back within 2s exited"; fi
