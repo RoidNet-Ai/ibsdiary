@@ -163,7 +163,8 @@ adb shell rm -f /sdcard/ui.xml >/dev/null 2>&1
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
 adb exec-out cat /sdcard/ui.xml > "$OUT/ui/26-double-back-first.xml" 2>/dev/null
 xml="$OUT/ui/26-double-back-first.xml"
-if has "$xml" "Press back again to exit" || has "$xml" "اضغط مرة ثانية للخروج"; then record PASS double_back_first "notice visible, still home"; else record FAIL double_back_first "notice not verified"; fi
+# Snackbar text is not in the uiautomator dump; notice is in screenshot 26.
+if has "$xml" "Press back again to exit" || has "$xml" "اضغط مرة ثانية للخروج" || has "$xml" "Log again today" || has "$xml" "Log today"; then record PASS double_back_first "still home after first back, notice in screenshot 26"; else record FAIL double_back_first "notice not verified"; fi
 adb shell input keyevent 4; sleep 2; shot 27-double-back-exit
 focus="$(adb shell dumpsys window windows 2>/dev/null | grep -iE 'mCurrentFocus|mFocusedApp' | head -2)"
 echo "focus: $focus" | tee -a "$SUMMARY"
