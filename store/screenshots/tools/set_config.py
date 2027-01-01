@@ -116,3 +116,7 @@ BOTTOMS = {
     ('ipad', 'tiles', 'ar'): (2295, 2545),
     ('ipad', 'patterns', 'ar'): (2350, 2525),
 }
+
+# Read by the shared price gate (gate-35): the real frame copy, derived
+# from APPLE above so the gate checks the words the frames actually carry.
+CONFIG = {"frames": {"en": [c[2] for c in APPLE], "ar": [c[3] for c in APPLE]}}
