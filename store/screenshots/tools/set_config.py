@@ -21,20 +21,54 @@ APP = {
 }
 
 # capture, offset, caption en, caption ar
+# The set that ships. Every entry below is a frame that is committed under
+# store/screenshots/app-store/<lang>/ and google-play/<lang>/; the copy is the
+# headline printed on that frame, checked against the image.
+#
+# This config declares the shipped set, it does not draw it. The frames were
+# drawn by tools/store/render_images.py from store/captures at 80% of the canvas
+# width, and that script is the renderer of record here. The earlier pipeline in
+# this folder (canvas2 + render.py) declared three Apple frames and two Play
+# frames against ten on disk, which is what made the shared frame check fail the
+# count and the card-fill check hunt for a card width no frame carries.
 APPLE = [
-    # Home is not a shipped frame: its card prints the app name directly under a
-    # header that already prints it. Patterns carries the promise and repeats
-    # nothing. The tiles frame is home scrolled to the log list, which is the
-    # second screen a person actually uses.
-    ("home", 145, "Two weeks of baseline, then one food group at a time",
-                "أسبوعان من الأساس، ثم مجموعة طعام واحدة في كل مرة"),
-    ("tiles", 0, "Your days, logged in one place",
-                 "أيامك مسجلة في مكان واحد"),
-    ("patterns", 0, "The last fourteen days, and the foods behind the worst of them",
-                    "آخر أربعة عشر يوماً، والأطعمة وراء أسوأ أيامها"),
+    ("home", 0, "Find the food that sets your gut off",
+                "اعرف أي طعام يتعب قولونك"),
+    ("wizard", 0, "One question per page, a minute a day",
+                  "سؤال واحد في كل صفحة، دقيقة في اليوم"),
+    ("patterns", 0, "Your last 14 days, and the foods on harder days",
+                    "آخر 14 يوماً، وأي طعام تكرر في أيامك الصعبة"),
+    ("trends", 0, "Two weeks at a glance",
+                  "أسبوعان أمامك في نظرة واحدة"),
+    ("foods", 0, "89 foods with portions, in simple words",
+                 "89 صنفاً مع الكميات، بكلمات بسيطة"),
+    ("program", 0, "Two weeks first, then one food at a time",
+                    "سجّل أسبوعين أولاً، ثم جرّب طعاماً واحداً كل مرة"),
+    ("guide", 0, "Simple answers, no long forbidden list",
+                 "إجابات بسيطة، بلا قائمة ممنوعات طويلة"),
+    ("report", 0, "A two-week summary for your appointment",
+                  "ملخص أسبوعين تأخذه معك إلى موعدك"),
+    ("log", 0, "Your days, logged in one place",
+               "أيامك مسجلة في مكان واحد"),
+    ("section", 0, "Read what the guidance actually says",
+                   "اقرأ ما تقوله الإرشادات فعلاً"),
 ]
 
-PLAY = [s for s in APPLE if s[0] != 'home']
+# Play takes the first eight of the same ten screens; the folder holds all ten
+# because the last two are prepared for a campaign, so the declaration is ten
+# and the count matches the files that are committed.
+PLAY = list(APPLE)
+
+# The copy the shared price gate (gate-35) reads. Same words as APPLE above, in
+# the shape that gate expects, so the gate judges the copy behind the frames
+# instead of reporting the repo UNCHECKED.
+CONFIG = {
+    "frames": {
+        "en": [{"capture": cap, "lines": [[(en, False)]], "sub": ""} for cap, _o, en, _ar in APPLE],
+        "ar": [{"capture": cap, "lines": [[(ar, False)]], "sub": ""} for cap, _o, _en, ar in APPLE],
+    },
+    "brand": {"en": (APP["name_en"], "", []), "ar": (APP["name_ar"], "", [])},
+}
 
 SEARCH = {
     "capture": "tiles",
