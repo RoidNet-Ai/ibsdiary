@@ -111,7 +111,18 @@ def main():
                  f"{OUT}/app-store/{lang}/{i:02d}.png")
             save(phone_shot(f"{CAP}/{name}{suf}.png", text, arabic, (2064, 2752)),
                  f"{OUT}/ipad/{lang}/{i:02d}.png")
-            save(phone_shot(f"{CAP}/{name}{suf}.png", text, arabic, (1080, 1920)),
+            # Play frames come from the capture shot on a Play surface, not from
+            # the Apple one. The wizard page pins its Next button in a fixed row
+            # outside the scroll view, and the Apple capture cover-fitted into a
+            # 9:16 card cropped that row off: frame 02 shipped with the button
+            # missing and 30% of the card blank cream under the slider labels,
+            # while the App Store frame of the same screen had it. The harness
+            # already writes <screen>_play.png at 1080x1920 for every screen, so
+            # the Play set is cut from that instead.
+            play_cap = f"{CAP}/{name}{suf}_play.png"
+            if not os.path.exists(play_cap):
+                play_cap = f"{CAP}/{name}{suf}.png"
+            save(phone_shot(play_cap, text, arabic, (1080, 1920)),
                  f"{OUT}/google-play/{lang}/{i:02d}.png")
         # header 3840x1646: headline left/right + two phones
         img = gradient(3840, 1646)
